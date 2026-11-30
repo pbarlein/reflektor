@@ -8,9 +8,15 @@
  * Gaselle-statusen fra `site.omOss`, produksjonsdagen og kanalene fra
  * tilbudet.
  *
- * SIDEN SIER FORTSATT INGENTING OM LØNN, OPPSTART ELLER ANTALL ANSATTE. De
- * tallene finnes ikke noe sted jeg kan lese dem, og en stillingsannonse som
- * gjetter på lønn er verre enn en som tier.
+ * SIDEN STÅR ÅPEN HELE ÅRET (bestilt 30.11.2026). Reflektor ansetter rundt
+ * to innholdsprodusenter i året, og siden er skrevet for å være sann også i
+ * månedene mellom. Derfor står det ingen søknadsfrist her, ingen «ledig
+ * stilling», og ingenting som blir feil den dagen den siste er ansatt. Det
+ * er et krav til hver setning som legges til senere.
+ *
+ * SIDEN SIER FORTSATT INGENTING OM LØNN ELLER OPPSTART. De tallene finnes
+ * ikke noe sted jeg kan lese dem, og en stillingsannonse som gjetter på
+ * lønn er verre enn en som tier.
  *
  * INGENTING OM UTSTYR. Bestilt 30.11.2026: «ikke nevn det i det hele tatt».
  * Her sto «du trenger ikke eget utstyr» — en setning som svarte på et
@@ -26,10 +32,21 @@ export const jobb = {
   sti: "/jobb",
   lenketekst: "Søk jobb i Reflektor",
 
+  /**
+   * Stikktittelen over h1.
+   *
+   * STO «LEDIG STILLING» TIL 30.11.2026. Siden skal være åpen hele året —
+   * Reflektor ansetter rundt to innholdsprodusenter i året — og «ledig
+   * stilling» er sant bare i ukene rundt en ansettelse. En stikktittel som
+   * er usann halve året er verre enn ingen.
+   */
+  stikktittel: "Jobb i Reflektor",
+
   tittel: "Søk jobb i Reflektor",
   beskrivelse:
-    "Vi ser etter en innholdsprodusent på fulltid i Oslo. Fast jobb, store " +
-    "merkevarer på kundelisten, og ingen tid brukt på salg og fakturaer.",
+    "Vi ansetter innholdsprodusenter på fulltid i Oslo og tar imot " +
+    "søknader hele året. Fast jobb, store merkevarer, og ingen tid brukt " +
+    "på salg og fakturaer.",
 
   /**
    * Ingressen. Starter med hvorfor faget betyr noe, ikke med hvem vi er.
@@ -44,8 +61,11 @@ export const jobb = {
       "innhold, og en historie som treffer gjør mer for en bedrift enn et " +
       "stort annonsebudsjett gjør.",
     "Reflektor er et SoMe-byrå i Oslo. Vi har store merkevarer på " +
-      "kundelisten, vi ble kåret til Gaselle-bedrift av Dagens Næringsliv i " +
-      "2025, og nå ser vi etter en innholdsprodusent på fulltid.",
+      "kundelisten, og vi ble kåret til Gaselle-bedrift av Dagens " +
+      "Næringsliv i 2025.",
+    "Vi ansetter rundt to innholdsprodusenter i året. Skjemaet under står " +
+      "åpent hele året, også i periodene der vi ikke har lyst ut noen " +
+      "stilling, for vi vil gjerne vite om deg før vi trenger deg.",
   ],
 
   /**
@@ -160,8 +180,7 @@ export const jobb = {
     ingress:
       "Vi ber ikke om CV, og du trenger ikke skrive en søknad. Vi vil heller " +
       "se hva du har laget. Legg ved minst én lenke til arbeid, så er resten " +
-      "korte spørsmål du svarer på med noen klikk. Vi leser alt som kommer " +
-      "inn, og du hører fra oss uansett.",
+      "korte spørsmål du svarer på med noen klikk. Det tar fem minutter.",
   },
 
   /**
@@ -178,9 +197,10 @@ export const jobb = {
    */
   personvern:
     "Søknaden din går rett til Pål Barlein på e-post. Vi legger den ikke inn " +
-    "i noe system, og vi deler den ikke med andre. Går vi ikke videre med " +
-    "deg, sletter vi den innen seks måneder. Vil du at vi sletter den før " +
-    "det, er det bare å sende en e-post til pal@reflektor.no.",
+    "i noe system, og vi deler den ikke med andre. Vi tar vare på den i " +
+    "seks måneder, slik at den er med når vi ansetter neste gang, og så " +
+    "sletter vi den. Vil du at vi sletter den før det, er det bare å sende " +
+    "en e-post til pal@reflektor.no.",
 
   /** Kvitteringssiden. */
   kvittering: {
@@ -188,6 +208,8 @@ export const jobb = {
     avsnitt: [
       "Søknaden din ligger nå hos Pål, og han leser alle som kommer inn. Du " +
         "hører fra oss uansett hva vi lander på.",
+      "Vi ansetter noen ganger i året, så det kan gå litt tid før det " +
+        "passer. Søknaden din er med i vurderingen de neste seks månedene.",
       "Kom du på noe du glemte, eller vil du vise oss mer? Send en e-post " +
         "til pal@reflektor.no.",
     ],

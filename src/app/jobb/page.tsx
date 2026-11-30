@@ -41,7 +41,7 @@ export default function Jobb() {
     <section className="pt-16 pb-16 sm:pt-24 sm:pb-20">
       <Container>
         <div className="max-w-3xl">
-          <Eyebrow>Ledig stilling</Eyebrow>
+          <Eyebrow>{jobb.stikktittel}</Eyebrow>
           <h1 className="mt-4 text-4xl text-balance sm:text-5xl lg:text-6xl">
             {jobb.tittel}
           </h1>
