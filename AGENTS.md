@@ -121,29 +121,46 @@ det som betyr noe.**
   Nivået leses ved sesjonsstart; endres det tilbake til Trusted, faller begge
   deler bort igjen.
 
-## Ingenting skal gå live
+## Hver push går rett på lufta
 
-> **CUTOVER ER UTFØRT 02.10.2026.** reflektor.no peker på Vercel, og
-> indekseringssperren er åpnet. Denne branchen er nå den levende siden:
-> **hver push går rett til reflektor.no.** Punktene under er historikk fra
-> tiden før lansering. Se `docs/cutover.md` for hva som ble gjort den dagen.
+**Denne branchen ER produksjon.** Prosjektets produksjonsbranch i Vercel er
+`claude/reflektor-new-website-10fmt0`, det finnes ingen `main` på remoten, og
+reflektor.no peker hit. Hver push bygger et deploy med `target: production`
+og er live på minuttet.
 
-Den nye siden bygges parallelt med at reflektor.no kjører videre på
-Squarespace. Se `docs/forhandsvisning.md`.
+**Pål reviderer ikke før det går live** (bestilt 30.11.2026, ordrett: «jeg
+synes det er greit at ting går live herfra uten at jeg reviderer før det er
+live. sparer mye tid»). Det flytter ansvaret, det fjerner det ikke:
 
-- **Rør aldri DNS eller Squarespace.** Det er den eneste bryteren som faktisk
-  flytter reflektor.no.
-- **Indeksering er avslått som standard** (`src/lib/miljo.ts`). Alle sider
-  serverer `Disallow: /` og `noindex`. Sperren åpnes kun ved å sette
-  `NEXT_PUBLIC_TILLAT_INDEKSERING=true`, og først når DNS peker hit. Ikke fjern
-  sperren for å «teste at SEO virker».
-- **Denne branchen ER produksjon i Vercel.** Kontrollert 02.10.2026: det
-  finnes ingen `main` på remoten, og prosjektets produksjonsbranch er
-  `claude/reflektor-new-website-10fmt0`. Hver push hit bygger et deploy med
-  `target: production`. Her sto det før «arbeid på branch, ikke `main`», som
-  ga inntrykk av at pushene var trygge kladder. Det er de ikke — de er
-  ufarlige av to andre grunner: ingen egne domener er koblet til prosjektet,
-  og indekseringssperren står. Faller én av de to bort, er neste push live.
+- Hele sjekkrunden kjøres FØR push, ikke etter.
+- Det som er sendt, verifiseres på den levende siden etterpå — ikke bare i
+  byggeloggen.
+- Rapporten sier hva som ble endret underveis og hva som ble vurdert
+  annerledes enn bestilt.
+- **Det som ikke lar seg reversere, spørs det fortsatt om.** DNS, måling,
+  sletting av data, og alt som sender noe ut til kunder eller søkere.
+
+### Squarespace er sagt opp (30.11.2026)
+
+Her sto «Rør aldri DNS eller Squarespace». Squarespace-halvdelen er historie:
+Pål sa opp abonnementet, og kontrollert samme dag er ingenting avhengig av
+det. Alle treff på «squarespace» i `src/` er kommentarer om HVOR migrert
+tekst kom fra — ingen lenke, intet bilde og ingen rute peker dit, og den
+levende siden laster ingenting derfra.
+
+**DNS-halvdelen står, og den er viktigere enn før.** Kontrollert 30.11.2026:
+navnetjenerne er `ns01/ns02.one.com`, altså one.com og ikke Squarespace;
+`www` er en CNAME til Vercel; og MX-ene er Google Workspace
+(`aspmx.l.google.com`). Oppsigelsen rører derfor verken nettsted eller
+e-post. Men DNS er nå den ene bryteren som kan ta ned både siden og
+e-posten, og den ligger hos one.com. **Rør den aldri.**
+
+### Indekseringssperren (historikk)
+
+`src/lib/miljo.ts` holdt alle sider på `Disallow: /` og `noindex` fram til
+cutover 02.10.2026. Sperren er åpnet med `NEXT_PUBLIC_TILLAT_INDEKSERING=true`
+og skal bli stående åpen. Bryteren finnes fortsatt, og den styrer også om
+GTM lastes — se `tillatSporing`. Ikke skru den av for å «teste noe».
 
 ## Omstart 15.09.2026 — design bygges fritt
 
