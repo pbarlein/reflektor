@@ -113,7 +113,7 @@ export function Soknadsskjema() {
     );
     if (!noenLenke) {
       nye.portefolje =
-        "Legg ved minst én lenke til arbeid — portefølje, Instagram, YouTube, Vimeo eller en delt mappe.";
+        "Legg ved minst én lenke til arbeid. Det kan være portefølje, Instagram, YouTube, Vimeo eller en delt mappe.";
     }
 
     if (Object.keys(nye).length > 0) {
@@ -189,7 +189,7 @@ export function Soknadsskjema() {
       </div>
 
       {/* ── 1. KRAVENE ─────────────────────────────────────────────── */}
-      <Bolk nummer={1} tittel="Kravene" hjelp="Fem spørsmål, fem klikk.">
+      <Bolk nummer={1} tittel="Kravene" hjelp="Fem raske spørsmål.">
         <Radiorad
           navn="norsk"
           sporsmal="Snakker og skriver du norsk flytende?"
@@ -198,7 +198,7 @@ export function Soknadsskjema() {
         />
         <Radiorad
           navn="engelsk"
-          sporsmal="Behersker du engelsk i arbeid?"
+          sporsmal="Kan du jobbe på engelsk når det trengs?"
           valg={JANEI}
           feil={vis("engelsk")}
         />
@@ -216,7 +216,7 @@ export function Soknadsskjema() {
         />
         <Radiorad
           navn="byra"
-          sporsmal="Hvor lenge har du jobbet i innholdsbyrå eller produksjonsselskap?"
+          sporsmal="Hvor lenge har du jobbet i et innholdsbyrå eller produksjonsselskap?"
           valg={ERFARING}
           feil={vis("byra")}
         />
@@ -226,7 +226,7 @@ export function Soknadsskjema() {
       <Bolk
         nummer={2}
         tittel="Arbeidet ditt"
-        hjelp="Minst én lenke. Det er den viktigste delen av søknaden."
+        hjelp="Legg ved minst én lenke. Dette er den viktigste delen av søknaden."
       >
         {LENKEFELT.map((l) => (
           <div key={l.navn} className="grid gap-2">
@@ -266,7 +266,7 @@ export function Soknadsskjema() {
       <Bolk
         nummer={3}
         tittel="Hva du gjør"
-        hjelp="Kryss av for det du gjør selv, uten hjelp."
+        hjelp="Kryss av for det du gjør selv."
       >
         <Avkryssing navn="fagfelt" valg={FAGFELT} feil={vis("fagfelt")} />
         <fieldset className="grid gap-3">
@@ -280,7 +280,7 @@ export function Soknadsskjema() {
       </Bolk>
 
       {/* ── 4. DEG ─────────────────────────────────────────────────── */}
-      <Bolk nummer={4} tittel="Deg" hjelp="Så vi vet hvem vi svarer.">
+      <Bolk nummer={4} tittel="Deg" hjelp="Så vi vet hvem vi skal svare.">
         {/*
           `items-start` SÅ FELTENE IKKE STREKKER SEG. Uten den blir
           Navn-feltet like høyt som nabocellen, som har en hjelpetekst
@@ -300,7 +300,7 @@ export function Soknadsskjema() {
             etikett="Hvor bor du?"
             autoComplete="address-level2"
             maks={SOKNADSGRENSER.bosted}
-            hjelp="By eller sted. Produksjonsdagene er stort sett rundt Oslo."
+            hjelp="By eller sted. De fleste produksjonsdagene er i Oslo-området."
             feil={vis("bosted")}
             props={feilprops("bosted")}
           />
@@ -336,7 +336,7 @@ export function Soknadsskjema() {
           etikett="Lønnsønske"
           maks={SOKNADSGRENSER.lonn}
           valgfritt
-          hjelp="Årslønn eller et spenn. Vi bruker det til å se om vi er i nærheten av hverandre."
+          hjelp="Årslønn eller et spenn. Vi bruker det bare til å se om vi er i nærheten av hverandre."
           feil={vis("lonn")}
           props={feilprops("lonn")}
         />
@@ -355,7 +355,7 @@ export function Soknadsskjema() {
             {...feilprops("tekst")}
           />
           <p className="text-sm text-blekk-dempet">
-            Noen linjer holder. Lenker hører hjemme i feltene over — de fjernes
+            Noen linjer holder. Legg lenker i feltene over, for de blir fjernet
             herfra.
           </p>
           {vis("tekst")}

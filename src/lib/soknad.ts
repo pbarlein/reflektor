@@ -124,7 +124,7 @@ export const LENKEFELT: readonly {
     navn: "portefolje",
     plattform: "portefolje",
     etikett: "Portefølje eller nettside",
-    hjelp: "Egen side, Behance, Notion — hva som helst som viser arbeid.",
+    hjelp: "Egen side, Behance, Notion, eller noe helt annet som viser arbeid.",
   },
   {
     navn: "instagram",
@@ -136,14 +136,14 @@ export const LENKEFELT: readonly {
     navn: "youtube",
     plattform: "youtube",
     etikett: "YouTube",
-    hjelp: "Kanal, spilleliste eller én video.",
+    hjelp: "En kanal, en spilleliste eller én enkelt video.",
   },
   { navn: "vimeo", plattform: "vimeo", etikett: "Vimeo", hjelp: "" },
   {
     navn: "drive",
     plattform: "drive",
     etikett: "Google Drive eller Dropbox",
-    hjelp: "Husk å åpne mappa for alle med lenken.",
+    hjelp: "Husk å gi tilgang til alle som har lenken.",
   },
 ] as const;
 
@@ -349,8 +349,8 @@ export function lesSoknad(hent: {
     mangler.push({
       felt: "portefolje",
       feil:
-        "Legg ved minst én lenke til arbeid — portefølje, Instagram, " +
-        "YouTube, Vimeo eller en delt mappe.",
+        "Legg ved minst én lenke til arbeid. Det kan være portefølje, " +
+        "Instagram, YouTube, Vimeo eller en delt mappe.",
     });
   }
 
