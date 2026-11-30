@@ -854,3 +854,80 @@ export function SideSchema({
     />
   );
 }
+
+/* ────────────────── JOBPOSTING PÅ /jobb (30.11.2026) ─────────────────── */
+
+/**
+ * Stillingsannonsen som strukturerte data.
+ *
+ * HVORFOR DEN ER VERDT DET, når FAQPage ikke er det: JobPosting er en av de
+ * få markeringene Google fortsatt gir et eget resultat for. Den kan løfte
+ * annonsen inn i jobbkortene øverst i søket, og det er en helt annen
+ * synlighet enn en blå lenke på side to. Reflektor ansetter rundt to i
+ * året, og siden står åpen hele tiden — da er dette den rimeligste
+ * rekrutteringskanalen som finnes.
+ *
+ * `datePosted` MÅ HOLDES FERSK. Google slutter å vise annonser som har
+ * ligget lenge, og en annonse uten `validThrough` faller ut etter en stund
+ * uansett. Datoen leses derfor fra `jobb.publisert` i innholdsfila, med en
+ * kommentar der om at den skal flyttes når stillingen lyses ut på nytt.
+ * Her sto det et øyeblikk `new Date()`, som ville gjort hver eneste
+ * utrulling til en «ny» annonse — det er nøyaktig det Google kaller
+ * misbruk.
+ *
+ * `directApply: true` FORDI SKJEMAET STÅR PÅ SIDEN. Google skiller på om
+ * søkeren kan søke der hun lander, eller om hun sendes videre. Vi er det
+ * første.
+ *
+ * INGEN LØNN. `baseSalary` er valgfritt, og vi har ikke tallet. Å gjette
+ * ville vært å publisere en lønn Reflektor ikke har bestemt.
+ */
+export function JobbSchema({
+  tittel,
+  beskrivelse,
+  sti,
+  publisert,
+}: {
+  tittel: string;
+  beskrivelse: string;
+  sti: string;
+  /** ISO-dato. Se `jobb.publisert`. */
+  publisert: string;
+}) {
+  const base = basisUrl();
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "JobPosting",
+    "@id": `${base}${sti}#stilling`,
+    title: tittel,
+    description: beskrivelse,
+    datePosted: publisert,
+    employmentType: "FULL_TIME",
+    directApply: true,
+    url: `${base}${sti}`,
+    inLanguage: "nb-NO",
+    hiringOrganization: {
+      "@type": "Organization",
+      "@id": `${base}/#organisasjon`,
+      name: site.navn,
+      sameAs: base,
+    },
+    jobLocation: {
+      "@type": "Place",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "Tvetenveien 162",
+        postalCode: "0671",
+        addressLocality: site.kontakt.sted,
+        addressCountry: "NO",
+      },
+    },
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+    />
+  );
+}

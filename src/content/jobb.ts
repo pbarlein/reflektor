@@ -42,30 +42,47 @@ export const jobb = {
    */
   stikktittel: "Jobb i Reflektor",
 
-  tittel: "Søk jobb i Reflektor",
+  /**
+   * Datoen stillingen ble lyst ut. Går inn i JobPosting-markeringen.
+   *
+   * FLYTT DEN NÅR DERE LYSER UT PÅ NYTT, og ikke ellers. Google slutter å
+   * vise annonser som har ligget lenge, så en gammel dato koster
+   * synlighet — men en dato som flytter seg ved hver utrulling er det
+   * Google kaller misbruk, og det koster hele annonsen.
+   */
+  publisert: "2026-11-30",
+
+  /**
+   * TITTEL OG H1 BÆRER SØKEORDET fra 30.11.2026, da siden ble sluppet inn i
+   * Google. Folk som leter etter denne jobben skriver «innholdsprodusent
+   * jobb oslo», ikke «søk jobb i reflektor» — og et firmanavn i tittelen
+   * finner bare den som allerede kjenner oss.
+   *
+   * INGEN KONFLIKT MED SØKEORDKARTET. /innholdsproduksjon eier
+   * «innholdsproduksjon» og «innholdsbyrå», altså en som vil KJØPE.
+   * «Jobb som innholdsprodusent» er en annen intensjon og en annen leser.
+   */
+  tittel: "Jobb som innholdsprodusent i Oslo",
+  h1: "Jobb som innholdsprodusent i Oslo",
   beskrivelse:
-    "Vi ansetter innholdsprodusenter på fulltid i Oslo og tar imot " +
-    "søknader hele året. Fast jobb, store merkevarer, og ingen tid brukt " +
-    "på salg og fakturaer.",
+    "Reflektor søker innholdsprodusenter til fast jobb i Oslo. Du filmer, " +
+    "klipper og publiserer for store merkevarer. Vi tar imot søknader hele " +
+    "året.",
 
   /**
    * Ingressen. Starter med hvorfor faget betyr noe, ikke med hvem vi er.
    *
    * REKKEFØLGEN ER BESTILT AV PÅL 30.11.2026: innholdsproduksjonens verdi
-   * først, Reflektor etterpå. En stillingsannonse som åpner med «vi er et
-   * byrå i Oslo» ber om oppmerksomhet. En som åpner med hva arbeidet gjør
-   * for kundene, gir den.
+   * først, Reflektor etterpå.
    */
   ingress: [
-    "Folk kjøper fra dem de kjenner og stoler på. Den tilliten bygges med " +
-      "innhold, og en historie som treffer gjør mer for en bedrift enn et " +
-      "stort annonsebudsjett gjør.",
+    "Folk kjøper av dem de kjenner. Den kjennskapen bygges med innhold, og " +
+      "en god historie gjør mer for en bedrift enn et stort annonsebudsjett.",
     "Reflektor er et SoMe-byrå i Oslo. Vi har store merkevarer på " +
-      "kundelisten, og vi ble kåret til Gaselle-bedrift av Dagens " +
-      "Næringsliv i 2025.",
-    "Vi ansetter rundt to innholdsprodusenter i året. Skjemaet under står " +
-      "åpent hele året, også i periodene der vi ikke har lyst ut noen " +
-      "stilling, for vi vil gjerne vite om deg før vi trenger deg.",
+      "kundelisten, og i 2025 ble vi kåret til Gaselle-bedrift av Dagens " +
+      "Næringsliv.",
+    "Vi ansetter rundt to innholdsprodusenter i året. Skjemaet står åpent " +
+      "hele året, også når ingen stilling er lyst ut.",
   ],
 
   /**
@@ -79,84 +96,89 @@ export const jobb = {
   hvorfor: {
     tittel: "Hvorfor jobbe hos oss",
     ingress:
-      "Vi har et mål om å være det beste stedet i Norge å jobbe for folk som " +
-      "lever av å lage ting. En stor del av det er å ta bort alt som ellers " +
-      "stjeler tid fra faget.",
+      "Målet vårt er å være det beste stedet i Norge å jobbe for folk som " +
+      "lever av å lage ting. Mye av det handler om å fjerne tidstyvene.",
     punkter: [
-      "Du slipper å selge. Vi har kundene fra før, og du bruker dagene dine " +
-        "på å lage innhold til dem i stedet for å jakte på neste oppdrag.",
-      "Du slipper fakturaer, purringer og måneder der du ikke vet hva du " +
-        "kommer til å tjene. Lønna kommer på samme dato hver måned.",
-      "Du jobber med merkevarer folk kjenner igjen allerede fra første uke.",
-      "Du får kolleger som kan det samme som deg. Vi ser på hverandres " +
-        "klipp, sier hva vi mener, og blir bedre av det.",
-      "Du kommer til å lære mye. Vi produserer hver eneste uke, for mange " +
-        "slags kunder, og det er den raskeste måten å vokse i faget på.",
+      "Du slipper å selge. Kundene er der allerede, og du bruker dagene på " +
+        "å lage innhold til dem.",
+      "Du slipper fakturaer og purringer. Lønna kommer på samme dato hver " +
+        "måned.",
+      "Du jobber med merkevarer folk kjenner igjen, fra første uke.",
+      "Du får kolleger som kan faget. De er der når du vil diskutere en " +
+        "idé, og de lar deg være i fred når du ikke vil.",
+      "Du kommer til å lære mye. Vi produserer hver uke, for mange slags " +
+        "kunder.",
     ],
     etterord:
       "Vi tror folk gjør sitt beste arbeid når de får konsentrere seg om det " +
-      "de er gode til. Derfor har vi lagt opp jobben slik.",
+      "de er gode til. Derfor er jobben lagt opp slik.",
   },
 
-  /** «Dette er jobben» — hva dagen faktisk består av. */
+  /**
+   * «Dette er jobben».
+   *
+   * ANSVARET ER INDIVIDUELT, og det er rettet 30.11.2026 etter at første
+   * versjon bommet to ganger i hver sin retning. Den første leste som om
+   * stillingen var ensom. Den andre overkorrigerte til at alt gjøres
+   * sammen, og det er heller ikke sant: produsentene har egne kunder og
+   * egne prosjekter, de jobber ikke sammen på alt, og det finnes ingen
+   * felles gjennomgang før kunden får tilsendt noe.
+   *
+   * DET ER ET SALGSARGUMENT, IKKE ET FORBEHOLD. En god frilanser vil ha
+   * eierskap. Poenget er at ansvaret følger med, ikke at man er overlatt
+   * til seg selv.
+   *
+   * UTSTYRET ER IKKE NEVNT, bestilt samme dag. Her sto «du trenger ikke
+   * eget utstyr» — en setning som svarte på et spørsmål ingen hadde stilt,
+   * og dermed gjorde det til et spørsmål.
+   */
   jobben: {
     tittel: "Dette er jobben",
-    /*
-      LAGET OM 30.11.2026. Punktene sa «du kjører ut og gjennomfører
-      produksjonsdagen SELV», og leste som om stillingen var ensom. Den er
-      det ikke: dagene planlegges sammen, og det er teamet som står bak
-      kjøreplanen den enkelte kjører ut med.
-
-      UTSTYRET ER TATT HELT UT, bestilt samme dag. Her sto «du trenger ikke
-      eget utstyr». Setningen svarte på et spørsmål ingen hadde stilt, og
-      antydet at det ikke var en selvfølge at vi har det vi trenger. Det er
-      det. Da skal det ikke nevnes.
-    */
     punkter: [
-      "Du planlegger produksjonsdagene sammen med resten av teamet, og når " +
-        "vi er ute hos kunden, er det du som styrer dagen.",
-      "Du filmer og fotograferer, og du klipper og fargekorrigerer det du " +
-        "har laget.",
+      "Du har dine egne kunder og dine egne prosjekter.",
+      "Du planlegger produksjonsdagen, og du styrer den når du er ute hos " +
+        "kunden.",
+      "Du filmer og fotograferer. Du klipper og fargekorrigerer selv.",
       "Du publiserer til Instagram og Facebook to ganger i uka.",
-      "Du er med på de større prosjektene våre: reklamefilm, bedriftsfilm, " +
-        "employer branding og dekning av arrangementer.",
+      "Du er med på de større prosjektene: reklamefilm, bedriftsfilm, " +
+        "employer branding og arrangementer.",
     ],
     etterord:
-      "Du jobber selvstendig, men du står aldri alene med noe. Vi legger " +
-      "planene sammen, og vi ser på arbeidet til hverandre før det går ut " +
-      "til kunden.",
+      "Ansvaret for en kunde er ditt, fra idé til publisering. Vi har ingen " +
+      "godkjenningsrunde der alt skal innom noen andre først. Vil du ha et " +
+      "blikk på noe, er kollegene der.",
   },
 
   /**
    * Verdiene. Påls ordlyd 30.11.2026, og rekkefølgen er hans.
    *
-   * DE STÅR PÅ JOBBSIDEN OG IKKE PÅ KUNDESIDENE, med vilje: verdier som
-   * står i et salgsargument er pynt, verdier som står i en stillingsannonse
-   * er et løfte om hva man blir målt på.
+   * DE STÅR PÅ JOBBSIDEN OG IKKE PÅ KUNDESIDENE, med vilje: verdier i et
+   * salgsargument er pynt, verdier i en stillingsannonse er et løfte om hva
+   * man blir målt på.
    */
   verdier: {
     tittel: "Tre ting vi måles på",
     ingress:
-      "Dette er de tre tingene vi vil at kundene skal huske oss for, og det " +
-      "er de samme tre vi ser etter hos deg.",
+      "Dette vil vi at kundene skal huske oss for, og det er det samme vi " +
+      "ser etter hos deg.",
     punkter: [
       {
         navn: "Proaktivitet",
         tekst:
-          "Du ser hva som trengs før noen rekker å be om det, og du sier " +
-          "ifra når du mener noe kan bli bedre.",
+          "Du ser hva som trengs før noen ber om det. Og du sier ifra når " +
+          "noe kan bli bedre.",
       },
       {
         navn: "Gode forberedelser",
         tekst:
-          "Vi planlegger dagen før vi drar ut. Det er som regel " +
-          "forberedelsene som avgjør om opptaket blir bra.",
+          "Dagen planlegges før vi drar ut. Forberedelsene avgjør som regel " +
+          "om opptaket blir bra.",
       },
       {
         navn: "Entusiasme",
         tekst:
-          "Folk merker med en gang om den som filmer dem har lyst til å " +
-          "være der. Det er det som får dem til å slappe av foran kamera.",
+          "Folk merker med en gang om den som filmer har lyst til å være " +
+          "der. Det er det som får dem til å slappe av.",
       },
     ],
   },
@@ -165,10 +187,10 @@ export const jobb = {
   krav: {
     tittel: "Dette ser vi etter",
     punkter: [
-      "Du snakker og skriver norsk flytende, siden produksjonsdagene foregår " +
-        "ute hos kunden og på norsk.",
+      "Du snakker og skriver norsk flytende. Produksjonsdagene foregår på " +
+        "norsk, ute hos kunden.",
       "Du kan jobbe på engelsk når det trengs.",
-      "Du har førerkort klasse B, for vi reiser ut til kundene.",
+      "Du har førerkort klasse B. Vi reiser ut til kundene.",
       "Du har jobbet som frilanser.",
       "Du har jobbet i et innholdsbyrå eller et produksjonsselskap.",
     ],
@@ -178,40 +200,32 @@ export const jobb = {
   skjema: {
     tittel: "Søk her",
     ingress:
-      "Vi ber ikke om CV, og du trenger ikke skrive en søknad. Vi vil heller " +
-      "se hva du har laget. Legg ved minst én lenke til arbeid, så er resten " +
-      "korte spørsmål du svarer på med noen klikk. Det tar fem minutter.",
+      "Vi ber ikke om CV, og du trenger ikke skrive en søknad. Vi vil se hva " +
+      "du har laget. Legg ved minst én lenke, så er resten korte spørsmål. " +
+      "Det tar fem minutter.",
   },
 
   /**
    * Personvern, rett over send-knappen.
    *
-   * STÅR HER OG IKKE BARE I PERSONVERNERKLÆRINGEN. Erklæringen er migrert
-   * ordrett fra dagens side og handler om kunder og leads; søkere er en ny
-   * behandling. Den korte versjonen hører uansett hjemme ved knappen, for
-   * det er der spørsmålet stilles.
-   *
-   * SEKS MÅNEDER ER ET LØFTE. Det følger lagringsbegrensningen i GDPR, og
-   * det er Reflektor som må holde det. Endres praksis, endres denne
-   * setningen.
+   * SEKS MÅNEDER ER ET LØFTE, og lengden er valgt fordi den dekker omtrent
+   * avstanden mellom to ansettelser. Endres praksis, endres setningen.
    */
   personvern:
-    "Søknaden din går rett til Pål Barlein på e-post. Vi legger den ikke inn " +
-    "i noe system, og vi deler den ikke med andre. Vi tar vare på den i " +
-    "seks måneder, slik at den er med når vi ansetter neste gang, og så " +
-    "sletter vi den. Vil du at vi sletter den før det, er det bare å sende " +
-    "en e-post til pal@reflektor.no.",
+    "Søknaden går rett til Pål Barlein på e-post. Vi legger den ikke inn i " +
+    "noe system, og vi deler den ikke med andre. Vi tar vare på den i seks " +
+    "måneder, så den er med neste gang vi ansetter, og så sletter vi den. " +
+    "Vil du at vi sletter den før det, send en e-post til pal@reflektor.no.",
 
   /** Kvitteringssiden. */
   kvittering: {
     tittel: "Takk for at du søkte",
     avsnitt: [
-      "Søknaden din ligger nå hos Pål, og han leser alle som kommer inn. Du " +
-        "hører fra oss uansett hva vi lander på.",
-      "Vi ansetter noen ganger i året, så det kan gå litt tid før det " +
-        "passer. Søknaden din er med i vurderingen de neste seks månedene.",
-      "Kom du på noe du glemte, eller vil du vise oss mer? Send en e-post " +
-        "til pal@reflektor.no.",
+      "Søknaden ligger nå hos Pål. Han leser alle som kommer inn, og du " +
+        "hører fra oss uansett.",
+      "Vi ansetter noen ganger i året, så det kan gå litt tid. Søknaden din " +
+        "er med i vurderingen de neste seks månedene.",
+      "Kom du på noe du glemte? Send en e-post til pal@reflektor.no.",
     ],
   },
 } as const;

@@ -73,6 +73,7 @@ const SIST_ENDRET: Record<string, string> = {
   "/personvern": "2026-10-02",
   "/blogg": "2026-10-02",
   "/en": "2026-10-02",
+  "/jobb": "2026-11-30",
 };
 
 /** Datoen cutover ble gjennomført. Brukes der ingenting annet er kjent. */
@@ -150,6 +151,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     { url: url("/om-oss"), priority: 0.6, lastModified: sistEndret("/om-oss") },
     { url: url("/faq"), priority: 0.6, lastModified: sistEndret("/faq") },
+    /*
+      /jobb INN I SITEMAPET 30.11.2026. Den var `noindex` og utelatt fram
+      til da. Reflektor ansetter rundt to innholdsprodusenter i året med
+      skjemaet åpent hele tiden, og en side bare bunnteksten lenker til
+      finner ingen som leter.
+
+      LAV PRIORITET MED VILJE. Den skal finnes, men den skal ikke
+      konkurrere med tjenestesidene om kryping. `/jobb/sendt` står ikke
+      her: en kvittering skal ingen lande på fra søk.
+    */
+    { url: url("/jobb"), priority: 0.4, lastModified: sistEndret("/jobb") },
     /*
       /personvern lå utenfor sitemapet fordi siden var `noindex` — en
       innstilling som var arvet fra stubben og aldri vurdert. Sperren er
