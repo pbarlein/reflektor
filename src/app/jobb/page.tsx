@@ -55,6 +55,22 @@ export default function Jobb() {
             </p>
           ))}
 
+          {/* ── DERFOR REFLEKTOR ─────────────────────────────────── */}
+          <h2 className="mt-14 text-2xl text-balance sm:text-3xl">
+            {jobb.hvorfor.tittel}
+          </h2>
+          <p className="mt-4 leading-relaxed text-pretty text-blekk-dempet">
+            {jobb.hvorfor.ingress}
+          </p>
+          <ul className="mt-6 grid gap-3">
+            {jobb.hvorfor.punkter.map((p) => (
+              <Punkt key={p.slice(0, 24)}>{p}</Punkt>
+            ))}
+          </ul>
+          <p className="mt-5 leading-relaxed text-pretty text-blekk-dempet">
+            {jobb.hvorfor.etterord}
+          </p>
+
           {/* ── DETTE ER JOBBEN ──────────────────────────────────── */}
           <h2 className="mt-14 text-2xl text-balance sm:text-3xl">
             {jobb.jobben.tittel}
@@ -68,7 +84,33 @@ export default function Jobb() {
             {jobb.jobben.etterord}
           </p>
 
-          {/* ── KRAVENE ──────────────────────────────────────────── */}
+          {/* ── VERDIENE ─────────────────────────────────────────── */}
+          <h2 className="mt-14 text-2xl text-balance sm:text-3xl">
+            {jobb.verdier.tittel}
+          </h2>
+          <p className="mt-4 leading-relaxed text-pretty text-blekk-dempet">
+            {jobb.verdier.ingress}
+          </p>
+          {/*
+            TRE KORT, IKKE TRE KULEPUNKTER. Verdiene er det eneste på siden
+            som skal stoppe øyet — de er svaret på «hvem passer her», og de
+            ville forsvunnet i den fjerde strekpunktlista på rad.
+          */}
+          <ul className="mt-6 grid gap-4 sm:grid-cols-3">
+            {jobb.verdier.punkter.map((v) => (
+              <li
+                key={v.navn}
+                className="rounded-flate border border-kant px-5 py-6"
+              >
+                <h3 className="text-lg">{v.navn}</h3>
+                <p className="mt-2 text-[0.9375rem] leading-relaxed text-pretty text-blekk-dempet">
+                  {v.tekst}
+                </p>
+              </li>
+            ))}
+          </ul>
+
+          {/* ── DETTE SER VI ETTER ───────────────────────────────── */}
           <h2 className="mt-14 text-2xl text-balance sm:text-3xl">
             {jobb.krav.tittel}
           </h2>
