@@ -70,14 +70,27 @@ export const jobb = {
     "året.",
 
   /**
-   * Ingressen. Starter med hvorfor faget betyr noe, ikke med hvem vi er.
+   * Ingressen. Åpner med verdiene og et spørsmål til leseren.
    *
-   * REKKEFØLGEN ER BESTILT AV PÅL 30.11.2026: innholdsproduksjonens verdi
-   * først, Reflektor etterpå.
+   * PÅLS EGEN COPY, 30.11.2026, og den er nesten ordrett. Her sto et
+   * avsnitt om at innhold bygger tillit og at historiefortelling slår
+   * annonsebudsjett. Det var også bestilt av Pål, men da han så det på
+   * siden: «litt random og ikke gir så mye slik det står». Han har rett —
+   * det var en påstand om bransjen, ikke en invitasjon til en som vurderer
+   * å bytte jobb.
+   *
+   * ENDRET FRA HANS UTKAST: «Dette er hva kundene skal huske» →
+   * «Det er dette kundene skal huske» (naturlig ordstilling på norsk), og
+   * «innholdsprodusenter i Reflektor» → «innholdsprodusentene i Reflektor»
+   * (bestemt form, siden det er våre vi snakker om). Utropstegnet er hans
+   * og står. Det er det eneste på hele siden.
+   *
+   * REKKEFØLGEN NÅ: hvem vi ser etter, hvem vi er, hvordan vi ansetter.
    */
   ingress: [
-    "Folk kjøper av dem de kjenner. Den kjennskapen bygges med innhold, og " +
-      "en god historie gjør mer for en bedrift enn et stort annonsebudsjett.",
+    "Proaktiv, godt forberedt og alltid entusiastisk! Det er dette kundene " +
+      "skal huske når de tenker på innholdsprodusentene i Reflektor. " +
+      "Kjenner du deg igjen i våre verdier? Da vil vi høre fra deg.",
     "Reflektor er et SoMe-byrå i Oslo. Vi har store merkevarer på " +
       "kundelisten, og i 2025 ble vi kåret til Gaselle-bedrift av Dagens " +
       "Næringsliv.",
@@ -158,9 +171,13 @@ export const jobb = {
    */
   verdier: {
     tittel: "Tre ting vi måles på",
-    ingress:
-      "Dette vil vi at kundene skal huske oss for, og det er det samme vi " +
-      "ser etter hos deg.",
+    /*
+      INGRESSEN ER KORTET NED 30.11.2026. Den sa «dette vil vi at kundene
+      skal huske oss for», som nå er ordrett det samme som åpningen av
+      siden. Å si det to ganger på to skjermhøyder er å si det én gang for
+      mye.
+    */
+    ingress: "Her er hva vi legger i dem.",
     punkter: [
       {
         navn: "Proaktivitet",
