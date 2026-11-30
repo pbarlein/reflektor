@@ -38,7 +38,18 @@ function sider(katalog = APP, prefiks = ""): { rute: string; fil: string }[] {
 }
 
 /** Sider som med vilje står utenfor sitemapet og derfor ikke trenger canonical. */
-const UTENFOR = new Set(["/takk", "/paaminnelse", "/paaminnelse/avbryt"]);
+const UTENFOR = new Set([
+  "/takk",
+  "/paaminnelse",
+  "/paaminnelse/avbryt",
+  /*
+    `/jobb/sendt` ER EN KVITTERING, som `/takk`. Den er `noindex`, den står
+    ikke i sitemapet, og ingen skal lande på den uten å ha sendt inn noe.
+    `/jobb` selv har canonical og står fortsatt i testen — den er en side
+    man kan lenke til, selv om den ikke skal indekseres.
+  */
+  "/jobb/sendt",
+]);
 
 test("alle indekserbare sider setter canonical", () => {
   const mangler = sider()
@@ -53,7 +64,10 @@ test("alle indekserbare sider setter canonical", () => {
 
 test("bloggposten setter canonical på sin egen URL", () => {
   const kilde = readFileSync(`${APP}/blogg/[slug]/page.tsx`, "utf8");
-  assert.ok(kilde.includes("canonical: `${basisUrl()}/blogg/${a.slug}`"), kilde.slice(0, 0));
+  assert.ok(
+    kilde.includes("canonical: `${basisUrl()}/blogg/${a.slug}`"),
+    kilde.slice(0, 0),
+  );
   assert.ok(artikkelSlugs.length > 0);
 });
 
@@ -106,7 +120,10 @@ test("ingen FAQ gjentar en seksjonsoverskrift på samme side", () => {
     );
     for (const f of s.faq) {
       const q = f.sporsmal.toLowerCase().replace(/[?.]/g, "");
-      assert.ok(!seksjoner.has(q), `${s.sti}: «${f.sporsmal}» står begge steder`);
+      assert.ok(
+        !seksjoner.has(q),
+        `${s.sti}: «${f.sporsmal}» står begge steder`,
+      );
     }
   }
 });

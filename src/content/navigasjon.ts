@@ -47,6 +47,8 @@
  * Innholdet er ordbok- og skoleoppgavestoff som ikke konverterer.
  */
 
+import { jobb } from "@/content/jobb";
+
 export type Lenke = { navn: string; sti: string };
 
 /** Hovedmenyen. Rekkefølgen er prioritert, ikke alfabetisk. */
@@ -113,6 +115,18 @@ export const bunnmeny: { tittel: string; lenker: Lenke[] }[] = [
         vil lete.
       */
       { navn: "English", sti: "/en" },
+      /*
+        «SØK JOBB I REFLEKTOR» STÅR SIST OG BARE HER, bestilt 30.11.2026:
+        «anonymt i footer». Siden er `noindex` og står ikke i sitemapet, så
+        dette er den eneste veien inn til den — og det er meningen. En
+        stillingsannonse i headeren eller i sitemapet ville konkurrert med
+        det siden faktisk skal gjøre, og trukket søppel inn i skjemaet.
+
+        SIST I SPALTA, ETTER «English». Rekkefølgen her er hvor ofte noen
+        trenger lenka, og en ledig stilling er det punktet færrest leter
+        etter.
+      */
+      { navn: jobb.lenketekst, sti: jobb.sti },
     ],
   },
 ];

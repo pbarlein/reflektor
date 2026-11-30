@@ -23,7 +23,16 @@ import { randomUUID } from "node:crypto";
 import { avbrytLenke } from "./avbrytsignatur";
 import { faarPaaminnelse, osloTekst, paaminnelseTekst } from "./paaminnelse";
 import { planlagtSending, venterPaaVinduet } from "./sendevindu";
-import { serUtSomEpost } from "./skjemavern";
+import { rensEnLinje, serUtSomEpost } from "./skjemavern";
+import {
+  ERFARING,
+  etikett as finnEtikett,
+  FAGFELT,
+  JANEI,
+  OPPSTART,
+  PROGRAMVARE,
+  type Soknad,
+} from "./soknad";
 import { hortEtikett } from "@/lib/hortomoss";
 
 export type Lead = {
@@ -841,5 +850,165 @@ export async function sendMoteVarsel(opp: {
   } catch (feil) {
     console.error("MØTEVARSEL FEILET", { epost: opp.epost, feil });
     return false;
+  }
+}
+
+/* ──────────────── SØKNAD PÅ STILLING (30.11.2026) ───────────────────── */
+
+/** Emnet på søknadsvarselet. Eget prefiks, så det kan filtreres for seg. */
+export const SOKNAD_EMNE = "NY SØKNAD";
+
+/**
+ * Varselet til Pål når noen søker på jobb.
+ *
+ * EGEN MAL, IKKE LEADVARSELET. Et lead er noen som vil kjøpe; en søker er
+ * noen som vil ansettes. «Avsender», «Behov», «Påminnelse sendes» og
+ * «Ring ASAP for å booke møte» gir ingen mening her, og en mal som later
+ * som om de to er det samme ville gjort begge dårligere.
+ *
+ * ───────────────────── DEN VIKTIGE REGELEN I DENNE FILA ──────────────────
+ *
+ * BARE LENKER TIL KJENTE VERTER BLIR KLIKKBARE. Instagram, YouTube, Vimeo,
+ * Google Drive og Dropbox er sjekket mot hver sin liste i jobblenker.ts, og
+ * de rendres som lenker. Porteføljefeltet kan peke hvor som helst, og det
+ * rendres derfor som REN TEKST — adressen står der i sin helhet, men den er
+ * ikke ett klikk unna.
+ *
+ * Det er ikke overdreven forsiktighet. Et søknadsskjema er den enkleste
+ * måten å få en daglig leder til å åpne en adresse en fremmed har valgt,
+ * og forskjellen mellom å klikke og å kopiere er at man leser adressen
+ * underveis.
+ */
+export async function sendSoknadVarsel(opp: {
+  soknad: Soknad;
+  moterKravene: boolean;
+}): Promise<void> {
+  const s = opp.soknad;
+
+  const liste = (verdier: string[], fra: typeof FAGFELT) =>
+    verdier.map((v) => finnEtikett(v, fra)).join(", ") || TOM;
+
+  const rader: [string, string, string][] = [
+    ["Navn", s.navn, esc(s.navn)],
+    [
+      "Mobilnummer",
+      s.telefon,
+      `<a href="tel:${esc(s.telefon.replace(/[^\d+]/g, ""))}">${esc(s.telefon)}</a>`,
+    ],
+    ["E-post", s.epost, `<a href="mailto:${esc(s.epost)}">${esc(s.epost)}</a>`],
+    ["Bosted", s.bosted, esc(s.bosted)],
+    ["Norsk", finnEtikett(s.norsk, JANEI), esc(finnEtikett(s.norsk, JANEI))],
+    [
+      "Engelsk",
+      finnEtikett(s.engelsk, JANEI),
+      esc(finnEtikett(s.engelsk, JANEI)),
+    ],
+    [
+      "Førerkort B",
+      finnEtikett(s.forerkort, JANEI),
+      esc(finnEtikett(s.forerkort, JANEI)),
+    ],
+    [
+      "Frilans",
+      finnEtikett(s.frilans, ERFARING),
+      esc(finnEtikett(s.frilans, ERFARING)),
+    ],
+    ["Byrå", finnEtikett(s.byra, ERFARING), esc(finnEtikett(s.byra, ERFARING))],
+    ["Gjør selv", liste(s.fagfelt, FAGFELT), esc(liste(s.fagfelt, FAGFELT))],
+    [
+      "Programvare",
+      liste(s.programvare, PROGRAMVARE),
+      esc(liste(s.programvare, PROGRAMVARE)),
+    ],
+    [
+      "Kan begynne",
+      finnEtikett(s.oppstart, OPPSTART),
+      esc(finnEtikett(s.oppstart, OPPSTART)),
+    ],
+    ["Lønnsønske", s.lonn || TOM, esc(s.lonn || TOM)],
+  ];
+
+  /*
+    KRAVLINJA ØVERST. Pål leser dette på telefon, og det første han vil vite
+    er om de fem kravene er møtt. Den sier ALDRI at søknaden er avvist —
+    skjemaet sender alt — bare hva avkryssingene sier.
+  */
+  const kravlinje = opp.moterKravene
+    ? "✓ Møter språk- og førerkortkravene"
+    : "⚠ Mangler ett eller flere av kravene (norsk, engelsk, førerkort)";
+
+  const tekst = [
+    kravlinje,
+    "",
+    ...rader.map(([navn, verdi]) => `${navn}: ${verdi}`),
+    "",
+    "Arbeid:",
+    ...(s.lenker.length
+      ? s.lenker.map((l) => `  ${l.etikett}: ${l.url}`)
+      : [`  ${TOM}`]),
+    ...(s.avvisteLenker.length
+      ? [
+          "",
+          "Avviste adresser:",
+          ...s.avvisteLenker.map((a) => `  ${a.etikett}: ${a.grunn}`),
+        ]
+      : []),
+    "",
+    "Om arbeidet:",
+    s.tekst,
+  ].join("\n");
+
+  const lenkerad = (l: (typeof s.lenker)[number]) =>
+    l.trygg
+      ? `<tr><td style="padding:0 16px 6px 0;color:#6b6258;white-space:nowrap">${esc(l.etikett)}</td><td style="padding:0 0 6px"><a href="${esc(l.url)}">${esc(l.url)}</a></td></tr>`
+      : /*
+          IKKE KLIKKBAR. Porteføljefeltet godtar alle verter, og en adresse
+          vi ikke kjenner skal leses før den åpnes. Verten står med fete
+          typer, så det første øyet treffer er hvor lenka går.
+        */
+        `<tr><td style="padding:0 16px 6px 0;color:#6b6258;white-space:nowrap">${esc(l.etikett)}</td><td style="padding:0 0 6px"><span style="word-break:break-all">${esc(l.url)}</span><br><span style="color:#6b6258;font-size:14px">Ukjent vert — <strong>${esc(l.vert)}</strong>. Kopier adressen hvis du vil åpne den.</span></td></tr>`;
+
+  const html = [
+    '<div style="font-family:system-ui,-apple-system,Segoe UI,sans-serif;font-size:16px;line-height:1.6;color:#2a2521">',
+    opp.moterKravene
+      ? `<p style="margin:0 0 20px;padding:14px 16px;background:#eef6ee;border-left:4px solid #3f7d44;border-radius:4px"><strong>${esc(kravlinje)}</strong></p>`
+      : `<p style="margin:0 0 20px;padding:14px 16px;background:#fdece9;border-left:4px solid #d8441f;border-radius:4px"><strong>${esc(kravlinje)}</strong></p>`,
+    '<table cellpadding="0" cellspacing="0" border="0" style="font-size:16px;line-height:1.6">',
+    ...rader.map(
+      ([navn, , verdi]) =>
+        `<tr><td style="padding:0 16px 6px 0;color:#6b6258;white-space:nowrap">${navn}</td><td style="padding:0 0 6px">${verdi}</td></tr>`,
+    ),
+    "</table>",
+    '<p style="margin:24px 0 4px;color:#6b6258">Arbeid:</p>',
+    '<table cellpadding="0" cellspacing="0" border="0" style="font-size:16px;line-height:1.6">',
+    ...s.lenker.map(lenkerad),
+    "</table>",
+    ...(s.avvisteLenker.length
+      ? [
+          '<p style="margin:20px 0 4px;color:#6b6258">Avviste adresser:</p>',
+          '<ul style="margin:0;padding-left:20px;color:#6b6258;font-size:14px">',
+          ...s.avvisteLenker.map(
+            (a) => `<li>${esc(a.etikett)}: ${esc(a.grunn)}</li>`,
+          ),
+          "</ul>",
+        ]
+      : []),
+    '<p style="margin:24px 0 4px;color:#6b6258">Om arbeidet:</p>',
+    `<p style="white-space:pre-wrap;margin:0">${esc(s.tekst)}</p>`,
+    `<p style="margin:24px 0 0"><a href="mailto:${esc(s.epost)}?subject=${encodeURIComponent("Søknaden din til Reflektor")}" style="display:inline-block;padding:13px 20px;border:1px solid #d6cfc6;border-radius:8px;color:#2a2521;text-decoration:none">Svar ${esc(s.navn.trim().split(/\s+/)[0]?.slice(0, 40) ?? "søkeren")}</a></p>`,
+    "</div>",
+  ].join("");
+
+  try {
+    await send({
+      til: MOTTAKER,
+      emne: `${SOKNAD_EMNE} – ${rensEnLinje(s.navn) || s.epost}`,
+      tekst,
+      html,
+      svarTil: s.epost,
+    });
+  } catch (feil) {
+    console.error("SØKNADSVARSEL FEILET", { epost: s.epost, feil });
+    throw feil;
   }
 }
