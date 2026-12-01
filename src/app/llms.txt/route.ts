@@ -104,6 +104,7 @@ function lag(): string {
     `- ${site.kontakt.firma}, org.nr. ${site.kontakt.orgnr}, ` +
       `${site.kontakt.adresse}`,
     `- ${site.kontakt.epost}, ${site.kontakt.telefon}`,
+    `- Åpningstider: ${site.kontakt.apningstider.tekst.toLowerCase()}`,
     "",
     "## English",
     "",

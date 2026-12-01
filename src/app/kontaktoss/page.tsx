@@ -82,6 +82,9 @@ export default function KontaktOss() {
                     {site.kontakt.telefon}
                   </a>
                 </p>
+                <p className="mt-3">
+                  Åpningstider: {site.kontakt.apningstider.tekst.toLowerCase()}
+                </p>
               </div>
 
               {/*

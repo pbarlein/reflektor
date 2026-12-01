@@ -82,6 +82,15 @@ export function OrganisasjonSchema() {
       value: site.kontakt.orgnr.replace(/\s/g, ""),
     },
     areaServed: "NO",
+    // Lagt til 01.12.2026. Tidene leses fra site.ts, som forklarer kilden.
+    openingHoursSpecification: [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        opens: site.kontakt.apningstider.opens,
+        closes: site.kontakt.apningstider.closes,
+      },
+    ],
     /*
      * HVA REFLEKTOR KAN, som maskinlesbare emner.
      *
@@ -163,6 +172,14 @@ export function OrganisasjonSchema() {
       // nettleseren samme dag. Kart-ID-en er hentet fra profilen selv.
       "https://maps.google.com/?cid=11039054247036266792",
       "https://www.proff.no/selskap/reflektor-%7C-some-byr%C3%A5-oslo/oslo/fotografering/IFBW9XA00G3",
+      // Lagt til 01.12.2026. Tre katalogprofiler Reflektor selv styrer, alle
+      // åpnet i nettleseren samme dag og kontrollert: navn Reflektor, Oslo,
+      // og samme pris og tjenester som her. Clutch og Sortlist var blant de
+      // mest siterte domenene i AEO-målingen i november; bestpris.no siteres
+      // av Perplexity. Slettes en profil, skal lenken ut herfra også.
+      "https://clutch.co/profile/reflektor",
+      "https://www.sortlist.com/agency/reflektor",
+      "https://bestpris.no/beste-markedsforingsbyraa/oslo/reflektor-as",
     ],
     /*
      * AggregateRating — og la det være helt klart hva den kan og ikke kan.
@@ -187,7 +204,8 @@ export function OrganisasjonSchema() {
      * for at det gjør nytte et sted vi ikke måler.
      *
      * ratingValue må være et tall i JSON, ikke «5,0» med norsk komma.
-     * ratingCount er alle elleve; reviewCount er de ni med tekst. Begge
+     * ratingCount er alle tolv (11 fram til 01.12.2026); reviewCount er de
+     * ni med tekst som er kontrollert. Begge
      * deler er presist, og forskjellen er ikke tilfeldig.
      *
      * TALLET MÅ ETTERSES. Se merknaden ved googleProfil.
