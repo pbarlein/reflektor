@@ -99,32 +99,49 @@ export const jobb = {
   ],
 
   /**
-   * «Hvorfor jobbe hos oss» — hele grunnen til at en god frilanser skulle
-   * ønske seg fast jobb.
+   * «Hvorfor jobbe hos oss».
    *
-   * PÅLS EGNE ORD, 30.11.2026: målet er å være det beste stedet å jobbe for
-   * kreative folk som ikke ønsker å bruke tid på salg, økonomi og andre
-   * tidstyver i en frilansers hverdag.
+   * SKREVET OM 01.12.2026. Første versjon var bygget som en rømningsvei fra
+   * frilanslivet: «Du slipper å selge», «Du slipper fakturaer», «Mye av det
+   * handler om å fjerne tidstyvene». Påls dom: «litt for konsulent-vibe i
+   * forkledning». Han har rett i begge deler — formen var en
+   * smertepunktsliste, og innholdet tok for gitt at leseren er en sliten
+   * frilanser.
+   *
+   * DET ER FEIL PUBLIKUM Å SKRIVE FOR ALENE. Reflektor ansetter også folk
+   * som sitter godt i et annet byrå, og en tekst som beskriver dagens jobb
+   * deres som noe man rømmer fra, skremmer dem bort. Ingressen sier derfor
+   * eksplisitt at begge veier inn er like gode, og etterordet gjentar det.
+   *
+   * DET STERKESTE ARGUMENTET OVERFOR EN BYRÅPERSON STÅR NÅ FØRST: du følger
+   * en kunde hele veien og er ikke bare den som filmer eller bare den som
+   * klipper. I et større hus er man som regel ett ledd. Tidstyvene er
+   * fortsatt nevnt, men som ett punkt av fem, ikke som ryggraden.
+   *
+   * PÅLS EGET MÅL STÅR UENDRET: det beste stedet i Norge for kreative folk
+   * å jobbe.
    */
   hvorfor: {
     tittel: "Hvorfor jobbe hos oss",
     ingress:
-      "Målet vårt er å være det beste stedet i Norge å jobbe for folk som " +
-      "lever av å lage ting. Mye av det handler om å fjerne tidstyvene.",
+      "Målet vårt er å være det beste stedet i Norge for kreative folk å " +
+      "jobbe. Enten du er frilanser i dag eller sitter godt i et annet " +
+      "byrå, er det noen ting vi tror du vil merke her.",
     punkter: [
-      "Du slipper å selge. Kundene er der allerede, og du bruker dagene på " +
-        "å lage innhold til dem.",
-      "Du slipper fakturaer og purringer. Lønna kommer på samme dato hver " +
-        "måned.",
-      "Du jobber med merkevarer folk kjenner igjen, fra første uke.",
+      "Du gjør hele jobben: idé, opptak, klipp og publisering. Mange " +
+        "steder er man bare ett av de leddene.",
+      "Kundene er der allerede. Dagene går med til å lage innhold, ikke " +
+        "til å skaffe oppdrag eller skrive tilbud.",
+      "Lønna kommer på samme dato hver måned, og du har ingen fakturaer " +
+        "som må purres.",
       "Du får kolleger som kan faget. De er der når du vil diskutere en " +
         "idé, og de lar deg være i fred når du ikke vil.",
-      "Du kommer til å lære mye. Vi produserer hver uke, for mange slags " +
-        "kunder.",
+      "Vi produserer hver uke, for mange slags kunder. Det er den raskeste " +
+        "måten å bli bedre på.",
     ],
     etterord:
-      "Vi tror folk gjør sitt beste arbeid når de får konsentrere seg om det " +
-      "de er gode til. Derfor er jobben lagt opp slik.",
+      "Det spiller ingen rolle om du kommer fra frilanstilværelsen eller " +
+      "fra en fast jobb et annet sted. Vi ser på arbeidet.",
   },
 
   /**
