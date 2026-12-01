@@ -124,8 +124,8 @@ export const jobb = {
   hvorfor: {
     tittel: "Hvorfor jobbe hos oss",
     ingress:
-      "Målet vårt er å være det beste stedet i Norge for kreative folk å " +
-      "jobbe. Enten du er frilanser i dag eller sitter godt i et annet " +
+      "Målet vårt er å være den beste arbeidsplassen i Norge for kreative " +
+      "folk. Enten du er frilanser i dag eller sitter godt i et annet " +
       "byrå, er det noen ting vi tror du vil merke her.",
     punkter: [
       "Du gjør hele jobben: idé, opptak, klipp og publisering. Mange " +
