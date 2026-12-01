@@ -82,6 +82,15 @@ export function OrganisasjonSchema() {
       value: site.kontakt.orgnr.replace(/\s/g, ""),
     },
     areaServed: "NO",
+    // Lagt til 01.12.2026. Tidene leses fra site.ts, som forklarer kilden.
+    openingHoursSpecification: [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        opens: site.kontakt.apningstider.opens,
+        closes: site.kontakt.apningstider.closes,
+      },
+    ],
     /*
      * HVA REFLEKTOR KAN, som maskinlesbare emner.
      *
@@ -187,7 +196,8 @@ export function OrganisasjonSchema() {
      * for at det gjør nytte et sted vi ikke måler.
      *
      * ratingValue må være et tall i JSON, ikke «5,0» med norsk komma.
-     * ratingCount er alle elleve; reviewCount er de ni med tekst. Begge
+     * ratingCount er alle tolv (11 fram til 01.12.2026); reviewCount er de
+     * ni med tekst som er kontrollert. Begge
      * deler er presist, og forskjellen er ikke tilfeldig.
      *
      * TALLET MÅ ETTERSES. Se merknaden ved googleProfil.

@@ -528,3 +528,20 @@ Pål Barlein står med navn, tittel, e-post og telefon i en mørk sidekolonne p�
   sannsynligvis der flertallet av besøkende er. Må sjekkes separat.
 - **Faktisk LCP.** FCP på 6,3 s er reell; LCP er trolig verre.
 - **Eksakt gateadresse og org.nr.** til NAP-blokken.
+
+## Åpningstider og anmeldelsestall (01.12.2026)
+
+Bestilt av Pål etter oppsettet av ChatGPT-bedriftsprofilen (Business Hub).
+Profilen, Google-profilen og Bing Places viser mandag–fredag 08–16;
+nettsiden sa ingenting. Lagt inn ett sted, `site.kontakt.apningstider`, og
+lest derfra i bunntekst, på /kontaktoss, i llms.txt og som
+`openingHoursSpecification` i Organization-schemaet. Endres tidene, må
+Google-profilen og ChatGPT-profilen følge med.
+
+Google-profilen viste 5,0 og 12 anmeldelser samme dag (var 11).
+`googleProfil.antall` er 12. `medTekst` står på 9 fordi den tolvte ikke er
+kontrollert for tekst.
+
+DNS: Pål lot Claude legge inn TXT-poster på
+`openai-business-profile.www.reflektor.no` hos one.com for å bekrefte
+domenet overfor OpenAI. Ingen andre poster er rørt.

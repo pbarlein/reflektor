@@ -178,7 +178,12 @@ export const klarerteAnmeldelser = anmeldelser.filter((a) => a.klarert);
  *
  * TALLENE MÅ ETTERSES. De endrer seg når noen legger igjen en ny anmeldelse.
  * Sjekk lenken over før lansering, og ved hver gjennomgang av forsiden.
- * Står det noe annet enn 5,0 og 11 der, er siden feil.
+ * Står det noe annet enn 5,0 og 12 der (11 fram til 01.12.2026), er siden feil.
+ *
+ * OPPDATERT 01.12.2026: Google-profilen viser 5,0 og 12 anmeldelser (lest
+ * via Google Places samme dag). `antall` er satt til 12. `medTekst` står på
+ * 9: den tolvte er ikke kontrollert for tekst, og et for lavt tall er
+ * tryggere enn et gjettet.
  *
  * FORTSATT INGEN AggregateRating-schema. At tallet er sant gjør det ikke
  * lovlig å merke opp: Google regner anmeldelser av en enhet, på enhetens
@@ -186,8 +191,8 @@ export const klarerteAnmeldelser = anmeldelser.filter((a) => a.klarert);
  */
 export const googleProfil = {
   snitt: "5,0",
-  antall: 11,
+  antall: 12,
   medTekst: 9,
   url: "https://www.google.com/maps/place/?q=place_id:ChIJv6K0bydvQUYRKCndqlmZMpk",
-  hentet: "2026-09-16",
+  hentet: "2026-12-01",
 } as const;

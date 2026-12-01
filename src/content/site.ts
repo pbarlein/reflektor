@@ -34,6 +34,25 @@ export const site = {
     orgnr: "926 974 270",
     adresse: "Tvetenveien 162, 0671 Oslo",
     firma: "Reflektor AS",
+    /*
+     * ÅPNINGSTIDER, lagt til 01.12.2026 (bestilt av Pål: «fiks alt» etter
+     * gjennomgangen av ChatGPT-bedriftsprofilen).
+     *
+     * KILDEN ER GOOGLE-PROFILEN, lest 01.12.2026: mandag–fredag 08–16,
+     * lørdag og søndag stengt. Samme tider er lagt inn i ChatGPT Business
+     * Hub samme dag, og Bing Places viser «stenger 16:00». Nettsiden var
+     * den eneste kilden som ikke sa noe, verken i tekst, schema eller
+     * llms.txt. Krysskildekonsistens er grunnen til at de står her.
+     *
+     * ENDRES TIDENE, må Google-profilen, ChatGPT-profilen og dette feltet
+     * følge hverandre. `tekst` vises i bunntekst, på /kontaktoss og i
+     * llms.txt; `opens`/`closes` går i openingHoursSpecification.
+     */
+    apningstider: {
+      tekst: "Mandag–fredag 08–16",
+      opens: "08:00",
+      closes: "16:00",
+    },
   },
 
   // Brukes i Organization-schema. Gaselle-status er et konkret tillitssignal.

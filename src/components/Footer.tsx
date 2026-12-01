@@ -54,6 +54,8 @@ export function Footer() {
               >
                 {site.kontakt.telefon}
               </a>
+              <br />
+              Åpningstider: {site.kontakt.apningstider.tekst.toLowerCase()}
             </address>
           </div>
 
