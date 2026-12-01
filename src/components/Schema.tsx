@@ -172,6 +172,14 @@ export function OrganisasjonSchema() {
       // nettleseren samme dag. Kart-ID-en er hentet fra profilen selv.
       "https://maps.google.com/?cid=11039054247036266792",
       "https://www.proff.no/selskap/reflektor-%7C-some-byr%C3%A5-oslo/oslo/fotografering/IFBW9XA00G3",
+      // Lagt til 01.12.2026. Tre katalogprofiler Reflektor selv styrer, alle
+      // åpnet i nettleseren samme dag og kontrollert: navn Reflektor, Oslo,
+      // og samme pris og tjenester som her. Clutch og Sortlist var blant de
+      // mest siterte domenene i AEO-målingen i november; bestpris.no siteres
+      // av Perplexity. Slettes en profil, skal lenken ut herfra også.
+      "https://clutch.co/profile/reflektor",
+      "https://www.sortlist.com/agency/reflektor",
+      "https://bestpris.no/beste-markedsforingsbyraa/oslo/reflektor-as",
     ],
     /*
      * AggregateRating — og la det være helt klart hva den kan og ikke kan.
