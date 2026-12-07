@@ -8,6 +8,7 @@ import {
 } from "@/components/Schema";
 import { hentTekst } from "@/components/Slot";
 import { site } from "@/content/site";
+import { Alternativene } from "@/components/forside/Alternativene";
 import { Anmeldelsesseksjon } from "@/components/forside/Anmeldelsesseksjon";
 import { Arbeidet } from "@/components/forside/Arbeidet";
 import { Arbeidsrutenett } from "@/components/forside/Arbeidsrutenett";
@@ -228,6 +229,17 @@ export default function Forside() {
         gjennom halve forsiden.
       */}
       <Pris />
+      {/*
+        DE FIRE INNVENDINGENE, RETT ETTER PRISEN. Flyttet opp hit
+        07.12.2026 fra FAQ-seksjonen nederst, der de ble åpnet mest av alle
+        ti. Begrunnelsen og målingen står i Alternativene.tsx.
+
+        FØR «SLIK JOBBER VI», som i dag heter Arbeidsrutenett — seksjonen
+        med det navnet ble lagt ned 02.10.2026, og de tre stegene lever
+        videre der. Rekkefølgen er altså pris → innvendingene mot prisen →
+        hvordan arbeidet foregår.
+      */}
+      <Alternativene />
       <Arbeidsrutenett />
       {/*
         DETTE INNGÅR ER FLYTTET OVER «UTENOM ABONNEMENTET» 02.10.2026,

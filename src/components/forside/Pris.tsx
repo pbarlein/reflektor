@@ -182,25 +182,96 @@ export function Pris() {
                   Reflektor har dokumentert. Men den er ikke lenger
                   seksjonens største element, og det er hele rettelsen.
                 */}
-                <p className="mt-8 flex flex-wrap items-baseline gap-x-3 gap-y-1 border-t border-[color:var(--kant-pa-dyp)] pt-6 sm:mt-10 sm:pt-7">
-                  <span className="display text-[2rem] leading-none tabular-nums sm:text-[2.5rem]">
-                    {tilbud.prisPerManed.toLocaleString("nb-NO")}
-                  </span>
-                  <span className="text-[0.9375rem] tracking-[0.02em] text-pa-dyp-dempet">
-                    kr/mnd
-                  </span>
-                  <span
-                    aria-hidden
-                    className="px-1 text-pa-dyp-dempet/60 select-none"
+                {/*
+                  PRISLINJA ER SELV KLIKKFLATEN, lagt til 07.12.2026.
+                  «Hva inngår» sto 6,5 skjermer lenger ned på 390 px — den
+                  som nettopp har lest prisen, må kunne se hva den dekker
+                  uten å rulle dit og tilbake.
+
+                  <details> OG IKKE JAVASCRIPT. Utvideren virker uten
+                  hydrering, altså også på den første rendringen og for den
+                  som blokkerer skript. Samme begrunnelse som i FAQ-
+                  seksjonen, der mønsteret står forklart.
+
+                  HELE LINJA ER DEL AV <summary>, ikke bare lenketeksten.
+                  Prisen er det blikket står på, og en liten lenke under
+                  den er et mindre treffpunkt enn flaten som allerede har
+                  oppmerksomheten.
+
+                  ALT INNE I <summary> ER FRASEINNHOLD — `span`, ikke `p`.
+                  Et avsnitt inne i summary er ugyldig markering, og
+                  markering:check er ikke stedet å oppdage det.
+
+                  LISTA ER `tilbud.inngarKort`, samme kilde som seksjonen
+                  «Dette inngår» lenger ned og som FAQ-svaret om hva
+                  abonnementet dekker. Den LANGE `tilbud.inngar` ligger
+                  fortsatt i JSON-LD-en og er kanonisk — se site.ts. Ingen
+                  ny påstand står her.
+
+                  `data-cta` ER ET MÅLEPUNKT FOR CLARITY, satt opp der av
+                  Cowork — samme mønster som `cta-pris` under. Ingen
+                  sporing er lagt inn i koden eller i GTM.
+                */}
+                <details className="group mt-8 border-t border-[color:var(--kant-pa-dyp)] pt-6 sm:mt-10 sm:pt-7">
+                  <summary
+                    data-cta="pris-inkludert"
+                    className="cursor-pointer list-none [&::-webkit-details-marker]:hidden"
                   >
-                    ·
-                  </span>
-                  <span className="text-[1.0625rem] text-pretty">
-                    {hentTekst(front, "front.price.h2") ?? (
-                      <TbdMarkor id="front.price.h2" />
-                    )}
-                  </span>
-                </p>
+                    <span className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                      <span className="display text-[2rem] leading-none tabular-nums sm:text-[2.5rem]">
+                        {tilbud.prisPerManed.toLocaleString("nb-NO")}
+                      </span>
+                      <span className="text-[0.9375rem] tracking-[0.02em] text-pa-dyp-dempet">
+                        kr/mnd
+                      </span>
+                      <span
+                        aria-hidden
+                        className="px-1 text-pa-dyp-dempet/60 select-none"
+                      >
+                        ·
+                      </span>
+                      <span className="text-[1.0625rem] text-pretty">
+                        {hentTekst(front, "front.price.h2") ?? (
+                          <TbdMarkor id="front.price.h2" />
+                        )}
+                      </span>
+                    </span>
+
+                    <span className="mt-4 flex items-center gap-2.5 text-[0.9375rem] text-pa-dyp-dempet transition-colors group-hover:text-pa-dyp motion-reduce:transition-none">
+                      <span className="underline underline-offset-4">
+                        Se hva som er inkludert
+                      </span>
+                      {/*
+                        PLUSS SOM BLIR MINUS, samme tegn som i FAQ-
+                        seksjonen. To `span` med bakgrunn og ikke et
+                        ikonbibliotek: det er to piksler strek, og de
+                        trenger ingen fil.
+                      */}
+                      <span
+                        aria-hidden
+                        className="relative block size-3 shrink-0"
+                      >
+                        <span className="absolute top-1/2 left-0 h-px w-3 -translate-y-1/2 bg-current" />
+                        <span className="absolute top-0 left-1/2 h-3 w-px -translate-x-1/2 bg-current transition-transform duration-200 group-open:scale-y-0 motion-reduce:transition-none" />
+                      </span>
+                    </span>
+                  </summary>
+
+                  <ul className="mt-5 grid gap-2.5 border-t border-[color:var(--kant-pa-dyp)] pt-5">
+                    {tilbud.inngarKort.map((punkt) => (
+                      <li
+                        key={punkt}
+                        className="flex gap-3 text-[0.9375rem] leading-relaxed text-pretty text-pa-dyp-dempet"
+                      >
+                        <span
+                          aria-hidden
+                          className="mt-2.5 h-px w-3.5 shrink-0 bg-[color:var(--kant-pa-dyp)]"
+                        />
+                        <span>{punkt}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
               </div>
             </div>
 

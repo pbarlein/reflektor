@@ -320,31 +320,59 @@ export function delAvsnitt(
 }
 
 /**
- * Forsidens ti spørsmål: de seks godkjente slot-svarene fra front.ts, så de
- * fire som hentes herfra.
+ * Forsidens SEKS EGNE spørsmål: de godkjente slot-svarene fra front.ts.
  *
- * ÉN KILDE, TO FORBRUKERE. Både FAQ-seksjonen på forsiden og FAQPage-
- * markeringen i JSON-LD leser denne. Før lå sammensetningen i page.tsx og
- * markeringen bygde sin egen liste fra bare de seks slotsene — altså sa
- * siden ti spørsmål og markeringen seks. Det er den typen avvik ingen
- * oppdager, fordi det ene er usynlig.
+ * ÉN KILDE, TO FORBRUKERE. Både FAQ-seksjonen nederst på forsiden og
+ * FAQPage-markeringen i JSON-LD leser denne. Før lå sammensetningen i
+ * page.tsx og markeringen bygde sin egen liste — altså viste siden ti
+ * spørsmål og markeringen seks. Det er den typen avvik ingen oppdager,
+ * fordi det ene er usynlig.
  *
- * REKKEFØLGEN ER IKKE TILFELDIG. De seks først er skrevet for posisjonen
- * rett før skjemaet og er korte. De fire fra /faq er 640–900 tegn og
- * besvarer alternativene — de hører hjemme etter, ikke foran, fordi den som
- * bare skummer skal møte de korte først.
+ * DE SEKS ER KORTE OG SKREVET FOR POSISJONEN RETT FØR SKJEMAET. De fire
+ * lange fra /faq står i `forsidensAlternativer` og er flyttet opp under
+ * prisen — se kommentaren der.
  *
  * Et slot uten godkjent tekst faller ut i stedet for å rendres som et tomt
  * trekkspill. Det skjuler ingenting: seksjonens slots står fortsatt i
  * front.ts og fanges av content:check.
  */
-export const forsidensSporsmal: FaqPunkt[] = [
-  ...slotsISeksjon(front, 6).flatMap((slot) => {
+export const forsidensEgne: FaqPunkt[] = slotsISeksjon(front, 6).flatMap(
+  (slot) => {
     if (!slot.verdi) return [];
     const [sporsmal, ...resten] = slot.verdi.split("|");
     return [{ sporsmal: sporsmal.trim(), svar: resten.join("|").trim() }];
-  }),
-  ...forsidensTillegg.map(hentFaq),
+  },
+);
+
+/**
+ * DE FIRE SOM BESVARER ALTERNATIVENE, hentet fra /faq.
+ *
+ * SKILT UT SOM EGEN LISTE 07.12.2026. Fram til da sto alle ti i samme
+ * trekkspill nederst på forsiden, rett over skjemaet. Clarity viser at det
+ * er nøyaktig disse fire som åpnes mest — og de besvarer hver sin
+ * innvending mot å kjøpe: ansette selv, annonsere i stedet, er prisen høy,
+ * hva kan vi forvente.
+ *
+ * Fire av ti åpnes mest, og de sto som nummer sju til ti. Nå står de rett
+ * under prisen, der innvendingen oppstår. De seks korte står fortsatt
+ * nederst — se Faq.tsx — og ingen av dem vises to steder.
+ *
+ * REFERANSE OG IKKE KOPI. Teksten ligger bare ett sted, i `faqSporsmal`.
+ */
+export const forsidensAlternativer: FaqPunkt[] = forsidensTillegg.map(hentFaq);
+
+/**
+ * Alle tiene forsiden viser, i den rekkefølgen de står i DOM-en.
+ *
+ * INGEN SEKSJON RENDRER DENNE LENGER. Etter 07.12.2026 rendrer
+ * Alternativene.tsx de fire og Faq.tsx de seks. Lista står fordi det er
+ * den som svarer på spørsmålet «hva viser forsiden til sammen», og det er
+ * nettopp det tests/faq.test.ts kontrollerer mot /faq: at ingen av de ti
+ * er merket opp to steder, og at ingen av dem er borte.
+ */
+export const forsidensSporsmal: FaqPunkt[] = [
+  ...forsidensEgne,
+  ...forsidensAlternativer,
 ];
 
 /**
@@ -353,7 +381,7 @@ export const forsidensSporsmal: FaqPunkt[] = [
  * GOOGLE FORBYR DET EKSPLISITT. Retningslinjene for FAQPage sier at samme
  * spørsmål og svar ikke skal merkes opp på flere sider på samme nettsted.
  * De fire i `forsidensTillegg` er hentet fra /faq, og /faq sender alle
- * tjue. Uten dette filteret sto de fire som FAQPage-entiteter på to
+ * tjue. Uten dette skillet sto de fire som FAQPage-entiteter på to
  * URL-er, og da er det tilfeldig hvilken av dem som blir sitert.
  *
  * DETTE ER IKKE FEILEN SOM BLE RETTET OVER. Den var at seksjonen VISTE ti
@@ -363,8 +391,9 @@ export const forsidensSporsmal: FaqPunkt[] = [
  * besvarer alternativene rett før skjemaet. Det er bare maskinen som får
  * dem ett sted, og det stedet er /faq.
  *
- * `forsidensSporsmal` er fortsatt det seksjonen rendrer. Rør ikke den.
+ * SKILLET LIGGER NÅ I LISTENE SELV og ikke i et filter her: `forsidensEgne`
+ * er de seks, og de fire står for seg i `forsidensAlternativer`. Det er
+ * samme utfall som før, men det kan ikke komme i utakt — det var filteret
+ * som kunne, ved å lete etter spørsmål som ikke lenger het det samme.
  */
-export const forsidensSporsmalForMarkup: FaqPunkt[] = forsidensSporsmal.filter(
-  (p) => !forsidensTillegg.some((s) => s === p.sporsmal),
-);
+export const forsidensSporsmalForMarkup: FaqPunkt[] = forsidensEgne;

@@ -120,6 +120,19 @@ export const omoss = {
       "Vi lager komplett strategiforslag til SoMe i løpet av 3 virkedager",
     tekst:
       "Lyst til å møte oss? Book en uforpliktende prat – vi holder til i Oslo og jobber med bedrifter i hele Norge. Fortell oss om bedriften din, og vi lager et komplett strategiforslag til SoMe i løpet av 3 virkedager. Sammen planlegger vi første shoot og kommer i gang på kort tid!",
-    knapp: "Få et strategiforslag",
+
+    /**
+     * «Book en uforpliktende prat» var ren tekst fram til 07.12.2026.
+     * Setningen ber om en handling, og det fantes ingen vei til den herfra.
+     *
+     * /book er bookingkalenderen. Den er en Bulk Redirect i Vercel og ikke
+     * en rute i dette repoet — se kommentaren over /booking i
+     * next.config.ts, og unntaket i scripts/lenkesjekk.ts.
+     *
+     * KNAPPEN ER BORTE, og det er grunnen til at feltet `knapp` er fjernet.
+     * Her sto «Få et strategiforslag» med lenke til /#kontakt. Skjemaet
+     * står nå i samme boks, så knappen pekte forbi det den ba om.
+     */
+    lenker: [{ tekst: "Book en uforpliktende prat", sti: "/book" }],
   },
 };

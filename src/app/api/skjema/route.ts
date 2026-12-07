@@ -9,7 +9,7 @@ import {
 } from "@/lib/kontaktfelt";
 import { sendLeadPaEpost, type Lead } from "@/lib/lead";
 import { sendEpost1TilNyttLead } from "@/lib/leadutsending";
-import { basisUrl } from "@/lib/miljo";
+import { basisUrl, erProduksjon } from "@/lib/miljo";
 import { innenforVinduet } from "@/lib/sendevindu";
 import {
   foroftig,
@@ -324,7 +324,42 @@ export async function POST(req: NextRequest) {
         return;
       }
 
-      const iHubspot = await sendLeadTilHubspot(lead, hutk, basis, ip);
+      /*
+        TESTVERN: INGEN KONTAKT I HUBSPOT UTENOM PRODUKSJON.
+        Lagt til 07.12.2026, bestilt av Pål.
+
+        En innsending fra en forhåndsvisning eller fra en lokal kjøring
+        lagde en ekte kontakt i HubSpot, i samme liste som leadene Pål
+        ringer samme dag. En testkontakt som ser ut som et lead er verre
+        enn ingen kontakt.
+
+        SVARET TIL BESØKENDE ER UENDRET: 303 til /takk, som alltid. Det er
+        hele poenget med bryteren — flyten kan testes helt fram, og det er
+        bare skrivingen til CRM-et som stopper.
+
+        VARSELET TIL PÅL GÅR SOM FØR, og det er med vilje: det er den ene
+        måten å se at en testinnsending faktisk kom fram. `hubspotFeilet`
+        settes, så e-posten sier selv at leadet ikke er lagret.
+
+        FØLGEKALLENE STOPPER AV SEG SELV. Både «hvor hørte du om oss» og
+        avbrytingen av påminnelsen står bak `iHubspot` lenger ned — de
+        skriver til en kontakt som ikke finnes.
+
+        Den kunne i praksis ikke nå HubSpot herfra uansett: HUBSPOT_TOKEN
+        er satt bare for produksjon. Men da fikk man en 401 og en logglinje
+        som så ut som en feil, i stedet for et svar på hvorfor.
+      */
+      let iHubspot = false;
+      if (erProduksjon()) {
+        iHubspot = await sendLeadTilHubspot(lead, hutk, basis, ip);
+      } else {
+        console.info(
+          `SKJEMA: utenom produksjon (VERCEL_ENV=${
+            process.env.VERCEL_ENV ?? "ikke satt"
+          }) — leadet er IKKE sendt til HubSpot. Varselet til Pål sendes ` +
+            "som normalt, og besøkende får 303 til /takk.",
+        );
+      }
 
       try {
         await sendLeadPaEpost(lead, {

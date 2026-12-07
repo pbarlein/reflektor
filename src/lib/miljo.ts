@@ -46,6 +46,32 @@ export function tillatSporing(): boolean {
 }
 
 /**
+ * Om dette er det ekte produksjonsmiljøet på Vercel.
+ *
+ * LAGT TIL 07.12.2026, BESTILT AV PÅL. Hver testinnsending fra en
+ * forhåndsvisning eller fra en lokal kjøring forsøkte å lage en kontakt i
+ * HubSpot. Kontakten er ekte når den først er der: den havner i samme liste
+ * som leadene Pål ringer, og en testkontakt som ser ut som et lead er verre
+ * enn ingen kontakt i det hele tatt.
+ *
+ * `VERCEL_ENV` OG IKKE `NODE_ENV`. `NODE_ENV` er «production» i ethvert
+ * bygg, også i et forhåndsvisningsdeploy og i en lokal `next start` — den
+ * sier hvordan koden er bygget, ikke hvor den kjører. `VERCEL_ENV` er
+ * Vercels egen og er «production», «preview» eller «development». Lokalt er
+ * den ikke satt i det hele tatt, og da er svaret nei, som det skal være.
+ *
+ * DEN ER IKKE SATT AV OSS og står ikke blant prosjektets variabler i
+ * Vercel. Vercel setter den selv på hvert deploy.
+ *
+ * Merk: dette er en SERVERVARIABEL uten `NEXT_PUBLIC_`, så den finnes bare
+ * i rutehåndterere og serverkomponenter. Det er med vilje — en bryter som
+ * avgjør om noe skrives til CRM-et, har ingenting å gjøre i nettleseren.
+ */
+export function erProduksjon(): boolean {
+  return process.env.VERCEL_ENV === "production";
+}
+
+/**
  * Kanonisk URL for gjeldende miljø.
  *
  * Peker på det ekte domenet kun når indeksering er slått på. Ellers brukes

@@ -290,7 +290,7 @@ export function Samtykkebanner() {
       role="dialog"
       aria-modal="false"
       aria-labelledby="samtykke-tittel"
-      className="fixed inset-x-0 bottom-0 z-50 p-3 sm:p-5"
+      className="fixed inset-x-0 bottom-0 z-50 p-2 sm:p-3"
     >
       {/*
         HØYDETAKET ER EN RETTELSE, ikke pynt. Med valgene utvidet ble panelet
@@ -306,14 +306,44 @@ export function Samtykkebanner() {
 
         Rullingen ligger på teksten, ikke på hele panelet: knappene skal
         alltid være synlige. Det er dem seksjonen finnes for.
+
+        ────────────────── EN STRIPE, IKKE EN BOKS (07.12.2026) ─────────────
+
+        MÅLT FØR OG ETTER, bestilt av Pål. Banneret var 252 px på 390×844 og
+        dekket de nederste fem pikslene av «Få et strategiforslag» i heroen.
+        På 1280×720 var det 268 px og dekket HELE knappen og slutten av
+        ingressen. Det er forsidens første oppfordring, og den eneste KPI-en
+        er utfylte skjemaer.
+
+        Grepet er layout, ingenting annet: teksten og de to knappene ligger
+        nå side om side fra `sm`, og under `sm` på to rader uten å stables.
+        `max-w-4xl` er beholdt, og panelet er ikke lenger høyt nok til å nå
+        knappen på noen av de tre målte bredden.
+
+        SAMTYKKELOGIKKEN ER IKKE RØRT: hverken standardvalget, lagringen,
+        `meldFra()` eller kallene til Google og Clarity. Bare utseendet og
+        plasseringen. Se `lagre()` og lib/samtykke.ts.
+
+        ÅPNE VALG FÅR VOKSE. `detaljer` er brukerens eget trykk, og da er
+        høyden ikke i veien for noe — taket på 80dvh gjelder fortsatt.
       */}
-      <div className="mx-auto flex max-h-[80dvh] max-w-4xl flex-col rounded-medie border border-kant-pa-dyp/70 bg-dyp p-4 text-pa-dyp shadow-xl sm:p-7">
+      <div className="mx-auto flex max-h-[80dvh] max-w-4xl flex-col gap-2.5 rounded-medie border border-kant-pa-dyp/70 bg-dyp px-3 py-2.5 text-pa-dyp shadow-xl sm:flex-row sm:items-center sm:gap-5 sm:px-5 sm:py-3.5">
         {/*
           `-mx-1 px-1` gir fokusringen på avkrysningsboksene plass til å bli
           tegnet inne i rulleområdet i stedet for å bli klippet av det.
         */}
-        <div className="-mx-1 min-h-0 overflow-y-auto px-1">
-          <h2 id="samtykke-tittel" className="font-sans text-lg font-medium">
+        <div className="-mx-1 min-h-0 flex-1 overflow-y-auto px-1">
+          {/*
+            OVERSKRIFTEN ER `sr-only` NÅR VALGENE ER LUKKET. Den kostet en
+            egen rad på 28 px for å si det setningen under sier med flere
+            ord. `aria-labelledby` peker fortsatt hit, så dialogen har sitt
+            navn for en skjermleser — den er skjult for øyet, ikke fjernet.
+            Åpner man valgene, står den der som før.
+          */}
+          <h2
+            id="samtykke-tittel"
+            className={detaljer ? "font-sans text-lg font-medium" : "sr-only"}
+          >
             Informasjonskapsler
           </h2>
           {/*
@@ -337,12 +367,39 @@ export function Samtykkebanner() {
             SETNINGEN KAN KOMME TILBAKE den dagen samtykkekravet settes på
             taggene inne i GTM. Framgangsmåten står i docs/gtm-samtykke.md.
           */}
-          <p className="mt-2 text-[0.9375rem] leading-relaxed text-pretty text-pa-dyp-dempet">
+          <p
+            className={`text-[0.8125rem] leading-snug text-pretty text-pa-dyp-dempet sm:text-[0.9375rem] sm:leading-relaxed ${
+              detaljer ? "mt-2" : ""
+            }`}
+          >
             Vi bruker informasjonskapsler til måling og markedsføring.{" "}
             <Link href="/personvern" className="underline hover:text-pa-dyp">
-              Les personvernerklæringen
+              Personvern
             </Link>
-            .
+            {!detaljer && (
+              <>
+                {" · "}
+                {/*
+                  «VELG SELV» STÅR I TEKSTLINJA når valgene er lukket, og
+                  ikke som en tredje rad under knappene. Raden kostet 40 px
+                  av et banner som skal være en stripe. Den er fortsatt en
+                  knapp og ikke en lenke — den navigerer ikke, den åpner
+                  valgene på stedet.
+
+                  DEN ER FORTSATT IKKE ET LIKESTILT SVAR. «Godta alle» og
+                  «Bare nødvendige» har samme vekt og samme mål, og dette
+                  er inngangen til valgene. Å gi den knappevekt ville
+                  gjort valget uklarere, ikke friere.
+                */}
+                <button
+                  type="button"
+                  onClick={() => settDetaljer(true)}
+                  className="underline hover:text-pa-dyp"
+                >
+                  Velg selv
+                </button>
+              </>
+            )}
           </p>
 
           {detaljer && (
@@ -407,12 +464,18 @@ export function Samtykkebanner() {
           skjermen er dessuten en dårlig førstehåndsopplevelse uansett hva
           Google mener.
 
+          FRA 07.12.2026 LIGGER DE PÅ SAMME RAD SOM TEKSTEN fra `sm`, og
+          `min-[380px]`-bruddet er borte: to knapper i bredden gjelder nå
+          helt ned til 320 px. `whitespace-nowrap` fordi «Bare nødvendige»
+          brakk til to linjer på de smaleste skjermene, og to knapper med
+          ulikt antall linjer er ikke lenger like store.
+
           Sideveis er også det som gjør likheten synlig: to like brede
           knapper ved siden av hverandre leses som et valg mellom likeverdige
           alternativer. Under hverandre leses den øverste som anbefalingen.
         */}
-        <div className="mt-5 shrink-0">
-          <div className="grid grid-cols-1 gap-2 min-[380px]:grid-cols-2 sm:flex sm:flex-wrap">
+        <div className="shrink-0">
+          <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
             <button
               ref={forsteKnapp}
               type="button"
@@ -423,14 +486,14 @@ export function Samtykkebanner() {
                 To px er lite, men kravet er at de to svarene skal ha SAMME
                 vekt, og da skal de ha nøyaktig samme mål.
               */
-              className="rounded-interaktiv border border-transparent bg-aksent px-3 py-3 text-[0.9375rem] font-medium text-[color:var(--text-on-accent)] transition-colors hover:bg-aksent-hover motion-reduce:transition-none sm:px-5"
+              className="rounded-interaktiv border border-transparent bg-aksent px-3 py-2.5 text-[0.875rem] font-medium whitespace-nowrap text-[color:var(--text-on-accent)] transition-colors hover:bg-aksent-hover motion-reduce:transition-none sm:px-5 sm:py-3 sm:text-[0.9375rem]"
             >
               Godta alle
             </button>
             <button
               type="button"
               onClick={() => svar(INGEN_SAMTYKKE)}
-              className="rounded-interaktiv border border-kant-pa-dyp bg-transparent px-3 py-3 text-[0.9375rem] font-medium text-pa-dyp transition-colors hover:bg-[rgba(245,240,232,0.08)] motion-reduce:transition-none sm:px-5"
+              className="rounded-interaktiv border border-kant-pa-dyp bg-transparent px-3 py-2.5 text-[0.875rem] font-medium whitespace-nowrap text-pa-dyp transition-colors hover:bg-[rgba(245,240,232,0.08)] motion-reduce:transition-none sm:px-5 sm:py-3 sm:text-[0.9375rem]"
             >
               Bare nødvendige
             </button>
@@ -438,26 +501,12 @@ export function Samtykkebanner() {
               <button
                 type="button"
                 onClick={() => svar(valg)}
-                className="min-[380px]:col-span-2 rounded-interaktiv border border-kant-pa-dyp bg-transparent px-3 py-3 text-[0.9375rem] font-medium text-pa-dyp transition-colors hover:bg-[rgba(245,240,232,0.08)] motion-reduce:transition-none sm:col-auto sm:px-5"
+                className="col-span-2 rounded-interaktiv border border-kant-pa-dyp bg-transparent px-3 py-2.5 text-[0.875rem] font-medium text-pa-dyp transition-colors hover:bg-[rgba(245,240,232,0.08)] motion-reduce:transition-none sm:col-auto sm:px-5 sm:py-3 sm:text-[0.9375rem]"
               >
                 Lagre valget mitt
               </button>
             )}
           </div>
-          {!detaljer && (
-            /*
-              «Velg selv» står UNDER og ikke i raden. Den er ikke et tredje
-              likestilt svar — den åpner valgene. Å gi den samme vekt som de
-              to svarene ville gjort valget uklarere, ikke friere.
-            */
-            <button
-              type="button"
-              onClick={() => settDetaljer(true)}
-              className="mt-1 px-1 py-2 text-[0.9375rem] text-pa-dyp-dempet underline underline-offset-4 hover:text-pa-dyp"
-            >
-              Velg selv
-            </button>
-          )}
         </div>
       </div>
     </div>

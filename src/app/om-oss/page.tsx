@@ -1,14 +1,19 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 
+import { Casekort } from "@/components/Casekort";
 import { Container } from "@/components/Container";
 import { Eyebrow, Merkelapp } from "@/components/Eyebrow";
 import { Klipp } from "@/components/Klipp";
-import { Knappelenke } from "@/components/Knapp";
+import { Kontaktskjema } from "@/components/Kontaktskjema";
 import { Logorad } from "@/components/Logorad";
 import { BrodsmuleSchema, TeamSchema } from "@/components/Schema";
+import { kundecaser } from "@/content/caser";
+import { delAvsnitt } from "@/content/faq";
 import { omoss } from "@/content/omoss";
 import { basisUrl } from "@/lib/miljo";
+import { turnstileSiteKey } from "@/lib/turnstile";
 
 /**
  * /om-oss.
@@ -223,6 +228,53 @@ export default function OmOss() {
         </Container>
       </section>
 
+      {/* ── Dokumenterte samarbeid ───────────────────────────────── */}
+      {/*
+        CASENE STÅR HER, lagt til 07.12.2026. Siden hadde ingen vei til
+        /vart-arbeid i det hele tatt: den svarte på «hvem står bak» og
+        «hvem har de jobbet for» — logoraden under — men viste ikke én
+        gang hva samarbeidene har gitt.
+
+        ETTER FOLKENE, FØR LOGORADEN. Rekkefølgen er et argument som
+        bygges: dette er menneskene, dette er hva to av dem har levert
+        over tre år, og dette er resten av kundelisten. Casene foran
+        teamet ville gjort /om-oss til en kopi av /vart-arbeid.
+
+        KORTENE ER DE SAMME som på /vart-arbeid — se Casekort.tsx. Ett
+        kort, ett sted i koden.
+
+        ANKERTEKSTEN BÆRER INGEN SØKEORD. «Se alt arbeidet» og ikke «se
+        videoproduksjon i Oslo»: /vart-arbeid eier ikke et søkeord i
+        kartet, og en internlenke med et annet sides søkeord i teksten er
+        nøyaktig den kannibaliseringen docs/sidearkitektur.md advarer mot.
+      */}
+      <section className="pb-20">
+        <Container>
+          <Merkelapp som="h2">Dokumenterte samarbeid</Merkelapp>
+          <p className="mt-3 max-w-2xl leading-relaxed text-pretty text-blekk-dempet">
+            To kunder vi har produsert for hver måned siden 2022. Begge casene
+            står med tall og med forbeholdene som hører til dem.
+          </p>
+
+          <ul className="mt-8 grid gap-8 lg:grid-cols-2 lg:gap-10">
+            {kundecaser.map((k) => (
+              <li key={k.slug}>
+                <Casekort sak={k} />
+              </li>
+            ))}
+          </ul>
+
+          <p className="mt-8">
+            <Link
+              href="/vart-arbeid"
+              className="underline underline-offset-4 hover:text-aksent-tekst"
+            >
+              Se alt arbeidet
+            </Link>
+          </p>
+        </Container>
+      </section>
+
       {/* ── Hvem vi har jobbet for ───────────────────────────────── */}
       <section className="pb-20">
         <Container>
@@ -253,16 +305,49 @@ export default function OmOss() {
       */}
       <section>
         <Container>
-          <div className="rounded-flate border border-kant px-6 py-12 sm:px-14 sm:py-14">
-            <h2 className="max-w-2xl text-3xl text-balance sm:text-4xl">
-              {omoss.cta.tittel}
-            </h2>
-            <p className="mt-4 max-w-2xl leading-relaxed text-pretty text-blekk-dempet">
-              {omoss.cta.tekst}
-            </p>
-            <Knappelenke href="/#kontakt" className="mt-8">
-              {omoss.cta.knapp}
-            </Knappelenke>
+          {/*
+            SKJEMAET STÅR HER, lagt til 07.12.2026. Her sto en knapp til
+            /#kontakt. Den var et ekstra steg: leseren var ferdig med siden,
+            klar til å ta kontakt, og ble sendt til toppen av en annen side
+            for å finne skjemaet selv. Kontaktskjema → /takk er eneste
+            inbound-strøm vi har, og den skal ikke ha en mellomlanding.
+
+            SAMME KOMPONENT SOM PÅ /kontaktoss, med `side="/om-oss"` slik at
+            varselet til Pål sier hvor henvendelsen kom fra. Feltet er det
+            eneste som skiller de to.
+
+            «Book en uforpliktende prat» ER NÅ EN LENKE til /book —
+            bookingkalenderen. Setningen har stått som ren tekst og lovet en
+            handling det ikke fantes en vei til.
+          */}
+          <div className="grid gap-10 rounded-flate border border-kant px-6 py-12 sm:px-14 sm:py-14 lg:grid-cols-[1fr_28rem] lg:gap-14">
+            <div>
+              <h2 className="max-w-2xl text-3xl text-balance sm:text-4xl">
+                {omoss.cta.tittel}
+              </h2>
+              <p className="mt-4 max-w-2xl leading-relaxed text-pretty text-blekk-dempet">
+                {delAvsnitt(omoss.cta.tekst, omoss.cta.lenker).map((del) =>
+                  typeof del === "string" ? (
+                    del
+                  ) : (
+                    <Link
+                      key={del.sti}
+                      href={del.sti}
+                      className="underline underline-offset-4 hover:text-aksent-tekst"
+                    >
+                      {del.tekst}
+                    </Link>
+                  ),
+                )}
+              </p>
+            </div>
+
+            <div className="rounded-flate bg-flate p-6 sm:p-8">
+              <Kontaktskjema
+                side="/om-oss"
+                turnstileSiteKey={turnstileSiteKey()}
+              />
+            </div>
           </div>
         </Container>
       </section>

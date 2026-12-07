@@ -72,3 +72,45 @@ test("bare strengen «true» teller", async () => {
     );
   }
 });
+
+/**
+ * TESTVERNET: HUBSPOT SKRIVES BARE FRA PRODUKSJON.
+ *
+ * Lagt til 07.12.2026. En testinnsending fra en forhåndsvisning eller fra
+ * en lokal kjøring lagde en ekte kontakt i HubSpot, i samme liste som
+ * leadene Pål ringer samme dag.
+ *
+ * BEGGE RETNINGER MÅLES. En bryter som bare er testet i den retningen som
+ * stopper noe, er ikke testet: feilen som koster er at den stopper ALT, og
+ * da slutter leadene å havne i CRM-et uten at noen ser det.
+ */
+test("HubSpot skrives bare når VERCEL_ENV er «production»", async () => {
+  const m = await last({ ...AV, VERCEL_ENV: "production" });
+  assert.equal(m.erProduksjon(), true);
+});
+
+test("forhåndsvisning og lokal kjøring skriver ikke til HubSpot", async () => {
+  for (const env of ["preview", "development", undefined]) {
+    const m = await last({ ...AV, VERCEL_ENV: env });
+    assert.equal(
+      m.erProduksjon(),
+      false,
+      `VERCEL_ENV=${env ?? "ikke satt"} skal ikke regnes som produksjon.`,
+    );
+  }
+});
+
+test("NODE_ENV=production alene er ikke produksjon", async () => {
+  /*
+   * DETTE ER HELE GRUNNEN TIL AT `VERCEL_ENV` BRUKES. `NODE_ENV` er
+   * «production» i ethvert bygg, også i et forhåndsvisningsdeploy og i en
+   * lokal `next start`. En bryter på `NODE_ENV` ville sluppet gjennom
+   * nøyaktig de innsendingene den er satt opp for å stoppe.
+   */
+  const m = await last({
+    ...AV,
+    VERCEL_ENV: undefined,
+    NODE_ENV: "production",
+  });
+  assert.equal(m.erProduksjon(), false);
+});

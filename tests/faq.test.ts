@@ -1,10 +1,13 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
 import {
   delAvsnitt,
   faqKategorier,
   faqSporsmal,
+  forsidensAlternativer,
+  forsidensEgne,
   forsidensSporsmal,
   forsidensSporsmalForMarkup,
   hentFaq,
@@ -193,4 +196,93 @@ test("markeringen sender nøyaktig de spørsmålene siden viser", () => {
     assert.ok(kjente.has(p.kategori), `ukjent kategori på «${p.sporsmal}»`);
   }
   assert.equal(faqSporsmal.length, 20);
+});
+
+/**
+ * DE FIRE INNVENDINGENE ER FLYTTET OPP, ikke kopiert (07.12.2026).
+ *
+ * Clarity: av de ti spørsmålene nederst på forsiden var det disse fire som
+ * ble åpnet mest. De står nå rett under prisen — se Alternativene.tsx — og
+ * de seks egne står der de sto.
+ *
+ * FEILEN DISSE TESTENE FINNES FOR er at et spørsmål havner BEGGE steder.
+ * Den er usynlig på siden: to trekkspill 6,5 skjermer fra hverandre, med
+ * samme tekst. Og den er dyr, fordi den samme teksten da står to ganger i
+ * det Google leser som sidens innhold.
+ */
+test("de to forsidelistene deler ingen spørsmål", () => {
+  const egne = new Set(forsidensEgne.map((p) => p.sporsmal));
+  const doble = forsidensAlternativer.filter((p) => egne.has(p.sporsmal));
+  assert.deepEqual(
+    doble.map((p) => p.sporsmal),
+    [],
+  );
+});
+
+test("de to listene er til sammen alle ti, uten hull", () => {
+  assert.equal(
+    forsidensEgne.length + forsidensAlternativer.length,
+    forsidensSporsmal.length,
+  );
+  assert.equal(forsidensAlternativer.length, 4);
+  assert.equal(forsidensEgne.length, 6);
+});
+
+test("markeringen er de seks egne — de fire er merket opp på /faq", () => {
+  /*
+   * GOOGLE FORBYR SAMME FAQPage-ENTITET PÅ TO URL-ER. De fire hører til
+   * /faq, som sender alle tjue. Flyttingen oppover på forsiden endrer
+   * ingenting her, og det er nettopp det som skal kontrolleres: en
+   * seksjon som flyttes, drar ofte markeringen med seg.
+   */
+  assert.deepEqual(
+    forsidensSporsmalForMarkup.map((p) => p.sporsmal),
+    forsidensEgne.map((p) => p.sporsmal),
+  );
+  for (const p of forsidensAlternativer) {
+    assert.ok(
+      !forsidensSporsmalForMarkup.some((m) => m.sporsmal === p.sporsmal),
+      `«${p.sporsmal}» skal ikke merkes opp på forsiden.`,
+    );
+  }
+});
+
+test("hver seksjon rendrer sin egen liste, og bare den", () => {
+  const nederst = readFileSync(
+    new URL("../src/components/forside/Faq.tsx", import.meta.url),
+    "utf8",
+  );
+  const oppe = readFileSync(
+    new URL("../src/components/forside/Alternativene.tsx", import.meta.url),
+    "utf8",
+  );
+
+  assert.match(nederst, /forsidensEgne\.map/);
+  assert.doesNotMatch(nederst, /forsidensAlternativer/);
+  assert.match(oppe, /forsidensAlternativer\.map/);
+  assert.doesNotMatch(oppe, /forsidensEgne/);
+
+  /*
+   * TREKKSPILLENE MÅ HA ULIKT `name`. Med samme navn lukker nettleseren
+   * et åpent svar i den ene seksjonen når noen åpner et i den andre —
+   * 6,5 skjermer unna, altså uten at det er mulig å forstå hvorfor.
+   */
+  const navn = (kode: string) => kode.match(/name="([^"]+)"/)?.[1];
+  assert.notEqual(navn(nederst), navn(oppe));
+});
+
+test("blokken over har ingen H2 — forsiden har én per seksjon", () => {
+  /*
+   * BESTILT SLIK. Prisseksjonen har sin H2, og innvendingene mot prisen
+   * er en del av det samme argumentet. En H2 til ville delt det i to for
+   * en skjermleser og for en språkmodell som leser overskriftsnivåene.
+   *
+   * Spørsmålene står i <summary> og har aldri vært overskrifter.
+   */
+  const oppe = readFileSync(
+    new URL("../src/components/forside/Alternativene.tsx", import.meta.url),
+    "utf8",
+  );
+  assert.doesNotMatch(oppe, /<h[1-6]/);
+  assert.doesNotMatch(oppe, /som="h2"/);
 });

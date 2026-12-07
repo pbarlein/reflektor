@@ -400,9 +400,17 @@ test("nettside_kilde er med både med og uten website", () => {
 
 test("ruta sender kilden fra skjemafeltet videre til HubSpot", async () => {
   const opprinnelig = globalThis.fetch;
+  const opprinneligMiljo = process.env.VERCEL_ENV;
   let sendt: { name: string; value: string }[] = [];
 
   try {
+    /*
+     * PRODUKSJON MÅ SETTES EKSPLISITT fra 07.12.2026. Ruta skriver til
+     * HubSpot bare når `VERCEL_ENV` er «production» — se erProduksjon() i
+     * miljo.ts og testvern.test.ts. Uten denne linja måler testen
+     * bryteren og ikke kilden.
+     */
+    process.env.VERCEL_ENV = "production";
     globalThis.fetch = async (_inn, init) => {
       const k = JSON.parse(String(init?.body)) as {
         fields: { name: string; value: string }[];
@@ -436,10 +444,69 @@ test("ruta sender kilden fra skjemafeltet videre til HubSpot", async () => {
     await ventPaEtterpa(() => sendt.some((f) => f.name === "nettside_kilde"));
   } finally {
     globalThis.fetch = opprinnelig;
+    if (opprinneligMiljo === undefined) delete process.env.VERCEL_ENV;
+    else process.env.VERCEL_ENV = opprinneligMiljo;
   }
 
   assert.equal(
     sendt.find((f) => f.name === "nettside_kilde")?.value,
     "Instagram (lenke i bio) | source=ig | landet på: /",
+  );
+});
+
+/**
+ * DEN ANDRE RETNINGEN, lagt til 07.12.2026 sammen med bryteren.
+ *
+ * Testen over måler at leadet KOMMER FRAM fra produksjon. Denne måler at
+ * det IKKE kommer fram fra en forhåndsvisning — og, like viktig, at
+ * besøkende får nøyaktig samme svar: 303 til /takk.
+ *
+ * Hele poenget med bryteren er at flyten kan testes helt fram. Stopper
+ * den redirecten, er det ikke lenger skjemaet som testes.
+ */
+test("utenom produksjon sendes ingenting, men svaret er det samme", async () => {
+  const opprinnelig = globalThis.fetch;
+  const opprinneligMiljo = process.env.VERCEL_ENV;
+  const kall: string[] = [];
+  let svar: Response;
+
+  try {
+    process.env.VERCEL_ENV = "preview";
+    globalThis.fetch = async (inn) => {
+      kall.push(String(inn));
+      return new Response("", { status: 200 });
+    };
+
+    const { POST } = await import("@/app/api/skjema/route");
+
+    const kropp = new FormData();
+    kropp.set("navn", "Marisol");
+    kropp.set("epost", "marisol@example.no");
+    kropp.set("telefon", "47605070");
+    kropp.set("side", "/kontaktoss");
+
+    svar = (await POST(
+      new Request("https://www.reflektor.no/api/skjema", {
+        method: "POST",
+        body: kropp,
+      }) as never,
+    )) as unknown as Response;
+
+    await ventPaEtterpa(() => true);
+  } finally {
+    globalThis.fetch = opprinnelig;
+    if (opprinneligMiljo === undefined) delete process.env.VERCEL_ENV;
+    else process.env.VERCEL_ENV = opprinneligMiljo;
+  }
+
+  assert.equal(svar.status, 303, "Besøkende skal fortsatt sendes til /takk.");
+  assert.match(String(svar.headers.get("location")), /\/takk/);
+
+  const tilHubspot = kall.filter((u) => u.includes("hsforms"));
+  assert.deepEqual(
+    tilHubspot,
+    [],
+    "Ingen innsending til HubSpot utenom produksjon. En testkontakt " +
+      "havner i samme liste som leadene Pål ringer samme dag.",
   );
 });

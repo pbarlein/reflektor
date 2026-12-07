@@ -208,14 +208,55 @@ export function Sporing() {
 
   return (
     <Script id="gtm" strategy="afterInteractive">
-      {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+      {`${TESTVERN}if(!window.__reflektorTest){(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','${GTM_ID}');`}
+})(window,document,'script','dataLayer','${GTM_ID}');}`}
     </Script>
   );
 }
+
+/**
+ * TESTVERN: `?utm_source=test` laster ikke containeren i det hele tatt.
+ *
+ * BESTILT AV PÅL 07.12.2026. Han tester skjemaet på den levende siden —
+ * det er det eneste stedet hele flyten finnes — og hver test ble en
+ * sidevisning i GA4, en opptak i Clarity og, verst, en konvertering på
+ * /takk. `takk_page_view` bærer 107+ historiske konverteringer og er
+ * grunnlaget for Reflektors eneste KPI. Egne tester i det tallet gjør det
+ * usant.
+ *
+ * HELE CONTAINEREN STOPPES, ikke de enkelte taggene. GA4, Clarity, Ads og
+ * Meta lastes alle AV containeren — se kommentaren øverst i denne fila.
+ * Å stoppe den ene veien inn er både enklere og mer fullstendig enn fire
+ * unntak inne i GTM, og det krever ingen endring i containeren.
+ *
+ * MARKØREN LAGRES I `sessionStorage` fordi /takk er en EGEN SIDELASTING.
+ * Parameteren står i adressen til forsiden; etter POST → 303 er den borte,
+ * og uten markøren ville nettopp konverteringen blitt målt likevel.
+ * `sessionStorage` varer så lenge fanen er åpen og følger ikke med til en
+ * ny fane eller en ny dag — det er riktig levetid for «denne testrunden».
+ *
+ * FEILER DEN, LASTER VI. `sessionStorage` kaster i privat modus og med
+ * blokkerte nettstedsdata. Et `try` som lukker sporingen ved tvil ville
+ * vært en stille måte å miste målingen på; her er standarden å måle.
+ *
+ * `utm_source=test` OG INGENTING ANNET. Verdien må stå alene — `testdrive`
+ * eller `latest` skal ikke slå inn — derfor sjekkes grensen etter «test».
+ * Googles egne UTM-parametere er ellers urørt: en ekte kampanje med en
+ * annen `utm_source` måles som før.
+ *
+ * SKRIVES SOM EN EGEN `<Script>`-del og ikke inne i IIFE-en, slik at
+ * containerkoden står ordrett som GTM gir den ut. Den har vært rørt én
+ * gang før, og den gangen kostet det en uke med sporing — se A28.
+ */
+const TESTVERN = `try{var q=location.search;
+if(/[?&]utm_source=test(?:&|$)/.test(q))sessionStorage.setItem('reflektor_test','1');
+window.__reflektorTest=sessionStorage.getItem('reflektor_test')==='1';
+}catch(e){window.__reflektorTest=false;}
+if(window.__reflektorTest)console.info('Reflektor: utm_source=test — sporing er av.');
+`;
 
 /**
  * <noscript>-varianten av GTM er FJERNET, med vilje.

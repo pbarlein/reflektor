@@ -60,6 +60,21 @@ const redirectKilder = new Set(
 // Dynamiske ruter tillates som prefiks: /vart-arbeid/<hva som helst>
 const dynamiske = ["/vart-arbeid/", "/blogg/", "/tjenester/"];
 
+/*
+ * ADRESSER SOM LEVER I VERCEL, IKKE I DETTE REPOET.
+ *
+ * /book og /mote er Bulk Redirects satt opp i Vercel og peker på
+ * HubSpot-kalenderen. De er ikke ruter her, og de står ikke i
+ * redirect-kartet i next.config.ts — se kommentaren over /booking der,
+ * som forklarer hvorfor de ligger utenfor.
+ *
+ * Lagt til 07.12.2026, da /om-oss fikk lenke til /book. Lista er kort med
+ * vilje: hver oppføring er en adresse ingen test i dette repoet kan se at
+ * virker, og den skal kontrolleres på den levende siden. Står den her uten
+ * at redirecten finnes, er lenken død og sjekken sier ingenting.
+ */
+const iVercel = new Set(["/book", "/mote"]);
+
 type Funn = { fil: string; lenke: string };
 const doede: Funn[] = [];
 
@@ -69,6 +84,7 @@ for (const fil of finnFiler("src")) {
     const lenke = treff[1].replace(/\/$/, "") || "/";
     if (ruter.has(lenke)) continue;
     if (redirectKilder.has(lenke)) continue;
+    if (iVercel.has(lenke)) continue;
     if (dynamiske.some((d) => treff[1].startsWith(d))) continue;
     doede.push({ fil, lenke: treff[1] });
   }
@@ -88,12 +104,28 @@ for (const punkt of faqSporsmal) {
     const lenke = l.sti.replace(/\/$/, "") || "/";
     if (ruter.has(lenke)) continue;
     if (redirectKilder.has(lenke)) continue;
+    if (iVercel.has(lenke)) continue;
     if (dynamiske.some((d) => l.sti.startsWith(d))) continue;
     doede.push({
       fil: `src/content/faq.ts (${punkt.sporsmal})`,
       lenke: l.sti,
     });
   }
+}
+
+/*
+ * CTA-TEKSTEN PÅ /om-oss lenker på samme måte som FAQ-svarene: stien står
+ * i et felt, ikke i en `href` i koden. Lagt til 07.12.2026 sammen med
+ * lenken til /book. Uten denne løkka er det feltet usynlig for sjekken.
+ */
+const { omoss } = await import("../src/content/omoss.ts");
+for (const l of omoss.cta.lenker ?? []) {
+  const lenke = l.sti.replace(/\/$/, "") || "/";
+  if (ruter.has(lenke)) continue;
+  if (redirectKilder.has(lenke)) continue;
+  if (iVercel.has(lenke)) continue;
+  if (dynamiske.some((d) => l.sti.startsWith(d))) continue;
+  doede.push({ fil: "src/content/omoss.ts (cta)", lenke: l.sti });
 }
 
 /*

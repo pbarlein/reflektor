@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Merkelapp } from "@/components/Eyebrow";
 
 import { Container } from "@/components/Container";
-import { faqSporsmal, forsidensSporsmal } from "@/content/faq";
+import { faqSporsmal, forsidensEgne } from "@/content/faq";
 import { SEKSJONSLUFT } from "./rytme";
 
 export function Faq() {
@@ -19,8 +19,13 @@ export function Faq() {
       alternativene en kunde veier oss mot (ansette selv, annonsere i
       stedet), og heller ikke de to som avgjør om prisen føles forsvarlig.
 
-      DET GJORDE DESIGNET TIL ET PROBLEM. Ti trekkspill i én spalte er en
-      liste; seks var en kort liste. Derfor:
+      DE FIRE STÅR IKKE HER LENGER. 07.12.2026 ble de flyttet opp under
+      prisen — se Alternativene.tsx. Clarity viser at det er de fire som
+      åpnes mest, og de besvarer innvendinger som oppstår i det prisen
+      leses, ikke 6,5 skjermer senere. Seksjonen her viser de seks egne.
+
+      SKINNA OG TREKKSPILLET STÅR. Grepene under ble valgt for ti
+      spørsmål og er like riktige for seks:
 
       - SKINNE OG BRED SPALTE, samme grep som prisarket. Overskriften står
         i skinna, spørsmålene i den brede spalten. Seksjonen leser som en
@@ -47,7 +52,7 @@ export function Faq() {
               </h2>
 
               <div className="mt-9 max-w-2xl border-t border-kant">
-                {forsidensSporsmal.map((p) => (
+                {forsidensEgne.map((p) => (
                   <details
                     key={p.sporsmal}
                     name="forside-faq"
