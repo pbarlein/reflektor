@@ -511,3 +511,56 @@ html {
     }
   }
 }
+
+/*
+ * HEROEN PÅ LAVE SKJERMER.
+ *
+ * MÅLT, IKKE ANTATT (07.12.2026). Samtykkebanneret er festet til bunnen av
+ * vinduet og er 119 px høyt på mobil. På en høy skjerm er det langt under
+ * «Få et strategiforslag»; på en lav legger det seg oppå knappen i øverste
+ * rulleposisjon. Knappen er forsidens første oppfordring, og utfylte
+ * skjemaer er den eneste KPI-en.
+ *
+ * HVORFOR IKKE BARE KRYMPE BANNERET MER. 119 px er to tekstlinjer og to
+ * knapper med den opplysningen loven krever. Under det må enten teksten
+ * eller likheten mellom «Godta alle» og «Bare nødvendige» ofres, og ingen
+ * av delene skal ofres.
+ *
+ * HØYDEN, IKKE BREDDEN, ER DET SOM AVGJØR. GA4, siste 90 dager: 390×844 er
+ * den vanligste mobilskjermen med 28 % av øktene — men iOS Safari gir et
+ * synlig vindu som er 100–180 px lavere enn skjermen, og det er vinduet
+ * banneret festes til. Derfor er regelen på `max-height` og ikke på et
+ * breddebrekkpunkt: den treffer det som faktisk er trangt.
+ *
+ * DEN GJØR OGSÅ HEROEN BEDRE FOR SEG SELV. Mindre luft over på en lav
+ * skjerm betyr mer av posisjoneringen over folden. NN/g-tallene i
+ * Hero.tsx sier at 57 % av visningstiden ligger der.
+ *
+ * 800 px er valgt fordi en laptop på 1440×900 har 760–800 px synlig vindu
+ * etter nettleserens egne rader, og 1280×720 har under 700.
+ */
+@media (max-height: 800px) {
+  .hero-rytme {
+    padding-top: 2rem;
+  }
+
+  .hero-rytme .hero-handling {
+    margin-top: 1.5rem;
+  }
+
+  .hero-rytme .hero-bevis {
+    margin-top: 1.75rem;
+  }
+}
+
+/*
+ * ENDA LAVERE: iPhone SE og liknende, der det synlige vinduet er rundt
+ * 660 px. Målt: med regelen over alene lå knappen fortsatt 4 px inne i
+ * banneret. Luften over ingressen er det siste som kan gi, og den gir
+ * nok — knappen klarerer med god margin uten at noe blir trangt.
+ */
+@media (max-height: 700px) {
+  .hero-rytme .hero-ingress {
+    margin-top: 1rem;
+  }
+}

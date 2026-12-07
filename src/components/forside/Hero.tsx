@@ -20,7 +20,7 @@ export function Hero() {
         Rytmen varierer bevisst mellom seksjonene: jevn vertikal padding
         overalt er et malsignal. Forholdet mellom største og minste
         seksjonsrytme her er omtrent 3:1. */}
-      <section className={`pt-16 sm:pt-24 ${SEKSJONSLUFT}`}>
+      <section className={`hero-rytme pt-16 sm:pt-24 ${SEKSJONSLUFT}`}>
         <Container>
           {/*
           Tekst og klipp side om side, begge innenfor containeren, så
@@ -47,13 +47,13 @@ export function Hero() {
                 Sosiale medier – <em>nesten</em> på autopilot.
               </h1>
 
-              <p className="mt-7 max-w-xl text-lg text-blekk-dempet">
+              <p className="hero-ingress mt-7 max-w-xl text-lg text-blekk-dempet">
                 {hentTekst(front, "front.hero.sub") ?? (
                   <TbdMarkor id="front.hero.sub" />
                 )}
               </p>
 
-              <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
+              <div className="hero-handling mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
                 {/*
             Knappen bytter utseende når teksten mangler. Grunnen er ikke
             kosmetisk: TBD-markøren er oransje på lys flate, og inne i en
@@ -91,7 +91,7 @@ export function Hero() {
           med navn under et tilbud om månedsabonnement inviterer til å lese
           dem som abonnenter, og det ville vært en feilaktig referanse.
         */}
-              <p className="mt-10 max-w-xl text-sm tracking-[0.02em] text-blekk-dempet">
+              <p className="hero-bevis mt-10 max-w-xl text-sm tracking-[0.02em] text-blekk-dempet">
                 {hentTekst(front, "front.hero.proof") ?? (
                   <TbdMarkor id="front.hero.proof" />
                 )}
