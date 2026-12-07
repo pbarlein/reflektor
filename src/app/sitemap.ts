@@ -58,7 +58,7 @@ const utelatt = new Set(["sosiale-medier-byra"]);
  * henter den markeringen.
  */
 const SIST_ENDRET: Record<string, string> = {
-  "/": "2026-11-06",
+  "/": "2026-12-07",
   "/innholdsproduksjon": "2026-10-14",
   "/reklamefilm": "2026-10-14",
   "/videoproduksjon-i-oslo": "2026-10-14",
@@ -68,7 +68,7 @@ const SIST_ENDRET: Record<string, string> = {
   "/reels-produksjon": "2026-10-14",
   "/kontaktoss": "2026-11-06",
   "/vart-arbeid": "2026-09-30",
-  "/om-oss": "2026-10-04",
+  "/om-oss": "2026-12-07",
   "/faq": "2026-11-09",
   "/personvern": "2026-10-02",
   "/blogg": "2026-10-02",
