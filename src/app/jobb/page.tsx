@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 
 import { Container } from "@/components/Container";
 import { Eyebrow } from "@/components/Eyebrow";
+import { Jobbband, Jobbgalleri } from "@/components/Jobbgalleri";
+import { Klipp } from "@/components/Klipp";
 import { BrodsmuleSchema, JobbSchema } from "@/components/Schema";
 import { Soknadsskjema } from "@/components/Soknadsskjema";
 import { jobb } from "@/content/jobb";
@@ -49,23 +51,74 @@ export default function Jobb() {
       <BrodsmuleSchema ledd={[{ navn: "Hjem", sti: "/" }, { navn: "Jobb" }]} />
       <section className="pt-16 pb-16 sm:pt-24 sm:pb-20">
         <Container>
+          {/*
+            ────────────────────── KLIPPET VED SIDEN AV H1 ──────────────────
+
+            LAGT TIL 09.12.2026. Siden var ren tekst, og leseren er en
+            innholdsprodusent: den eneste som leser en stillingsannonse i
+            ren tekst fra en visuell arbeidsgiver, og ikke merker det.
+
+            STÅENDE OG IKKE LIGGENDE, fordi det er formatet jobben
+            handler om — og fordi et 9:16-klipp ved siden av tekst arver
+            høyden fra tekstspalten uten å dytte noe. Samme grep som i
+            prisseksjonen på forsiden, der begrunnelsen står utførlig.
+
+            `ivrig` FORDI DET STÅR OVER FOLDEN. Det finnes ingen «kommer i
+            synsfeltet»-hendelse å vente på for et element som er der fra
+            første sekund — se Klipp.tsx.
+
+            UNDER lg LIGGER DET ETTER TEKSTEN, ikke før. H1 og de tre
+            avsnittene er det som avgjør om noen leser videre; et klipp
+            først ville dyttet dem under folden på telefon.
+          */}
+          <div className="grid gap-10 lg:grid-cols-[7fr_4fr] lg:items-start lg:gap-14">
+            <div className="max-w-3xl">
+              <Eyebrow>{jobb.stikktittel}</Eyebrow>
+              <h1 className="mt-4 text-4xl text-balance sm:text-5xl lg:text-6xl">
+                {jobb.h1}
+              </h1>
+
+              {jobb.ingress.map((a) => (
+                <p
+                  key={a.slice(0, 24)}
+                  className="mt-5 leading-relaxed text-pretty text-blekk-dempet"
+                >
+                  {a}
+                </p>
+              ))}
+            </div>
+
+            {/*
+              FORMATET BEHOLDES PÅ SKJERM. Første utgave lot klippet arve
+              høyden fra tekstspalten med `h-full` — grepet fra
+              prisseksjonen, der det er riktig. Her ble det feil: tre
+              avsnitt er kort tekst, og et 9:16-klipp presset ned i den
+              høyden ble beskåret til nesten 4:3. En side om stående
+              innholdsproduksjon som viser et stående klipp i liggende
+              utsnitt, motsier seg selv.
+
+              Under sm står det i 4:5 og ikke 9:16: på telefon ville et
+              fullt stående klipp dyttet hele ingressen under folden.
+            */}
+            <div className="relative aspect-[4/5] overflow-hidden rounded-medie bg-flate-dempet sm:aspect-[16/10] lg:aspect-[3/4]">
+              <Klipp sti={`/jobb/${jobb.media.hero.fil}`} ivrig />
+            </div>
+          </div>
+
+          {/* ── GALLERIET ────────────────────────────────────────── */}
+          <div className="mt-16 sm:mt-20">
+            <h2 className="text-2xl text-balance sm:text-3xl">
+              {jobb.media.galleri.tittel}
+            </h2>
+            <p className="mt-3 max-w-2xl leading-relaxed text-pretty text-blekk-dempet">
+              {jobb.media.galleri.ingress}
+            </p>
+            <Jobbgalleri />
+          </div>
+
           <div className="max-w-3xl">
-            <Eyebrow>{jobb.stikktittel}</Eyebrow>
-            <h1 className="mt-4 text-4xl text-balance sm:text-5xl lg:text-6xl">
-              {jobb.h1}
-            </h1>
-
-            {jobb.ingress.map((a) => (
-              <p
-                key={a.slice(0, 24)}
-                className="mt-5 leading-relaxed text-pretty text-blekk-dempet"
-              >
-                {a}
-              </p>
-            ))}
-
             {/* ── DERFOR REFLEKTOR ─────────────────────────────────── */}
-            <h2 className="mt-14 text-2xl text-balance sm:text-3xl">
+            <h2 className="mt-16 text-2xl text-balance sm:text-3xl">
               {jobb.hvorfor.tittel}
             </h2>
             <p className="mt-4 leading-relaxed text-pretty text-blekk-dempet">
@@ -92,9 +145,21 @@ export default function Jobb() {
             <p className="mt-5 leading-relaxed text-pretty text-blekk-dempet">
               {jobb.jobben.etterord}
             </p>
+          </div>
 
+          {/*
+            DET LIGGENDE KLIPPET, som eget bånd i full containerbredde.
+            Over står fem strekpunkter om jobben, under tre verdikort — to
+            lange lister på rad. Båndet er pusterommet mellom dem, og det
+            er samtidig det eneste 16:9-formatet i materialet.
+          */}
+          <div className="mt-16">
+            <Jobbband />
+          </div>
+
+          <div className="max-w-3xl">
             {/* ── VERDIENE ─────────────────────────────────────────── */}
-            <h2 className="mt-14 text-2xl text-balance sm:text-3xl">
+            <h2 className="mt-16 text-2xl text-balance sm:text-3xl">
               {jobb.verdier.tittel}
             </h2>
             <p className="mt-4 leading-relaxed text-pretty text-blekk-dempet">

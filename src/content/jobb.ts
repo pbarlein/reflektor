@@ -230,6 +230,137 @@ export const jobb = {
     ],
   },
 
+  /**
+   * ────────────────────────── ARBEIDET SOM VISES ──────────────────────────
+   *
+   * LAGT TIL 09.12.2026, bestilt av Pål: «sett mye større preg på
+   * jobbsøknadssiden med videoeksempler og bilder».
+   *
+   * HVORFOR DET ER RIKTIG PÅ AKKURAT DENNE SIDEN. Leseren er en
+   * innholdsprodusent. Hun vurderer ikke et abonnement, hun vurderer
+   * hvilket materiale hun kommer til å ha i mappa si om to år. En
+   * stillingsannonse i ren tekst ber en visuell person om å ta vårt ord
+   * for at arbeidet er bra.
+   *
+   * INGEN KUNDENAVN STÅR SKREVET HER, og det er en regel og ikke en
+   * forglemmelse. `kunde: null` i reels.ts betyr «ikke godkjent for
+   * navngiving», og samme regel gjelder her: Pål godkjenner hvert navn
+   * eksplisitt, og et navn kan ikke gjettes. Merker som er synlige i
+   * bildene, er synlige — det er noe annet enn å skrive en kundeliste.
+   *
+   * FORMATENE ER POENGET, ikke en tilfeldighet i utvalget. Stående,
+   * kvadratisk og liggende side om side sier hva jobben faktisk er: samme
+   * produksjonsdag leverer til flere flater.
+   *
+   * KILDEFILENE ligger i Dropbox under «Nye eksempler» og skal ikke inn i
+   * repoet. Klippene er komprimert til 720 px H.264 uten lyd og kuttet til
+   * 12 sekunder, bildene til 1600 px. Se docs/media.md.
+   */
+  media: {
+    /**
+     * Klippet ved siden av H1. Spiller med en gang — det står over folden,
+     * og det finnes ingen «kommer i synsfeltet»-hendelse å vente på.
+     */
+    hero: {
+      fil: "hotellrom",
+      alt:
+        "Stående klipp fra et hotellrom: en gjest trekker fra gardinen " +
+        "mot utsikten",
+    },
+
+    galleri: {
+      tittel: "Dette lager vi",
+      /*
+        ÉN SETNING, OG DEN PÅSTÅR BARE DET BILDENE VISER. At samme oppdrag
+        gir både stillbilder og film er Reflektors vanligste oppsett — se
+        AGENTS.md, der det står eksplisitt at én produsent som dekker begge
+        deler er måten vi jobber på, ikke et kompromiss.
+      */
+      ingress:
+        "Et utvalg fra produksjonsdagene. Foto og film fra samme oppdrag, " +
+        "i formatene kundene faktisk publiserer i.",
+      elementer: [
+        {
+          type: "klipp",
+          fil: "dessert",
+          format: "staaende",
+          alt: "Stående klipp: sjokoladekrem sprøytes på en cupcake",
+        },
+        {
+          type: "bilde",
+          fil: "pizza-neon",
+          format: "staaende",
+          alt: "Gjest spiser en skive pizza foran et neonskilt i en restaurant",
+        },
+        {
+          type: "klipp",
+          fil: "vinter-by",
+          format: "kvadrat",
+          alt: "Kvadratisk klipp: kvinne i vinterklær på et fortau i byen",
+        },
+        {
+          type: "bilde",
+          fil: "hotell-frokost",
+          format: "staaende",
+          alt:
+            "To personer i hvite badekåper ligger i en seng med et " +
+            "frokostbrett mellom seg",
+        },
+        {
+          type: "bilde",
+          fil: "perrong-plattform",
+          format: "staaende",
+          alt: "Kvinne med veske står på en holdeplass merket Bjørvika",
+        },
+        {
+          type: "klipp",
+          fil: "vinter-sko",
+          format: "kvadrat",
+          alt:
+            "Kvadratisk klipp: nærbilde av en vinterstøvel med " +
+            "snørebånd i snø",
+        },
+        {
+          type: "bilde",
+          fil: "julekonfekt",
+          format: "staaende",
+          alt: "Beger med iskrem og kakedeig i julepakning på rosa bakgrunn",
+        },
+        {
+          type: "bilde",
+          fil: "hotell-seng",
+          format: "staaende",
+          alt: "Et par i hvite badekåper sitter oppe i en hotellseng",
+        },
+        {
+          type: "bilde",
+          fil: "pizzaesker",
+          format: "staaende",
+          alt:
+            "Ansatt bærer en høy stabel med pizzaesker gjennom en " +
+            "restaurant",
+        },
+        {
+          type: "bilde",
+          fil: "perrong-trapp",
+          format: "staaende",
+          alt: "Kvinne med veske går ned trappa til en togperrong",
+        },
+      ],
+    },
+
+    /**
+     * Det liggende klippet, som eget bånd mellom «Dette er jobben» og
+     * verdiene. Det står alene fordi det er det eneste 16:9-formatet i
+     * materialet, og fordi teksten over og under er to lange lister som
+     * trenger noe å puste mot.
+     */
+    band: {
+      fil: "restaurant",
+      alt: "Liggende klipp fra en restaurant: gjester rundt et bord med pizza",
+    },
+  },
+
   /** Over skjemaet. Forklarer hvorfor vi ber om lenker og ikke om CV. */
   skjema: {
     tittel: "Søk her",

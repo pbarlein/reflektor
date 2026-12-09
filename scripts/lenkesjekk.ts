@@ -137,7 +137,7 @@ for (const l of omoss.cta.lenker ?? []) {
  * de kan ikke løses uten å kjøre koden, og de dekkes av at datafilene selv
  * lister filnavnene.
  */
-const MEDIEKATALOGER = ["/arbeid/", "/reels/", "/bilder/"];
+const MEDIEKATALOGER = ["/arbeid/", "/reels/", "/bilder/", "/jobb/"];
 const mangler: Funn[] = [];
 
 for (const fil of finnFiler("src")) {
@@ -175,6 +175,31 @@ for (const c of arbeidskolonner.flat()) {
   for (const f of forventet)
     if (!existsSync(f))
       mangler.push({ fil: "src/content/arbeid.ts (rutenett)", lenke: f });
+}
+
+/*
+ * GALLERIET PÅ /jobb, lagt til 09.12.2026. Samme hull som for reels: navnet
+ * står uten endelse i datafila, og komponenten legger på `.mp4`/`.jpg`
+ * selv. En manglende fil ville blitt en tom rute midt i det som skal være
+ * sidens sterkeste argument overfor en som lever av å lage bilder.
+ */
+const { jobb } = await import("../src/content/jobb.ts");
+{
+  const vent: string[] = [
+    `public/jobb/${jobb.media.hero.fil}.mp4`,
+    `public/jobb/${jobb.media.hero.fil}.jpg`,
+    `public/jobb/${jobb.media.band.fil}.mp4`,
+    `public/jobb/${jobb.media.band.fil}.jpg`,
+  ];
+  for (const e of jobb.media.galleri.elementer) {
+    if (e.type === "klipp") {
+      vent.push(`public/jobb/${e.fil}.mp4`, `public/jobb/${e.fil}.jpg`);
+    } else {
+      vent.push(`public/bilder/jobb/${e.fil}.jpg`);
+    }
+  }
+  for (const f of vent)
+    if (!existsSync(f)) mangler.push({ fil: "src/content/jobb.ts", lenke: f });
 }
 
 const { reels } = await import("../src/content/reels.ts");

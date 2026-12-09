@@ -11,6 +11,7 @@ bygg – du trenger ikke lage flere størrelser selv.
 | `case/` | Bilder til kundecasene – undermappe per kunde, f.eks. `case/egon/` |
 | `seksjoner/` | Bilder brukt i seksjoner på landingssidene |
 | `og/` | Delingsbilder for sosiale medier. 1200 × 630 px |
+| `jobb/` | Stillbildene i galleriet på /jobb. Klippene ligger i `public/jobb/` |
 
 ## Krav
 
