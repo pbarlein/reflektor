@@ -15,8 +15,6 @@ next-env.d.ts
 # Se skriptet for hvorfor de ikke sjekkes inn her.
 /public/medier/
 
-# Lokal rapportlagring i utvikling. Se src/lib/rapportlager.ts.
-.rapportlager/
 
 # Lokal lesestatus, kun i utvikling. Se src/lib/leselager.ts.
 .leselager/
