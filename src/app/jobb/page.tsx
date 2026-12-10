@@ -177,9 +177,6 @@ export default function Jobb() {
             <h2 className="mt-16 text-2xl text-balance sm:text-3xl">
               {jobb.verdier.tittel}
             </h2>
-            <p className="mt-4 leading-relaxed text-pretty text-blekk-dempet">
-              {jobb.verdier.ingress}
-            </p>
             {/*
             TRE KORT, IKKE TRE KULEPUNKTER. Verdiene er det eneste på siden
             som skal stoppe øyet — de er svaret på «hvem passer her», og de

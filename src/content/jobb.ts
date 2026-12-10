@@ -196,12 +196,17 @@ export const jobb = {
   verdier: {
     tittel: "Tre ting vi måles på",
     /*
-      INGRESSEN ER KORTET NED 30.11.2026. Den sa «dette vil vi at kundene
-      skal huske oss for», som nå er ordrett det samme som åpningen av
-      siden. Å si det to ganger på to skjermhøyder er å si det én gang for
-      mye.
+      INGRESSEN ER FJERNET 10.12.2026, under gjennomgangen Pål bestilte av
+      «slike ai-setninger». Den sa «Her er hva vi legger i dem.» — en
+      setning som bare peker videre på de tre kortene under, og som er
+      borte uten at noe mangler. Overskriften sier allerede hva seksjonen
+      er.
+
+      Den var allerede kortet ned 30.11.2026, fra «dette vil vi at kundene
+      skal huske oss for», som sto ordrett i åpningen av siden fra før.
+      To runder med å gjøre en setning kortere er som regel svaret på at
+      den ikke skulle vært der.
     */
-    ingress: "Her er hva vi legger i dem.",
     punkter: [
       {
         navn: "Proaktivitet",
