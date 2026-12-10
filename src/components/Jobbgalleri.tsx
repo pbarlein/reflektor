@@ -9,24 +9,31 @@ import { useSpillNarSynlig } from "@/lib/videosynlighet";
 /**
  * Arbeidsgalleriet på /jobb.
  *
- * MOSAIKK OG IKKE RUTENETT, fordi materialet har tre formater: stående,
- * kvadratisk og liggende. Et rutenett med én fast cellehøyde ville beskåret
- * alle tre til samme form, og da forsvinner nettopp det som er argumentet —
- * at en produksjonsdag leverer til flere flater.
+ * ───────────────── RUTENETT, IKKE MOSAIKK (rettet 10.12.2026) ────────────
  *
- * `columns` GIR MOSAIKKEN GRATIS. Hvert element beholder sitt eget forhold,
- * og nettleseren fordeler dem i spalter uten at noe skal måles i
- * JavaScript. Rekkefølgen leses nedover spalte for spalte, som i en
- * bildeserie — det er riktig her, der ingen av elementene er et steg i en
- * rekkefølge.
+ * Første utgave brukte `columns`, så hvert element beholdt sitt eget
+ * format. Det ga en ujevn underkant: spaltene ble ulikt lange, og den
+ * siste sluttet et godt stykke over de andre. Påls melding: «gjør hele
+ * medieseksjonen mindre og sørg for at hele seksjonen er innenfor en
+ * symmetrisk ytterkant».
  *
- * `break-inside-avoid` ER IKKE VALGFRI. Uten den deler nettleseren et
- * element på tvers av to spalter, og et klipp i to halvdeler er ikke en
- * skjønnhetsfeil — det er en ødelagt flate.
+ * Nå er det et rutenett med like celler. Ti elementer går opp i både to og
+ * fem, så flaten blir et nøyaktig rektangel på begge brekkpunkter: fem i
+ * bredden på skjerm, to på telefon. Ingen hengende hjørner, ingen hull.
  *
- * KLIPPENE ER DEKORATIVE og ligger bak `aria-hidden` i Klipp.tsx.
- * Bildene har ekte alt-tekst: de bærer informasjon klippene ikke gjør, og
- * de er det eneste i galleriet en skjermleser kan få noe ut av.
+ * SEKSJONEN ER OMTRENT HALVERT i høyde. Cellene er mindre, og det er
+ * meningen: galleriet skal vise bredden i arbeidet uten å skyve skjemaet
+ * en skjermhøyde lenger ned. Skjemaet er det siden finnes for.
+ *
+ * 4:5 OG IKKE KVADRAT. Ti av tolv kildefiler er stående, og et kvadrat
+ * beskjærer toppen og bunnen av dem. 4:5 er det nærmeste formatet som
+ * både tåler materialet og flukter i et rutenett.
+ *
+ * ────────────────────────────────────────────────────────────────────────
+ *
+ * KLIPPENE ER DEKORATIVE og ligger bak `aria-hidden` i Klipp.tsx. Bildene
+ * har ekte alt-tekst: de bærer informasjon klippene ikke gjør, og de er
+ * det eneste i galleriet en skjermleser kan få noe ut av.
  *
  * INGEN BILDETEKSTER. Hvert navn under hvert element ville vært en
  * kundeliste, og kundenavn godkjennes av Pål ett for ett — se media-blokken
@@ -36,13 +43,11 @@ export function Jobbgalleri() {
   const fest = useSpillNarSynlig();
 
   return (
-    <div className="mt-10 columns-2 gap-3 sm:gap-4 lg:columns-3">
+    <ul className="mt-8 grid grid-cols-2 gap-2 sm:grid-cols-5 sm:gap-3">
       {jobb.media.galleri.elementer.map((e) => (
-        <div
+        <li
           key={e.fil}
-          className={`mb-3 break-inside-avoid overflow-hidden rounded-medie bg-flate-dempet sm:mb-4 ${
-            e.format === "kvadrat" ? "aspect-square" : "aspect-[2/3]"
-          } relative`}
+          className="relative aspect-[4/5] overflow-hidden rounded-flate bg-flate-dempet"
         >
           {e.type === "klipp" ? (
             <Klipp sti={`/jobb/${e.fil}`} festRef={fest(e.fil)} />
@@ -51,13 +56,13 @@ export function Jobbgalleri() {
               src={`/bilder/jobb/${e.fil}.jpg`}
               alt={e.alt}
               fill
-              sizes="(min-width: 1024px) 30vw, 45vw"
+              sizes="(min-width: 640px) 20vw, 45vw"
               className="object-cover"
             />
           )}
-        </div>
+        </li>
       ))}
-    </div>
+    </ul>
   );
 }
 

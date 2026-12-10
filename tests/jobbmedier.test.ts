@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 
 import { jobb } from "@/content/jobb.ts";
@@ -81,5 +82,77 @@ test("ingen fil er brukt to steder på siden", () => {
     new Set(alle).size,
     alle.length,
     "Samme klipp to steder leser som at vi ikke har mer å vise.",
+  );
+});
+
+/**
+ * LOGOVEGGEN, lagt til 10.12.2026.
+ *
+ * Fire luker deler de elleve logoene mellom seg etter indeks % LUKER, og
+ * hver luke bytter sin egen logo på sin egen takt. Fordelingen er det
+ * eneste i komponenten som kan ryke stille: endrer noen LUKER, eller
+ * fjerner nok logoer fra logoer.ts, får en luke null eller én logo — og
+ * en luke med null logoer rendrer ingenting, mens en med én står
+ * stille ved siden av tre som bytter. Begge deler ser ut som en feil
+ * uten å være en feilmelding.
+ *
+ * TALLET LESES FRA KILDEN så testen ikke kan komme i utakt med den.
+ */
+const vegg = readFileSync(
+  new URL("../src/components/Logovegg.tsx", import.meta.url),
+  "utf8",
+);
+
+test("hver luke i logoveggen har minst to logoer å bytte mellom", () => {
+  const luker = Number(/const LUKER = (\d+)/.exec(vegg)?.[1]);
+  assert.ok(Number.isInteger(luker) && luker > 0, "fant ikke LUKER");
+
+  for (let k = 0; k < luker; k++) {
+    const mine = kundelogoer.filter((_, i) => i % luker === k);
+    assert.ok(
+      mine.length >= 2,
+      `Luke ${k} har ${mine.length} logo(er). Med færre enn to står den ` +
+        "stille ved siden av de andre, eller tom.",
+    );
+  }
+});
+
+test("hver logo havner i nøyaktig én luke", () => {
+  /*
+   * DET ER DETTE SOM GJØR AT SAMME LOGO ALDRI KAN STÅ TO STEDER
+   * SAMTIDIG. Uten det måtte komponenten holde orden på hva de andre
+   * lukene viser, og det er en tilstand ingen trenger å ha.
+   */
+  const luker = Number(/const LUKER = (\d+)/.exec(vegg)?.[1]);
+  const fordelt = Array.from({ length: luker }, (_, k) =>
+    kundelogoer.filter((_, i) => i % luker === k),
+  ).flat();
+
+  assert.equal(fordelt.length, kundelogoer.length);
+  assert.equal(new Set(fordelt.map((l) => l.id)).size, kundelogoer.length);
+});
+
+test("veggen påstår ingenting om kundeforholdet", () => {
+  /*
+   * SAMME REGEL SOM FOR LOGORADEN PÅ FORSIDEN. En overskrift over
+   * logoene måtte sagt hva forholdet ER, og AGENTS.md er eksplisitt:
+   * produksjonskunder navngis aldri som SoMe-abonnenter.
+   */
+  /* Kommentarene får nevne regelen — det er nettopp der den forklares. */
+  const kode = vegg
+    .replace(/\/\*[\s\S]*?\*\//g, "")
+    .replace(/^\s*\/\/.*$/gm, "")
+    .toLowerCase();
+
+  for (const ord of ["abonnent", "abonnement", "kundene våre", "våre kunder"]) {
+    assert.ok(
+      !kode.includes(ord),
+      `Logoveggen skriver «${ord}». Den skal vise, ikke påstå.`,
+    );
+  }
+  assert.doesNotMatch(
+    kode,
+    /<h[1-6]/,
+    "Veggen skal ikke ha overskrift. Se Logorad.tsx og logoer.ts.",
   );
 });

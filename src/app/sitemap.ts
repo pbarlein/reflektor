@@ -73,7 +73,7 @@ const SIST_ENDRET: Record<string, string> = {
   "/personvern": "2026-10-02",
   "/blogg": "2026-10-02",
   "/en": "2026-10-02",
-  "/jobb": "2026-12-09",
+  "/jobb": "2026-12-10",
 };
 
 /** Datoen cutover ble gjennomført. Brukes der ingenting annet er kjent. */

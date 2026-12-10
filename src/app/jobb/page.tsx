@@ -4,6 +4,7 @@ import { Container } from "@/components/Container";
 import { Eyebrow } from "@/components/Eyebrow";
 import { Jobbband, Jobbgalleri } from "@/components/Jobbgalleri";
 import { Klipp } from "@/components/Klipp";
+import { Logovegg } from "@/components/Logovegg";
 import { BrodsmuleSchema, JobbSchema } from "@/components/Schema";
 import { Soknadsskjema } from "@/components/Soknadsskjema";
 import { jobb } from "@/content/jobb";
@@ -104,6 +105,20 @@ export default function Jobb() {
               <Klipp sti={`/jobb/${jobb.media.hero.fil}`} ivrig />
             </div>
           </div>
+
+          {/*
+            ────────────────────────── LOGOVEGGEN ──────────────────────────
+
+            RETT UNDER INGRESSEN, og plasseringen er hele poenget.
+            Avsnittet over sier «vi har store merkevarer på kundelisten».
+            Veggen er det eneste stedet på siden den setningen kan
+            etterprøves, og den står rett under den — ikke ti skjermer
+            lenger ned, der ingen kobler de to.
+
+            Fire luker som bytter logo på hver sin takt: elleve merkevarer
+            på fire logobredder. Begrunnelsen står i Logovegg.tsx.
+          */}
+          <Logovegg />
 
           {/* ── GALLERIET ────────────────────────────────────────── */}
           <div className="mt-16 sm:mt-20">

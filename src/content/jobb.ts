@@ -136,8 +136,15 @@ export const jobb = {
         "som må purres.",
       "Du får kolleger som kan faget. De er der når du vil diskutere en " +
         "idé, og de lar deg være i fred når du ikke vil.",
-      "Vi produserer hver uke, for mange slags kunder. Det er den raskeste " +
-        "måten å bli bedre på.",
+      /*
+        «DEN RASKESTE MÅTEN Å BLI BEDRE PÅ» ER STRØKET 10.12.2026. Det er
+        en bastant påstand vi ikke kan vise til noe for, og AGENTS.md er
+        eksplisitt på at slike ikke skal stå. Det som ER sant, er hvor
+        mange ulike oppdrag man rekker — og det er uansett et sterkere
+        argument for en som vil bli bedre.
+      */
+      "Vi produserer hver uke, for mange slags kunder. Du får prøve deg " +
+        "på mye forskjellig på kort tid.",
     ],
     etterord:
       "Det spiller ingen rolle om du kommer fra frilanstilværelsen eller " +
@@ -198,21 +205,45 @@ export const jobb = {
     punkter: [
       {
         navn: "Proaktivitet",
+        /*
+          SAMME RETTELSE SOM UNDER, 10.12.2026. «Du ser hva som trengs før
+          noen ber om det» er ordboka si forklaring på proaktiv. Det
+          konkrete er at produsenten kommer med forslaget selv — og det
+          er dekket: abonnementet inneholder produksjonsplaner og
+          løpende justering etter hva som engasjerer, se tilbud.inngar.
+        */
         tekst:
-          "Du ser hva som trengs før noen ber om det. Og du sier ifra når " +
-          "noe kan bli bedre.",
+          "Du kommer med forslaget til neste måned selv, og sier fra med " +
+          "en gang hvis noe i planen ikke kommer til å funke.",
       },
       {
         navn: "Gode forberedelser",
+        /*
+          SKREVET OM 10.12.2026, meldt av Pål: «altfor åpenbart». Her sto
+          «Dagen planlegges før vi drar ut. Forberedelsene avgjør som
+          regel om opptaket blir bra.» Det er definisjonen på gode
+          forberedelser, ikke en beskrivelse av hvordan vi jobber — og en
+          verdi som bare gjentar sitt eget navn, sier ingenting til den
+          som vurderer å søke.
+
+          DET KONKRETE ER DET SOM SKILLER. Kjøreplanen er Reflektors eget
+          ord, og den står allerede som fagfelt i søknadsskjemaet.
+        */
         tekst:
-          "Dagen planlegges før vi drar ut. Forberedelsene avgjør som regel " +
-          "om opptaket blir bra.",
+          "Du har kjøreplanen klar før du ringer på hos kunden: hva som " +
+          "skal filmes, i hvilken rekkefølge, og hva du trenger fra dem.",
       },
       {
         navn: "Entusiasme",
+        /*
+          ANDRE SETNING SKREVET OM 10.12.2026. Den sa «Det er det som får
+          dem til å slappe av» — en peker tilbake på forrige setning i
+          stedet for et innhold, og nok en setning som forklarer at den
+          forrige betydde noe.
+        */
         tekst:
           "Folk merker med en gang om den som filmer har lyst til å være " +
-          "der. Det er det som får dem til å slappe av.",
+          "der. Da slapper de av foran kamera.",
       },
     ],
   },
@@ -276,9 +307,18 @@ export const jobb = {
         AGENTS.md, der det står eksplisitt at én produsent som dekker begge
         deler er måten vi jobber på, ikke et kompromiss.
       */
+      /*
+        RETTET 10.12.2026, meldt av Pål: «en veldig rar setning etter
+        første punktum». Her sto «Foto og film fra samme oppdrag, i
+        formatene kundene faktisk publiserer i.» — en setning uten verb,
+        altså ikke en setning. Den typen oppramsing med komma og en
+        adjektivhale er det tydeligste sporet av maskinskrevet tekst som
+        finnes, og den sto på en side som skal lese som et menneske.
+      */
       ingress:
-        "Et utvalg fra produksjonsdagene. Foto og film fra samme oppdrag, " +
-        "i formatene kundene faktisk publiserer i.",
+        "Dette er noe av det vi har laget de siste månedene. Vi filmer og " +
+        "fotograferer på samme oppdrag, og leverer i de formatene kunden " +
+        "publiserer i.",
       elementer: [
         {
           type: "klipp",
