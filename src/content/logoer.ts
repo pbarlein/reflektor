@@ -57,3 +57,55 @@ export const kundelogoer: Kundelogo[] = [
   { id: "happis", navn: "Happis", bredde: 92, hoyde: 36 },
   { id: "soul-cake", navn: "Soulcake", bredde: 72, hoyde: 42 },
 ];
+
+/**
+ * ───────────────── FEM NYE KUNDER, KUN PÅ /jobb (10.12.2026) ─────────────
+ *
+ * Pål, ordrett: «Vi har landet Hybel, TrenogMat, Vitusapotek, Funky og
+ * Manpower, som du kan bruke på logoveggen på denne siden.»
+ *
+ * «DENNE SIDEN» ER /jobb, og det er grunnen til at de står i en egen liste
+ * og ikke i `kundelogoer` over. Den lista mates til logoraden på forsiden
+ * og på /om-oss, og å utvide den ville satt de fem to steder Pål ikke har
+ * bedt om. Skal de dit også, flyttes de opp — det er én linje.
+ *
+ * NAVNENE ER GODKJENT EKSPLISITT, slik regelen i reels.ts krever. Det er
+ * hele grunnen til at de kan stå her: et kundenavn gjettes ikke.
+ *
+ * «Trenogmat» OG IKKE «TrenogMat». Pål skrev det siste; merkevaren skriver
+ * seg selv som det første, i tittelen og i og:site_name på trenogmat.no.
+ * Vi følger merkevaren.
+ *
+ * LOGOENE ER HENTET FRA KUNDENES EGNE NETTSTEDER 10.12.2026:
+ * hybel.no (SVG, svart wordmark), trenogmat.no (PNG), vitusapotek.no
+ * (SVG), manpower.no (SVG, lys-bakgrunn-varianten) og ffy.no — Funky
+ * Frozen, bekreftet mot kundekortet i HubSpot, siden «Funky» alene
+ * treffer flere selskaper. Funky-fila lå som skjermbilde på hvit
+ * bakgrunn; hvitt er nøklet ut, ellers ville logoen stått i en hvit
+ * boks på den beige flaten.
+ *
+ * STØRRELSENE ER REGNET UT ETTER SAMME REGEL som de elleve over: blekk-
+ * arealet er normalisert til 40 x 40 visningspiksler, med tak på 42 px
+ * høyde. Regelen ble først etterprøvd mot fem av de eksisterende logoene
+ * og gjenga de lagrede tallene med ±2 px. Tre av de nye treffer taket —
+ * alle tre er nesten kvadratiske merker, som The Well, Egon og Soulcake.
+ */
+export const nyeKundelogoer: Kundelogo[] = [
+  { id: "hybel", navn: "Hybel", bredde: 114, hoyde: 42 },
+  { id: "trenogmat", navn: "Trenogmat", bredde: 44, hoyde: 42 },
+  { id: "vitusapotek", navn: "Vitusapotek", bredde: 168, hoyde: 29 },
+  { id: "funky", navn: "Funky", bredde: 107, hoyde: 42 },
+  { id: "manpower", navn: "Manpower", bredde: 185, hoyde: 35 },
+];
+
+/**
+ * Logoene veggen på /jobb viser: de elleve, så de fem nye.
+ *
+ * REKKEFØLGEN STYRER FORDELINGEN. Luke k i veggen eier logoene der
+ * indeks % 4 === k, så en logo som flyttes i denne lista, bytter luke.
+ * De mest gjenkjennelige navnene ligger først i `kundelogoer`, og med
+ * seksten logoer får hver luke fire — jevnt fordelt uten at noe må
+ * stokkes.
+ */
+export const jobblogoer: Kundelogo[] = [...kundelogoer, ...nyeKundelogoer];
+

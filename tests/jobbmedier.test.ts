@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 
 import { jobb } from "@/content/jobb.ts";
-import { kundelogoer } from "@/content/logoer.ts";
+import { jobblogoer } from "@/content/logoer.ts";
 
 /**
  * Galleriet på /jobb, lagt til 09.12.2026.
@@ -28,7 +28,7 @@ test("ingen kundenavn står skrevet i galleriet", () => {
    * viser. Denne testen gjelder teksten vi selv skriver.
    */
   const tekst = JSON.stringify(jobb.media);
-  for (const logo of kundelogoer) {
+  for (const logo of jobblogoer) {
     assert.ok(
       !tekst.includes(logo.navn),
       `«${logo.navn}» står i media-blokken på /jobb. Kundenavn på denne ` +
@@ -37,15 +37,19 @@ test("ingen kundenavn står skrevet i galleriet", () => {
   }
 });
 
-test("hvert element i galleriet har alt-tekst som beskriver noe", () => {
-  for (const e of jobb.media.galleri.elementer) {
+const alleMedier = jobb.media.galleri.luker.flatMap((l) =>
+  l.medier.map((m) => ({ ...m, type: l.type })),
+);
+
+test("hvert medium i galleriet har alt-tekst som beskriver noe", () => {
+  for (const m of alleMedier) {
     assert.ok(
-      e.alt.trim().length > 20,
-      `«${e.fil}» mangler en alt-tekst som beskriver bildet.`,
+      m.alt.trim().length > 20,
+      `«${m.sti}» mangler en alt-tekst som beskriver bildet.`,
     );
     assert.ok(
-      !/^bilde|^foto av|^klipp$/i.test(e.alt.trim()),
-      `«${e.fil}» har en plassholder, ikke en beskrivelse.`,
+      !/^bilde|^foto av|^klipp$/i.test(m.alt.trim()),
+      `«${m.sti}» har en plassholder, ikke en beskrivelse.`,
     );
   }
   assert.ok(jobb.media.hero.alt.length > 20);
@@ -53,30 +57,47 @@ test("hvert element i galleriet har alt-tekst som beskriver noe", () => {
 });
 
 test("galleriet viser både film og stillbilder", () => {
-  /*
-   * DET ER HELE ARGUMENTET. Ingressen sier at samme oppdrag gir både
-   * foto og film — står det bare film igjen, er setningen ikke lenger
-   * sann, og det er den typen avvik ingen ser.
-   */
-  const typer = jobb.media.galleri.elementer.map((e) => e.type);
+  const typer = jobb.media.galleri.luker.map((l) => l.type);
   assert.ok(typer.includes("klipp"), "galleriet har ingen klipp");
   assert.ok(typer.includes("bilde"), "galleriet har ingen stillbilder");
 });
 
-test("galleriet viser mer enn ett format", () => {
-  // Stående og kvadratisk side om side er det som sier hva jobben er.
-  const formater = new Set(jobb.media.galleri.elementer.map((e) => e.format));
+test("video veier tyngst, slik bestillingen ba om", () => {
+  /*
+   * «Vekt video noe mer», 10.12.2026. Før ombyggingen var tre av ti
+   * synlige ruter film. Testen vokter at flertallet er film — ikke det
+   * nøyaktige tallet, som skal kunne justeres.
+   */
+  const klipp = jobb.media.galleri.luker.filter((l) => l.type === "klipp");
   assert.ok(
-    formater.size > 1,
-    "Alle elementene har samme format. Da er mosaikken bare et rutenett.",
+    klipp.length > jobb.media.galleri.luker.length / 2,
+    `Bare ${klipp.length} av ${jobb.media.galleri.luker.length} ruter er film.`,
   );
+});
+
+test("hver luke har minst to medier å bytte mellom", () => {
+  /* En luke med ett medium står stille ved siden av ni som bytter. */
+  jobb.media.galleri.luker.forEach((l, k) => {
+    assert.ok(l.medier.length >= 2, `Luke ${k} har bare ${l.medier.length}.`);
+  });
+});
+
+test("galleriet henter fra både nytt og eldre materiale", () => {
+  /*
+   * Bestillingen var å veksle mellom begge mappene. Det nye ligger i
+   * /jobb og /bilder/jobb; det eldre er allerede komprimert og ligger i
+   * /reels og /arbeid.
+   */
+  const stier = alleMedier.map((m) => m.sti);
+  assert.ok(stier.some((s) => s.startsWith("/jobb/") || s.startsWith("/bilder/jobb/")));
+  assert.ok(stier.some((s) => s.startsWith("/reels/") || s.startsWith("/arbeid/")));
 });
 
 test("ingen fil er brukt to steder på siden", () => {
   const alle = [
-    jobb.media.hero.fil,
-    jobb.media.band.fil,
-    ...jobb.media.galleri.elementer.map((e) => e.fil),
+    `/jobb/${jobb.media.hero.fil}`,
+    `/jobb/${jobb.media.band.fil}`,
+    ...alleMedier.map((m) => m.sti),
   ];
   assert.equal(
     new Set(alle).size,
@@ -108,7 +129,7 @@ test("hver luke i logoveggen har minst to logoer å bytte mellom", () => {
   assert.ok(Number.isInteger(luker) && luker > 0, "fant ikke LUKER");
 
   for (let k = 0; k < luker; k++) {
-    const mine = kundelogoer.filter((_, i) => i % luker === k);
+    const mine = jobblogoer.filter((_, i) => i % luker === k);
     assert.ok(
       mine.length >= 2,
       `Luke ${k} har ${mine.length} logo(er). Med færre enn to står den ` +
@@ -125,11 +146,11 @@ test("hver logo havner i nøyaktig én luke", () => {
    */
   const luker = Number(/const LUKER = (\d+)/.exec(vegg)?.[1]);
   const fordelt = Array.from({ length: luker }, (_, k) =>
-    kundelogoer.filter((_, i) => i % luker === k),
+    jobblogoer.filter((_, i) => i % luker === k),
   ).flat();
 
-  assert.equal(fordelt.length, kundelogoer.length);
-  assert.equal(new Set(fordelt.map((l) => l.id)).size, kundelogoer.length);
+  assert.equal(fordelt.length, jobblogoer.length);
+  assert.equal(new Set(fordelt.map((l) => l.id)).size, jobblogoer.length);
 });
 
 test("veggen påstår ingenting om kundeforholdet", () => {

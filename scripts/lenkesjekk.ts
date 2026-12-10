@@ -191,11 +191,17 @@ const { jobb } = await import("../src/content/jobb.ts");
     `public/jobb/${jobb.media.band.fil}.mp4`,
     `public/jobb/${jobb.media.band.fil}.jpg`,
   ];
-  for (const e of jobb.media.galleri.elementer) {
-    if (e.type === "klipp") {
-      vent.push(`public/jobb/${e.fil}.mp4`, `public/jobb/${e.fil}.jpg`);
-    } else {
-      vent.push(`public/bilder/jobb/${e.fil}.jpg`);
+  /*
+    GALLERIET HENTER FRA FLERE MAPPER etter ombyggingen 10.12.2026:
+    /jobb for det nye, /reels og /arbeid for det eldre. Stien står hel i
+    datafila, så her legges bare endelsen på. Et klipp må ha BÅDE fila og
+    plakaten: uten plakaten står ruta tom til klippet er lastet, og de
+    lukene som ikke spiller viser bare plakaten.
+  */
+  for (const luke of jobb.media.galleri.luker) {
+    for (const m of luke.medier) {
+      vent.push(`public${m.sti}.jpg`);
+      if (luke.type === "klipp") vent.push(`public${m.sti}.mp4`);
     }
   }
   for (const f of vent)

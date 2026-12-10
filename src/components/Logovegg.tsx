@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 
-import { kundelogoer } from "@/content/logoer";
+import { jobblogoer } from "@/content/logoer";
 
 /**
  * Logoveggen på /jobb.
@@ -41,12 +41,13 @@ import { kundelogoer } from "@/content/logoer";
  *
  * ───────────────────────────── FORDELINGEN ───────────────────────────────
  *
- * Luke k får logoene der indeks % 4 === k. Det gir 3-3-3-2 og to ting på
- * kjøpet: hver logo vises i nøyaktig én luke, så den samme logoen kan
- * ALDRI stå to steder samtidig — og de mest gjenkjennelige navnene, som
- * ligger først i logoer.ts, havner i hver sin luke.
+ * Luke k får logoene der indeks % 4 === k. Med seksten logoer gir det
+ * fire i hver, og to ting på kjøpet: hver logo vises i nøyaktig én luke,
+ * så den samme logoen kan ALDRI stå to steder samtidig — og de mest
+ * gjenkjennelige navnene, som ligger først i logoer.ts, havner i hver sin
+ * luke.
  *
- * Legges en logo til i logoer.ts, havner den i en luke av seg selv.
+ * Legges en logo til i `jobblogoer`, havner den i en luke av seg selv.
  *
  * ──────────────────── BEVEGELSE OG SKJERMLESERE ──────────────────────────
  *
@@ -96,13 +97,13 @@ export function Logovegg() {
 
   /* Luke k eier logoene der indeks % LUKER === k. */
   const luker = Array.from({ length: LUKER }, (_, k) =>
-    kundelogoer.filter((_, i) => i % LUKER === k),
+    jobblogoer.filter((_, i) => i % LUKER === k),
   );
 
   return (
     <div className="mt-10 sm:mt-12">
       <ul className="sr-only">
-        {kundelogoer.map((l) => (
+        {jobblogoer.map((l) => (
           <li key={l.id}>{l.navn}</li>
         ))}
       </ul>
@@ -112,7 +113,7 @@ export function Logovegg() {
           aria-hidden
           className="flex flex-wrap items-center justify-center gap-x-10 gap-y-6 rounded-flate border border-kant px-6 py-7 sm:gap-x-14"
         >
-          {kundelogoer.map((l) => (
+          {jobblogoer.map((l) => (
             <li key={l.id}>
               <Logo logo={l} />
             </li>
@@ -181,7 +182,7 @@ export function Logovegg() {
  * står der. `max-w-full` er det eneste som er lagt til: i en luke på 165 px
  * ville Anton Sport på 211 px stukket utenfor.
  */
-function Logo({ logo }: { logo: (typeof kundelogoer)[number] }) {
+function Logo({ logo }: { logo: (typeof jobblogoer)[number] }) {
   return (
     <Image
       src={`/logoer/${logo.id}.png`}

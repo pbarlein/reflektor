@@ -307,89 +307,150 @@ export const jobb = {
     galleri: {
       tittel: "Dette lager vi",
       /*
-        ÉN SETNING, OG DEN PÅSTÅR BARE DET BILDENE VISER. At samme oppdrag
-        gir både stillbilder og film er Reflektors vanligste oppsett — se
-        AGENTS.md, der det står eksplisitt at én produsent som dekker begge
-        deler er måten vi jobber på, ikke et kompromiss.
-      */
-      /*
         RETTET 10.12.2026, meldt av Pål: «en veldig rar setning etter
         første punktum». Her sto «Foto og film fra samme oppdrag, i
         formatene kundene faktisk publiserer i.» — en setning uten verb,
-        altså ikke en setning. Den typen oppramsing med komma og en
-        adjektivhale er det tydeligste sporet av maskinskrevet tekst som
-        finnes, og den sto på en side som skal lese som et menneske.
+        altså ikke en setning.
       */
       ingress:
-        "Dette er noe av det vi har laget de siste månedene. Vi filmer og " +
-        "fotograferer på samme oppdrag, og leverer i de formatene kunden " +
-        "publiserer i.",
-      elementer: [
+        "Dette er noe av det vi har laget. Hver rute bytter innhold mens " +
+        "du leser, så det du ser er et utvalg og ikke alt.",
+
+      /*
+        ──────────────────── LUKENE, OMBYGD 10.12.2026 ──────────────────
+
+        Bestilt av Pål: «veksle gjevnt mellom flere medier fra både mappen
+        med gamle eksempler og nye, og vekt video noe mer. bruk samme
+        effekt som med logoene der du bytter ut mediene tilfeldig i hver
+        enkelt rute.»
+
+        TI RUTER, OG HVER RUTE BYTTER MELLOM SINE EGNE MEDIER. Samme
+        mekanikk som logoveggen: hvert medium hører til nøyaktig én luke,
+        så det samme klippet kan aldri stå to steder samtidig, og
+        rekkefølgen er bestemt og ikke trukket. For den som ser på, ser
+        det tilfeldig ut; for koden finnes det ingen tilstand å miste.
+
+        SEKS VIDEOLUKER OG FIRE BILDELUKER, og typen ligger fast per luke.
+        Det er ikke smak. Et spillende <video> koster dekoder, strøm og
+        båndbredde, og nettlesere — Safari særlig — har tak på hvor mange
+        som kan spille samtidig. Med fast type spiller det ALDRI mer enn
+        seks om gangen, uansett hvor lenge siden står åpen. Blandet
+        tilfeldig kunne det blitt ti.
+
+        «Vekt video noe mer» er dermed seks av ti synlige mot tre av ti
+        før, og fjorten klipp i omløp mot tre.
+
+        GAMMELT OG NYTT OM HVERANDRE. De nye ligger i /jobb og er hentet
+        fra «Nye eksempler». De gamle er allerede komprimert og ligger i
+        /reels og /arbeid — det er de samme produksjonene som ligger i
+        «Eldre eksempler» i Dropbox, bare ferdig behandlet. Å laste dem
+        ned på nytt ville lagt 5,8 GB kildefiler og flere megabyte i
+        repoet for et resultat som allerede står der.
+
+        VEKTEN: klippene hentes først når de blir aktive i sin luke, og
+        de er på 0,2–1,6 MB. Plakatbildene er på rundt 25 kB og lastes
+        for alle. Se Jobbgalleri.tsx for hvordan det er bundet opp.
+      */
+      luker: [
         {
-          type: "klipp",
-          fil: "dessert",
-          format: "staaende",
-          alt: "Stående klipp: sjokoladekrem sprøytes på en cupcake",
+          type: "klipp" as const,
+          medier: [
+            { sti: "/jobb/dessert", alt: "Sjokoladekrem sprøytes på en cupcake" },
+            { sti: "/reels/soulcake", alt: "Vertikalt klipp fra bakeri" },
+            { sti: "/reels/freia-popup", alt: "Vertikalt klipp fra en popup-butikk" },
+          ],
         },
         {
-          type: "bilde",
-          fil: "pizza-neon",
-          format: "staaende",
-          alt: "Gjest spiser en skive pizza foran et neonskilt i en restaurant",
+          type: "klipp" as const,
+          medier: [
+            { sti: "/jobb/vinter-by", alt: "Kvinne i vinterklær på et fortau i byen" },
+            { sti: "/reels/goretex", alt: "Vertikalt klipp av friluftsprodukt i Gore-Tex" },
+            { sti: "/reels/antonsport", alt: "Vertikalt klipp fra sportsbutikk" },
+          ],
         },
         {
-          type: "klipp",
-          fil: "vinter-by",
-          format: "kvadrat",
-          alt: "Kvadratisk klipp: kvinne i vinterklær på et fortau i byen",
+          type: "klipp" as const,
+          medier: [
+            { sti: "/reels/thewell", alt: "Vertikalt klipp fra behandling med leire på mosaikkflis" },
+            { sti: "/jobb/vinter-sko", alt: "Nærbilde av en vinterstøvel med snørebånd i snø" },
+          ],
         },
         {
-          type: "bilde",
-          fil: "hotell-frokost",
-          format: "staaende",
-          alt:
-            "To personer i hvite badekåper ligger i en seng med et " +
-            "frokostbrett mellom seg",
+          type: "klipp" as const,
+          medier: [
+            { sti: "/reels/egon", alt: "Vertikalt klipp fra restaurant" },
+            { sti: "/reels/gekko", alt: "Vertikalt klipp av elsykkel" },
+          ],
         },
         {
-          type: "bilde",
-          fil: "perrong-plattform",
-          format: "staaende",
-          alt: "Kvinne med veske står på en holdeplass merket Bjørvika",
+          type: "klipp" as const,
+          medier: [
+            { sti: "/reels/zeroh", alt: "Vertikalt klipp av drikkevare" },
+            { sti: "/reels/battery", alt: "Vertikalt klipp fra industri" },
+          ],
         },
         {
-          type: "klipp",
-          fil: "vinter-sko",
-          format: "kvadrat",
-          alt:
-            "Kvadratisk klipp: nærbilde av en vinterstøvel med " +
-            "snørebånd i snø",
+          type: "klipp" as const,
+          medier: [
+            { sti: "/arbeid/bekkestua", alt: "Vertikalt klipp fra butikklokale" },
+            { sti: "/arbeid/spa", alt: "Vertikalt klipp fra spaavdeling" },
+          ],
         },
         {
-          type: "bilde",
-          fil: "julekonfekt",
-          format: "staaende",
-          alt: "Beger med iskrem og kakedeig i julepakning på rosa bakgrunn",
+          type: "bilde" as const,
+          medier: [
+            {
+              sti: "/bilder/jobb/pizza-neon",
+              alt: "Gjest spiser en skive pizza foran et neonskilt i en restaurant",
+            },
+            {
+              sti: "/arbeid/kafe1-1600",
+              alt: "Vegg av flasker i en butikkhylle",
+            },
+            {
+              sti: "/bilder/jobb/pizzaesker",
+              alt: "Ansatt bærer en høy stabel med pizzaesker gjennom en restaurant",
+            },
+          ],
         },
         {
-          type: "bilde",
-          fil: "hotell-seng",
-          format: "staaende",
-          alt: "Et par i hvite badekåper sitter oppe i en hotellseng",
+          type: "bilde" as const,
+          medier: [
+            {
+              sti: "/bilder/jobb/hotell-frokost",
+              alt: "To personer i hvite badekåper ligger i en seng med et frokostbrett mellom seg",
+            },
+            {
+              sti: "/bilder/jobb/hotell-seng",
+              alt: "Et par i hvite badekåper sitter oppe i en hotellseng",
+            },
+          ],
         },
         {
-          type: "bilde",
-          fil: "pizzaesker",
-          format: "staaende",
-          alt:
-            "Ansatt bærer en høy stabel med pizzaesker gjennom en " +
-            "restaurant",
+          type: "bilde" as const,
+          medier: [
+            {
+              sti: "/bilder/jobb/perrong-plattform",
+              alt: "Kvinne med veske står på en holdeplass merket Bjørvika",
+            },
+            {
+              sti: "/arbeid/mat1-1600",
+              alt: "Ansatte i et produksjonslokale",
+            },
+          ],
         },
         {
-          type: "bilde",
-          fil: "perrong-trapp",
-          format: "staaende",
-          alt: "Kvinne med veske går ned trappa til en togperrong",
+          type: "bilde" as const,
+          medier: [
+            {
+              sti: "/bilder/jobb/julekonfekt",
+              alt: "Beger med iskrem og kakedeig i julepakning på rosa bakgrunn",
+            },
+            {
+              sti: "/bilder/jobb/perrong-trapp",
+              alt: "Kvinne med veske går ned trappa til en togperrong",
+            },
+          ],
         },
       ],
     },
