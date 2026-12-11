@@ -155,29 +155,200 @@ Siden er en levende standard med endringslogg og en opplæringskø.
   faktisk holdes.
 - **Passer hvis:** Hovedproblemet er at beslutninger tas og glemmes.
 
-## Anbefaling
+## Evidensgrunnlag (lagt til 11.12.2026)
 
-**A som kart, B som innhold, C som vedlikehold.**
+Første utgave av dette dokumentet bygget anbefalingen på intern inventering
+pluss mine egne antakelser. Pål spurte om det var gjort ekstern research i
+verdensklasse. Det var det ikke. Det er gjort nå, og det **endret
+anbefalingen på to punkter**.
 
-Syklusen er strukturen — den er det eneste som er like sann for en ny ansatt
-som for Magne. Men hver stasjon skal måles på hva den FJERNER, ikke på hva
-den forklarer: en stasjon uten et verktøy, en mal eller en sjekkliste er en
-stasjon som ikke er ferdig. Og mandagsgjennomgangen er det som holder det i
-live.
+Alt under er merket med hva slags evidens det er. Tall fra
+leverandørundersøkelser og praktikerblogger er svakere enn feltstudier, og
+det står hvilket som er hvilket.
 
-Begrunnelsen for at A er kartet og ikke B: Retning B alene har ikke noe sted
-å legge det viktigste av alt — hvordan man snakker med en kunde som vurderer
-å si opp. Det er ikke automatiserbart, det er det som avgjør målet, og det
-må ha en plass i strukturen.
+### 1. Hva som faktisk driver churn — jeg tok feil
 
-### Rekkefølge, hvis dette velges
+Jeg skrev at det viktigste av alt er «hvordan man snakker med en kunde som
+vurderer å si opp», og at det er det som avgjør målet. Evidensen peker en
+annen vei.
 
-1. Kartlegg syklusen med Magne, Henrik og Viktor i rommet. Ikke på forhånd.
-   Hvor går timene i dag? Det er grunnlaget for alt annet.
-2. Velg de to stasjonene med mest spilt tid. Bygg verktøyet der først.
-3. Flytt de 16 i drift inn i stasjonene. De 34 til gjennomgang venter til
+- **Leveranse og verdi er de to toppårsakene, likt på 61 % hver**, fulgt av
+  «forsto ikke virksomheten vår» på 44 %. Setup, Marketing Relationship
+  Survey 2025. Kundeside-undersøkelse, flervalg, ikke kausalitet.
+- **Diagnosegapet er stort:** 75 % av byråene trodde budsjettkutt var
+  hovedårsaken; bare 18 % pekte på misnøye med leveransen. Kundene rangerte
+  leveranse og verdi høyest. Samme undersøkelse, matchet oppfatning.
+- **60 % av små bedrifter som bytter byrå oppgir manglende ROI.** 40 % av
+  SMB-er som setter ut markedsføring bytter eller slutter, og 56 % av den
+  churnen skjer innen 6–12 måneder. vcita, 500 amerikanske SMB-eiere, 2025.
+
+Kommunikasjon er viktig og opptrer ofte sammen med leveranseproblemer, men
+evidensen bærer ikke påstanden om at kommunikasjon alene er hovedårsaken.
+
+**Konsekvens:** jevn leveranse og påvisbar verdi beskytter inntekten mer enn
+samtalekvalitet. Det styrker retning B — den jeg underordnet.
+
+### 2. Sjekklister virker ikke av seg selv — Ontario-studien
+
+Jeg antok at sjekklister per stasjon ville gi konsistens. Evidensen er mer
+ubehagelig enn som så.
+
+- WHOs sjekkliste: komplikasjoner fra 11,0 % til 7,0 %, dødsfall 1,5 % til
+  0,8 %. Men tiltaket var et **program** med briefinger, debriefinger,
+  opplæring og muntlig bekreftelse — ikke et dokument.
+- **Ontario: 101 sykehus, over 215 000 inngrep. Ingen effekt.** Justert
+  dødsrisiko 0,71 % mot 0,65 % (p = 0,13), komplikasjoner 3,86 % mot 3,82 %
+  (p = 0,29) — til tross for at selvrapportert etterlevelse var 99–100 %.
+  NEJM, naturlig eksperiment.
+- Tverrfaglig syntese: sjekklister slår **ikke** prosa generelt. De vinner
+  på faste, repeterbare steg der man glemmer noe. Prosa vinner på
+  begrunnelse, forgreninger, unntak og nye situasjoner.
+
+**Konsekvens, og det er den viktigste setningen i dette dokumentet:**
+nominell utfylling er ikke bruk. En sjekkliste alle krysser av uten at noen
+ser på den, endrer ingenting. Det som bar effekten i WHO-studien, var
+menneskene rundt den.
+
+### 3. Interne wikier dør, og det er målt
+
+- **66 % av undersøkte bedriftswikier var ikke brukt de siste seks
+  månedene.** Grudin og Poole, WikiSym 2010, tusenvis av wikier.
+- MITRE: 1 502 brukere, over 11 000 sider, men bare rundt 220 personer —
+  cirka 3 % av staben — redigerte noe i løpet av en måned.
+- En forskningsgruppes wiki: 85 % av besøkene varte under to minutter.
+- APQC, 982 kunnskapsarbeidere: **2,8 timer i uka på å lete etter
+  informasjon, 2,0 timer på å gjenskape arbeid som allerede fantes.**
+
+**Ærlig forbehold:** det finnes ingen troverdig universell prosentandel for
+hvor mye intern dokumentasjon som er ulest eller utdatert. 66 % inaktive
+wikier er ikke det samme som 66 % uleste sider.
+
+De navngitte feilmodusene: dokumentasjon som en egen ufinansiert oppgave,
+ingen navngitt eier, dårlig gjenfinning, innhold som ikke er nyttig i
+øyeblikket det trengs, motvilje mot å publisere uferdig arbeid,
+verktøy-spredning med kopier, **overstandardisering av faglig skjønn**, og
+å forveksle nominell utfylling med reell bruk.
+
+### 4. Strukturvalget er svakere underbygget enn jeg lot som
+
+Det finnes **ingen sterk komparativ evidens** for at arbeidsflyt slår tema
+eller verktøy som struktur. Det best underbygde er at arbeidsflyt er den
+første ruta brukeren tar, med tema-merking og innbygging i verktøyene som
+sekundære veier. NN/g informasjonsarkitektur; APQC anbefaler
+prosesstaksonomi framfor organisasjonskart.
+
+Inspiserbare eksempler som faktisk bruker arbeidsflyt som ryggrad:
+**Proof Branding** (proofbranding.com/playbook) og **STRVs designhåndbok**.
+Begge legger kultur og verktøy rundt en leveranseflyt.
+
+### 5. Åtte kunder per produsent er i taket, ikke komfortabelt
+
+- Nesten **70 % av byråene oppgir under 10 kunder per kundeansvarlig**;
+  over 10 % oppgir 15+. Databox, byråundersøkelse.
+- Konklusjonen i researchen, ordrett: åtte retainer-kunder per produsent er
+  **gjennomførbart bare i den standardiserte, lette enden** av et
+  fullservicetilbud. Det er taket i flere praktikerintervaller, ikke en
+  komfortabel standard for skreddersydd, videotungt arbeid.
+
+**Konsekvens:** enten blir tilbudet mer standardisert, eller så er åtte ikke
+komfortabelt. Det er en forretningsbeslutning, ikke en sidestruktur.
+
+**Hull:** ingen av kildene ga en robust målt fordeling av tid mellom opptak,
+redigering og publisering for månedlige videoretainere. Dere må måle selv.
+
+### 6. Opplæring: månedstimen er riktig, og den er underbygget
+
+- Gallup: de fleste bruker **12+ måneder** på å nå full kapasitet.
+  Praktikerveiledning for kreative roller: selvstendig eierskap på 60–90
+  dager.
+- Gallup: ansatte er **3,4 ganger så tilbøyelige** til å oppleve
+  onboardingen som vellykket når lederen tar en aktiv rolle.
+- Microsoft-data via SHRM: med en fadder sa 56 % at de nådde full
+  produktivitet raskere; opp mot 97 % ved hyppige møter.
+
+**Konsekvens:** én time per produsent per måned med Magne er ikke en
+hyggelig ekstra. Det er mekanismen med best evidens i hele dette
+dokumentet.
+
+### 7. Automatisering av etterarbeid — jeg var for pessimistisk
+
+Jeg skrev at en nettside kan holde oppskriften, ikke kjøre den. For DaVinci
+Resolve er det for pessimistisk.
+
+Resolve har et skripting-API i Python og Lua som kan importere media, bygge
+timeline, sette LUT og CDL, kopiere grading, legge render-jobber i kø med
+format og codec, starte rendering og overvåke status. Resolve kan startes
+med `-nogui`.
+
+**Men:** kilden er tredjeparts, skrevet for Resolve 17, merket «use at your
+own risk». Flere fargefunksjoner er merket «untested». Om skripting krever
+Studio er uverifisert. Photoshop UXP kan *spille av* Actions, men ikke lage
+dem — et menneske må spille dem inn først. Capture One ble ikke verifisert
+(404).
+
+Og det viktigste: **Resolve må kjøre, også headless.** Det er en maskin som
+automatiserer dette, ikke en nettside. Det er en infrastrukturbeslutning.
+
+Grensen fra researchen: automatisering i dag er **deterministisk** — bruk en
+kjent stil eller handling, batch, varianter, render, transkoding. Mennesket
+beholder valg av tagninger, definisjon av look og historie, unntak,
+kvalitetskontroll og godkjenning.
+
+## Anbefaling (revidert 11.12.2026)
+
+Første utgave sa: **A som kart, B som innhold, C som vedlikehold.**
+
+Evidensen snur rekkefølgen. Den nye anbefalingen er:
+
+**C er den aktive ingrediensen. B er det som beskytter inntekten. A er bare
+hvordan det arrangeres.**
+
+| | Første utgave | Revidert | Hvorfor |
+|---|---|---|---|
+| Kadensen (Magne, mandag, månedstimen) | vedlikehold | **primær** | Ontario-studien: sjekklister uten mennesker rundt gir null effekt. Gallup: lederens aktive rolle gir 3,4× |
+| Fjerne arbeid / jevn leveranse | innhold | **det som beskytter inntekten** | Leveranse og verdi er toppårsakene til churn, 61 % hver — ikke samtalen |
+| Arbeidsflyt som struktur | kartet | **presentasjonsvalg** | Ingen sterk komparativ evidens. Best underbygde er arbeidsflyt som første rute, ikke som sannhet |
+
+### Designregelen som følger av evidensen
+
+**Alt siden ber noen fylle ut, må et menneske se på i mandagsmøtet — ellers
+blir det fylt ut nominelt og endrer ingenting.** Det er Ontario-funnet
+oversatt til denne siden. En sjekkliste uten en gjennomgang er en sjekkliste
+med 100 % etterlevelse og null virkning.
+
+Det betyr også at siden skal ha **færre ting å fylle ut enn man skulle tro**,
+fordi hver av dem koster møtetid.
+
+### Og en advarsel mot overstandardisering
+
+«Overstandardisering av faglig skjønn» står på listen over navngitte
+feilmoduser. Målet er å frigjøre kreativ tid — ikke å beskrive den. Det som
+skal standardiseres er det deterministiske: navngiving, eksportformater,
+leveransepakking, publiseringsrytme, onboarding av ny kunde. Ikke
+klippevalg, look eller hva som er et godt bilde.
+
+### Rekkefølge
+
+1. **Mål hvor timene går.** Én uke, de tre produsentene, grove kategorier.
+   Uten det er «automatiser etterarbeidet» en gjetning om hvor gevinsten
+   ligger, og researchen fant ingen bransjetall å låne.
+2. **Avklar åtte-kunder-spørsmålet.** Åtte per produsent er i taket for
+   videotungt skreddersydd arbeid. Enten standardiseres tilbudet, eller så
+   justeres tallet. Dette avgjør hvor mye som må automatiseres, og det er
+   Påls beslutning, ikke en sidestruktur.
+3. **Sett kadensen i gang før siden finnes.** Mandagsgjennomgangen og
+   månedstimene kan starte neste uke med et delt dokument. Hvis de ikke
+   holder i tre måneder uten en nettside, vil en nettside ikke redde dem —
+   og da har dere spart byggingen.
+4. **Bygg verktøyet der mest tid går**, på den ene stasjonen målingen
+   peker ut. Ett verktøy som fjerner timer slår ti sider som forklarer.
+5. **Først da: struktur og navigasjon.** Arbeidsflyt som første rute, tema
+   som merking. De 16 i drift flyttes inn. De 34 til gjennomgang venter til
    Magne har bestemt hvilke stasjoner som finnes.
-4. Først da: form og navigasjon.
+
+Rekkefølgen er snudd med vilje: første utgave begynte med å kartlegge
+syklusen og bygge siden. Evidensen sier at kadensen er den aktive
+ingrediensen, og den krever ingen kode.
 
 ## Spørsmål som må avklares før bygging
 
