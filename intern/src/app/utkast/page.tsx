@@ -10,6 +10,20 @@ export const metadata: Metadata = { title: "Utkast — ny internside" };
  * retningen er godkjent. Alt innhold her er plassholdere.
  */
 
+/*
+ * ── VERDIENE STÅR ØVERST, OG DE ER TRE TING, IKKE EN SETNING ─────────────
+ *
+ * Bestilt som «Proaktiv, godt forberedt og alltid entusiastisk». Satt som
+ * tre like elementer og ikke som én linje med «og» i: tre verdier skal
+ * kunne leses hver for seg, og en setning leses som en slagord-tagline.
+ *
+ * Formen er husets egen — den oransje streken fra arkhodet, i tre
+ * eksemplarer. Ingen boks, ingen flate, ingen ikoner. Et verdibånd man ser
+ * hver dag blir tapet hvis det roper; det overlever hvis det er rolig nok
+ * til å tåle å stå der.
+ */
+const VERDIER = ["Proaktiv", "Godt forberedt", "Alltid entusiastisk"];
+
 const INNGANGER = [
   {
     tittel: "Oppskrifter",
@@ -40,8 +54,36 @@ const INNGANGER = [
 export default function Utkast() {
   return (
     <Container>
-      <div className="pt-10 pb-20 sm:pt-14">
-        <p className="font-sans text-[0.6875rem] font-semibold tracking-[0.14em] text-aksent-tekst uppercase">
+      <div className="pb-20">
+        {/* ── VERDIENE ──────────────────────────────────────────────── */}
+        <section
+          aria-label="Våre verdier"
+          className="border-b border-kant py-7 sm:py-8"
+        >
+          {/*
+            Én per linje på telefon, tre like spalter fra sm.
+
+            Som `flex-wrap` brakk raden 2+1 på 390 px — to verdier oppe og
+            én alene under, og en ujevn rest leses som en feil, ikke som en
+            liste. Tre spalter gjør at de også møter bredden på innholdet
+            under i stedet for å klumpe seg i venstre tredjedel.
+          */}
+          <ul className="grid gap-x-10 gap-y-4 sm:grid-cols-3">
+            {VERDIER.map((v) => (
+              <li key={v} className="flex items-center gap-3.5">
+                <span
+                  aria-hidden
+                  className="block h-[2px] w-7 shrink-0 rounded-full bg-aksent"
+                />
+                <span className="display text-[1.1875rem] leading-none tracking-[-0.01em] text-blekk">
+                  {v}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <p className="mt-8 font-sans text-[0.6875rem] font-semibold tracking-[0.14em] text-aksent-tekst uppercase">
           Designutkast · ikke i drift
         </p>
 
@@ -49,7 +91,7 @@ export default function Utkast() {
             Kadensen gjort synlig. Én ting fra mandagsmøtet, med ansikt og
             dato. Det er den delen evidensen sier faktisk virker, så den
             står øverst — ikke i en seksjon man må lete etter. */}
-        <section className="mt-6 overflow-hidden rounded-flate bg-[color:var(--surface-inverse)]">
+        <section className="mt-5 overflow-hidden rounded-flate bg-[color:var(--surface-inverse)]">
           <div className="grid gap-6 px-6 py-7 sm:px-9 sm:py-9 lg:grid-cols-[minmax(0,1fr)_16rem] lg:gap-10">
             <div>
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
