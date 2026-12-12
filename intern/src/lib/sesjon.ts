@@ -22,11 +22,32 @@
 const COOKIE_NAVN = "reflektor_intern_sesjon";
 
 /**
- * Sju dager. Lang nok til at ingen logger inn på nytt i løpet av en
- * arbeidsuke, kort nok til at en glemt laptop ikke er åpen i det uendelige.
- * Google-sesjonen bak er uansett uavhengig av denne.
+ * Tretti dager, og den FORNYES VED BRUK. Se `FORNY_ETTER` under.
+ *
+ * ── HVORFOR DEN VAR SJU, OG HVORFOR DET VAR FEIL ──────────────────────────
+ *
+ * Den var sju dager uten fornyelse til 12.12.2026. Begrunnelsen var at en
+ * arbeidsuke skulle gå uten ny innlogging. Men uten fornyelse utløper den
+ * sju dager etter INNLOGGINGEN, ikke sju dager etter siste bruk — så den
+ * som åpner intranettet hver eneste morgen, logget likevel inn på nytt hver
+ * uke. Friksjonen rammet de flittigste hardest.
+ *
+ * Tretti dager med fornyelse betyr at du bare logger inn igjen hvis du har
+ * vært borte en hel måned. En glemt laptop er fortsatt ikke åpen i det
+ * uendelige, og Google-sesjonen bak er uavhengig av denne: stenges kontoen,
+ * er tilgangen borte ved neste innlogging uansett hva denne cookien sier.
  */
-const LEVETID_SEKUNDER = 60 * 60 * 24 * 7;
+const LEVETID_SEKUNDER = 60 * 60 * 24 * 30;
+
+/**
+ * Fornyes når det er mindre enn dette igjen.
+ *
+ * Halve levetiden. Å skrive cookien på HVER forespørsel ville fungert, men
+ * det er en `Set-Cookie` på hvert bilde og hvert API-kall uten at noe er
+ * endret. Halvveis er sjelden nok til å ikke merkes, og ofte nok til at en
+ * sesjon i daglig bruk aldri utløper.
+ */
+const FORNY_ETTER = LEVETID_SEKUNDER / 2;
 
 export type Bruker = {
   epost: string;
@@ -143,6 +164,20 @@ export async function signerSesjon(bruker: Bruker): Promise<string> {
 export async function lesSesjon(
   cookieverdi: string | undefined,
 ): Promise<Bruker | null> {
+  return (await lesSesjonMedUtlop(cookieverdi))?.bruker ?? null;
+}
+
+/**
+ * Som `lesSesjon`, men gir også når sesjonen utløper.
+ *
+ * Proxyen trenger utløpstiden for å avgjøre om cookien skal fornyes — se
+ * `FORNY_ETTER`. Resten av huset trenger den ikke, og skal fortsette å
+ * bruke `lesSesjon`: en kaller som får et tall den ikke bruker, er en
+ * kaller som før eller siden begynner å bruke det til noe annet.
+ */
+export async function lesSesjonMedUtlop(
+  cookieverdi: string | undefined,
+): Promise<{ bruker: Bruker; utloper: number } | null> {
   if (!cookieverdi) return null;
   const [kropp, signatur] = cookieverdi.split(".");
   if (!kropp || !signatur) return null;
@@ -165,9 +200,12 @@ export async function lesSesjon(
     if (typeof data.epost !== "string" || !data.epost) return null;
 
     return {
-      epost: data.epost,
-      navn: typeof data.navn === "string" ? data.navn : data.epost,
-      bilde: typeof data.bilde === "string" ? data.bilde : "",
+      bruker: {
+        epost: data.epost,
+        navn: typeof data.navn === "string" ? data.navn : data.epost,
+        bilde: typeof data.bilde === "string" ? data.bilde : "",
+      },
+      utloper: data.utloper,
     };
   } catch {
     return null;
@@ -198,4 +236,4 @@ export function cookieValg(erHttps: boolean) {
   };
 }
 
-export { COOKIE_NAVN, LEVETID_SEKUNDER };
+export { COOKIE_NAVN, FORNY_ETTER, LEVETID_SEKUNDER };

@@ -48,13 +48,20 @@ export function Sok({
   children,
 }: {
   rubrikker: readonly Rubrikk[];
-  tilstander: Record<string, Lesetilstand>;
+  /**
+   * Lesestatus per rubrikk. Valgfri fra 12.12.2026: forsiden viser ikke
+   * lenger framdrift, og et søkefelt skal ikke kreve en statistikk det
+   * ikke bruker. Uten den tegnes treffene uten merke.
+   */
+  tilstander?: Record<string, Lesetilstand>;
   /**
    * Listen man blar i. Serverkode, sendt inn som `children` — se
    * kommentaren over `{!soker && children}` nederst for hvorfor den bor
    * her og ikke ved siden av.
+   *
+   * Valgfri: står søket alene på forsiden, er det ingen liste å skjule.
    */
-  children: ReactNode;
+  children?: ReactNode;
 }) {
   const [sok, settSok] = useState("");
   const feltet = useRef<HTMLInputElement>(null);
@@ -245,7 +252,7 @@ export function Sok({
                 <Rubrikkort
                   key={r.slug}
                   rubrikk={r}
-                  tilstand={tilstander[r.slug] ?? "ulest"}
+                  tilstand={tilstander?.[r.slug] ?? "ulest"}
                   fyll
                 />
               ))}

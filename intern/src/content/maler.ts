@@ -1,3 +1,4 @@
+import { norskDato } from "../lib/datoformat.ts";
 import { TAK, delforklaring, takFor, type Ark } from "./arktype.ts";
 import type { Felt, Mal } from "./maltype.ts";
 
@@ -852,27 +853,6 @@ export function malFraSlug(slug: string): Mal | undefined {
  * gjelder alle dokumenter står her, én gang. Da kan de ikke gli fra
  * hverandre mellom åtte maler.
  */
-/**
- * Datofelt kommer fra nettleseren som 2026-09-24. Dokumentet skal si
- * «torsdag 24. september 2026» — ukedagen er en del av poenget når noen
- * skal møte opp. Instruksen skal derfor ikke be Claude om å regne om en
- * ISO-dato; den skal levere datoen ferdig.
- *
- * Er verdien ikke en gyldig dato, sendes den videre urørt. Feltet kan være
- * fylt ut for hånd, og da er brukerens ord bedre enn en tom streng.
- */
-function norskDato(iso: string): string {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso;
-  const d = new Date(`${iso}T12:00:00Z`);
-  if (Number.isNaN(d.getTime())) return iso;
-  return new Intl.DateTimeFormat("nb-NO", {
-    weekday: "long",
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-    timeZone: "UTC",
-  }).format(d);
-}
 
 /**
  * ── HVORFOR DENNE TEKSTEN ER SÅ FULL AV TALL ──────────────────────────────

@@ -1,6 +1,12 @@
 import { NextResponse, type NextRequest } from "next/server";
 
-import { COOKIE_NAVN, lesSesjon } from "@/lib/sesjon";
+import {
+  COOKIE_NAVN,
+  FORNY_ETTER,
+  cookieValg,
+  lesSesjonMedUtlop,
+  signerSesjon,
+} from "@/lib/sesjon";
 
 /**
  * `proxy.ts`, IKKE `middleware.ts`.
@@ -17,13 +23,42 @@ import { COOKIE_NAVN, lesSesjon } from "@/lib/sesjon";
 export async function proxy(foresporsel: NextRequest) {
   const { pathname, search } = foresporsel.nextUrl;
 
-  const bruker = await lesSesjon(foresporsel.cookies.get(COOKIE_NAVN)?.value);
-  if (bruker) {
+  const sesjon = await lesSesjonMedUtlop(
+    foresporsel.cookies.get(COOKIE_NAVN)?.value,
+  );
+  if (sesjon) {
     // Allerede innlogget? Da er innloggingssiden feil sted å være.
-    if (pathname === "/logg-inn") {
-      return NextResponse.redirect(new URL("/", foresporsel.url));
+    const svar =
+      pathname === "/logg-inn"
+        ? NextResponse.redirect(new URL("/", foresporsel.url))
+        : NextResponse.next();
+
+    /*
+     * ── SESJONEN FORNYES VED BRUK ──────────────────────────────────────
+     *
+     * Til 12.12.2026 utløp den sju dager etter INNLOGGINGEN, uansett hvor
+     * ofte den ble brukt. Den som åpnet intranettet hver morgen, logget
+     * likevel inn på nytt hver uke — friksjonen rammet de flittigste
+     * hardest.
+     *
+     * Nå skrives cookien på nytt når det er mindre enn halve levetiden
+     * igjen. En sesjon i daglig bruk utløper aldri; en som har ligget
+     * ubrukt en måned, gjør det.
+     *
+     * Bare cookien fornyes, ikke tilgangen: stenges Google-kontoen, er
+     * neste innlogging stengt uansett hva denne sier. Og `krevBruker()`
+     * sjekker fortsatt selv på hver side — se src/lib/tilgang.ts.
+     */
+    const igjen = sesjon.utloper - Math.floor(Date.now() / 1000);
+    if (igjen < FORNY_ETTER) {
+      svar.cookies.set(
+        COOKIE_NAVN,
+        await signerSesjon(sesjon.bruker),
+        cookieValg(foresporsel.nextUrl.protocol === "https:"),
+      );
     }
-    return NextResponse.next();
+
+    return svar;
   }
 
   if (pathname === "/logg-inn" || pathname.startsWith("/api/auth/")) {

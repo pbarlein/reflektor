@@ -1,74 +1,95 @@
-import { Maalet } from "@/components/Maalet";
-import { Oversikt } from "@/components/Oversikt";
-import { Snarveier } from "@/components/Snarveier";
-import { I_DRIFT, kategorierMedInnhold } from "@/content/rubrikker";
-import { lesetilstander } from "@/lib/lesing";
-import { lestAvBrukeren } from "@/lib/lesing-server";
-import { fornavn, krevBruker } from "@/lib/tilgang";
+import { Container } from "@/components/Container";
+import { Inngangene } from "@/components/Inngangene";
+import { Sok } from "@/components/Sok";
+import { Ukesnotatet } from "@/components/Ukesnotatet";
+import { Verdiene } from "@/components/Verdiene";
+import { I_DRIFT } from "@/content/rubrikker";
+import Link from "next/link";
+import { krevBruker } from "@/lib/tilgang";
 
 /**
  * Forsiden.
  *
- * SERVERKOMPONENT. Bare søket er klientkode; alt innholdet går over
- * ledningen som HTML.
+ * ── OMLAGT 12.12.2026: FRA BIBLIOTEK TIL PRAKTISK KILDE ───────────────────
  *
- * `krevBruker()` OG IKKE BARE PROXYEN. Next sier selv at proxy-laget er en
- * optimistisk sjekk, ikke en autorisasjonsløsning. Se src/lib/tilgang.ts.
+ * Til da var forsiden bygget rundt Å LESE: seksten rubrikker, lesestatus,
+ * søk. Bestilt om: siden skal være «den praktiske kilden til alt en
+ * innholdsprodusent i Reflektor trenger».
  *
- * ── TRE SEKSJONER, ETTER HVA FOLK FAKTISK KOM FOR ─────────────────────────
+ * Rekkefølgen er hvem siden er for, i den rekkefølgen de trenger det:
  *
- *   1. MÅLET       hvem vi er. Én skjerm, uendret tekst, ingen handling.
- *   2. SNARVEIENE  det man kom for å GJØRE. Seks ruter, én linje.
- *   3. PENSUM      det man må kunne, med søket i toppen av seksjonen.
+ *   1. VERDIENE      hvem vi er. Tre ord, ingen handling.
+ *   2. UKESNOTATET   én ting fra mandagsgjennomgangen.
+ *   3. SØKET         for den som vet hva hen leter etter.
+ *   4. INNGANGENE    oppskrifter, prompter, maler.
+ *   5. OPPSLAGENE    de femti tekstene, bak de tre.
  *
- * Punkt tre var to seksjoner til 28.09.2026: en sidelengs rekke med
- * overskriften «Dette må du kunne godt», og et rutenett under med
- * overskriften «Alt innholdet». De viste de samme seksten rubrikkene med
- * samme lesestatus. Se `Oversikt`.
+ * ── HVORFOR UKESNOTATET STÅR SÅ HØYT ──────────────────────────────────────
  *
- * Søket lå mellom dem. Nå ligger det i seksjonen det søker i, som en
- * kontroll over listen — ikke som en egen overskrift med eget felt.
+ * Se docs/internsiden-retning.md. Kort: en sjekkliste alle krysser av uten
+ * at noen ser på den, endrer ingenting — Ontario-studien, 101 sykehus,
+ * 215 000 inngrep, null effekt ved 99–100 % etterlevelse. Kadensen er den
+ * aktive ingrediensen, og notatet er kadensen gjort synlig.
+ *
+ * ── LESESTATUSEN ER BORTE ─────────────────────────────────────────────────
+ *
+ * «3 av 16 lest» målte hvem som hadde lest hva. På et fagmiljø med tre
+ * produsenter er det en statistikk ingen trenger og et signal ingen vil ha.
+ * Oppslagene er et oppslagsverk, ikke pensum.
  */
 export default async function Forside() {
-  const bruker = await krevBruker();
-  const grupper = kategorierMedInnhold();
-
-  /*
-   * ALT REGNES MOT `I_DRIFT`, IKKE MOT ALT SOM ER SKREVET.
-   *
-   * Framdriften skal vise «3 av 16 lest», ikke «3 av 50» — de trettifire
-   * andre er ikke noe den ansatte kan lese, og en teller som aldri kan bli
-   * full er en teller ingen bryr seg om. Søket går samme vei: finner man
-   * en tekst som ikke er i drift, har skjulingen ingen verdi.
-   *
-   * LESESTATUSEN REGNES ÉN GANG, HER.
-   *
-   * Ikke per kort. Om et kort skal merkes NY avhenger av hvor mange andre
-   * som også er nye — se NY_MAKS i src/lib/lesing.ts — og det kan bare
-   * avgjøres når man ser hele samlingen.
-   *
-   * Statusen kommer fra to kilder: informasjonskapselen i denne
-   * nettleseren, og butikken som følger personen mellom maskiner. Se
-   * src/lib/lesing-server.ts.
-   */
-  const lest = await lestAvBrukeren();
-  const tilstander = Object.fromEntries(
-    lesetilstander(I_DRIFT, lest, new Date()),
-  );
+  await krevBruker();
 
   return (
-    <>
-      <Maalet navn={fornavn(bruker)} />
+    <Container>
+      <div className="pb-20">
+        <Verdiene />
 
-      {/*
-        RUTENE STÅR FØR ALT LESESTOFF.
+        <div className="mt-8">
+          <Ukesnotatet />
+        </div>
 
-        Ingen logger inn her for å lese — de logger inn for å lage en
-        produksjonsplan før de drar på lokasjon. Se `Snarveier`.
-      */}
-      <Snarveier />
+        {/*
+          SØKET STÅR FØR INNGANGENE, IKKE ETTER.
 
-      <Oversikt grupper={grupper} tilstander={tilstander} />
-    </>
+          Den som vet hva hen leter etter, skal ikke måtte velge inngang
+          først. Søket går på tvers av alle fire.
+        */}
+        <div className="mt-8">
+          <Sok rubrikker={I_DRIFT} />
+        </div>
+
+        <div className="mt-10">
+          <Inngangene />
+        </div>
+
+        {/*
+          OPPSLAGENE ER BEVISST NEDTONET.
+
+          Stiplet ramme, nederst, ingen teller. De femti tekstene er verdt
+          å ha, men de er ikke det man kom for.
+        */}
+        <section className="mt-12 rounded-flate border border-dashed border-kant px-6 py-5">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-3">
+            <div>
+              <h2 className="font-sans text-xs font-medium tracking-[0.12em] text-blekk-dempet uppercase">
+                Oppslag
+              </h2>
+              <p className="mt-1.5 max-w-[62ch] text-[0.9375rem] leading-relaxed text-pretty text-blekk-dempet">
+                {I_DRIFT.length} tekster om faget — lyd, lys, teksting,
+                kundemøter, prising. Til å slå opp i når noe stopper, ikke til å
+                lese gjennom.
+              </p>
+            </div>
+            <Link
+              href="/oppslag"
+              className="shrink-0 rounded-interaktiv border border-kant bg-kort px-3.5 py-2 font-sans text-[0.8125rem] font-medium text-blekk-dempet transition-colors hover:border-kant-sterk hover:text-blekk motion-reduce:transition-none"
+            >
+              Bla i oppslagene
+            </Link>
+          </div>
+        </section>
+      </div>
+    </Container>
   );
 }
