@@ -538,8 +538,23 @@ Denne lar seg ikke gjøre herfra, og det er to uavhengige grunner til det:
    hjelper ikke: `/v1/storage/stores` og `/v2/storage/stores` svarer
    `forbidden` (prøvd 16.12.2026 med et teamscopet token).
 
-**Måten å gjøre det på:** Vercel-dashbordet, Storage → blob-lageret →
-filvisningen. Den går gjennom innloggingen i nettleseren og trenger ikke noe
-token. Alternativet er å deploye en kortlevd rute i intranettet som sletter
-`rapport/`-prefikset med kjøretidstokenet og så fjerne ruten igjen — men det
-er to produksjonsdeployer for en opprydding dashbordet gjør med tre klikk.
+**Løsningen, valgt 16.12.2026:** en midlertidig side på `/opprydding` og
+ruta `/api/opprydding`. Inne i intranettet ligger `BLOB_READ_WRITE_TOKEN`
+allerede i kjøretiden, så problemet med det utilgjengelige tokenet forsvinner.
+
+Siden er bygget som en kontroll, ikke en knapp: den lister hver fil under
+`rapport/` med størrelse og sum før den tilbyr å slette, og sletting skjer
+på en POST fra et skjema — ikke på et GET noen kan utløse med en lenke.
+Ruta lister på nytt selv og kontrollerer svaret mot `lesing/`, `kunde/` og
+`laerdom/`; kommer det én sti utenfor `rapport/`, slettes ingenting.
+
+**Den krever ett klikk fra et menneske, og det er med vilje.** Alternativet
+var en engangsnøkkel i en miljøvariabel pluss et unntak i `proxy.ts`, slik at
+oppryddingen kunne kjøres utenfra uten innlogging. Det ville gjenskapt
+nøyaktig mønsteret vi nettopp fjernet — et endepunkt med bearer-nøkkel — og
+lagt et hull i autentiseringslaget for en jobb som gjøres én gang. En
+uopprettelig sletting av filer med kundenavn og annonseforbruk tåler godt at
+en innlogget person ser listen først.
+
+**Begge filene slettes så snart mappa er tom.** Står de igjen etter dette,
+er det en forglemmelse, ikke en beslutning.
