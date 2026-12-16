@@ -67,9 +67,13 @@ test("hver rubrikk har et unikt nr", () => {
  * her så det ikke blir borte i en grønn testkjøring, og testen sier fra den
  * dagen hullet er tettet — da skal linjen under fjernes.
  */
-const MANGLER: Partial<Record<KategoriId, number>> = {
-  planlegging: 1,
-};
+/*
+ * Kjente hull: kategorier som bevisst står under grensen under, med det
+ * antallet de faktisk har. Tom betyr at ingen kategori har et hull vi har
+ * godtatt. Planlegging sto her med 1 fra 16.12.2026 til shotliste,
+ * befaring og innholdsplan kom tilbake samme dag.
+ */
+const MANGLER: Partial<Record<KategoriId, number>> = {};
 
 test("ingen kategori står nesten tom", () => {
   for (const k of KATEGORIER) {

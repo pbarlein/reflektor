@@ -651,3 +651,57 @@ vokter det samme, med lavere terskel og en liste over kjente hull.
 **Det som nå er den åpenbare neste jobben** er ikke å kvalitetssikre de 14
 gjenværende fagutkastene, men å fylle planlegging. En fase i ryggraden med
 én tekst under seg, er den ene raden som får resten til å se uferdig ut.
+
+## Planlegging er fylt — tre utkast er hentet tilbake (16.12.2026)
+
+Bestilling: «Fyll planlegging». Kategorien sto igjen med én rubrikk etter at de
+34 uferdige ble slettet, og det var det tynneste hullet på siden.
+
+Før jeg skrev noe nytt leste jeg de slettede tekstene ut av git. Tre av dem var
+planlegging: shotliste (nr 31), lokasjonsbefaring (nr 32) og innholdsplan for en
+måned (nr 34). De var konkrete, på tema, uten oppdiktede tall — altså ikke det
+samme som resten av bunken. Å skrive dem om igjen ville vært å produsere nesten
+identisk tekst på nytt. De er hentet tilbake i stedet.
+
+**Dette er ikke en omgjøring av slettingen.** De 31 andre står slettet. Disse
+tre kom tilbake fordi temaet er riktig for fasen og teksten holdt mål, ikke
+fordi bunken var verdt å beholde.
+
+Tre ting måtte rettes for at de skulle passe inn i dagens side:
+
+| Hva | Hvorfor |
+|---|---|
+| `status: "gjennomgang"` fjernet | Feltet finnes ikke lenger. Alt som er skrevet, vises. |
+| «Se rubrikken om bransjeforskjeller» → «Se «Bransjen bestemmer alt»» | Rubrikken den pekte på har et annet navn nå. Merknader rendres som ren tekst, ikke lenke, så referansen må være tittelen. |
+| `kilder` lagt til på alle tre | Testen «hver rubrikk i drift oppgir minst én kilde» gjaldt før bare det som var lansert. Utkast slapp unna. Det skillet forsvant med `status`. |
+
+`nr` 31, 32 og 34 er gjenbrukt med vilje. Det er nøyaktig samme tekster, og
+ingen hadde lest dem — de var aldri i drift. Lesestatusen peker dermed dit den
+skal.
+
+### Kildene er verifisert, ikke hentet fra hukommelsen
+
+Hver URL ble sjekket med et faktisk kall før den ble skrevet inn.
+
+- **Shotliste** → Video Production Handbook (LibreTexts, åpen lærebok),
+  «Basic Shot Sizes». Dekker de fire utsnittene figuren viser.
+- **Befaring** → No Film School, «Ultimate Movie Location and Tech Scout
+  Guide». Bransjens sjekkliste for strøm, lyd, lys og adkomst.
+- **Innholdsplan** → Oktopost, analyse av 9 346 LinkedIn-poster fra fem
+  B2B-merkevarer.
+
+Om den siste: **det finnes ingen studie som validerer en fordeling mellom
+«lære bort» og «be om».** Søk etter det ga industriblogger og to akademiske
+artikler som handler om noe annet (tidspunkt i kundereisen, ikke miks).
+Kildetittelen sier derfor rett ut at dette er leverandørdata, ikke
+fagfellevurdert, og at den ikke oppgir noen fasit. Teksten selv tok allerede
+det forbeholdet — «det er ikke en regel med fasit bak» — og det får stå.
+
+### `MANGLER` i lesing.test.ts er tømt
+
+Testen «ingen kategori står nesten tom» har en liste over hull vi har godtatt.
+Planlegging sto der med 1 fra formiddagen 16.12. Hullet er tettet, så den er
+ute, og den generelle grensen på minst to gjelder igjen for alle kategorier.
+Listen er beholdt tom — den er mekanismen for å registrere neste hull.
+
+Etter dette: 19 rubrikker. Planlegging 4, kunde 3, resten 2.
