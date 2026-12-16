@@ -3,9 +3,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { Container } from "@/components/Container";
+import { Standarden } from "@/components/Standarden";
 import { Promptkort } from "@/components/Promptkort";
 import { ALLE_SPOR, FASER, finnFase } from "@/content/faser";
 import { NIVANAVN } from "@/content/oppskrifter";
+import { standarden } from "@/content/standarder";
 import { faseinnhold } from "@/lib/fase";
 import { lesetid } from "@/lib/lesetid";
 import { krevBruker } from "@/lib/tilgang";
@@ -32,9 +34,21 @@ type Props = { params: Promise<{ fase: string }> };
  * er fristende å skjule en tom seksjon, men da ser siden ferdig ut og
  * hullene blir usynlige — og hullene ER dagsordenen for månedstimene.
  *
- * Tomtilstanden sier hvem som fyller den og når, og ingenting mer. En
- * oppdiktet setning om hva standarden skal bli, leses som en beslutning
- * ingen har tatt.
+ * ── TOMTILSTANDEN FIKK ET UTKAST 16.12.2026 ───────────────────────────────
+ *
+ * Fram til da sa standardens tomtilstand kun hvem som fyller den og når.
+ * Begrunnelsen var at en oppdiktet setning om hva standarden SKAL BLI,
+ * leses som en beslutning ingen har tatt. Den begrunnelsen står fortsatt.
+ *
+ * Det som er lagt til, er noe annet: overskriftsforslag med et spørsmål
+ * under hvert. De påstår ingenting om hva standarden blir — de sier hva
+ * den kunne svare på. Forskjellen bæres av formen: forslagene står i halv
+ * styrke, under merkelappen «utkast», og teksten ber uttrykkelig om at de
+ * byttes ut. Se src/components/Standarden.tsx.
+ *
+ * Grunnen til at de kom: et blankt felt med «Magne fyller dette» er en
+ * oppgave på størrelse med en kveld. «Hva må være på plass før første
+ * tagning?» er fem minutter.
  */
 export function generateStaticParams() {
   return ALLE_SPOR.map((f) => ({ fase: f.id }));
@@ -107,31 +121,12 @@ export default async function Faseside({ params }: Props) {
         {/*
           ── STANDARDEN ──────────────────────────────────────────────────────
 
-          Står først fordi det er det siden er til for: hva som er bestemt
-          om hvordan vi gjør dette. I dag er den tom i alle fem, og det er
-          riktig gjengitt — ingenting er vedtatt ennå.
+          Står først fordi det er det siden er til for: hva som er bestemt om
+          hvordan vi gjør dette. Tom i alle fem i dag, og seksjonen viser da
+          et utkast med overskriftsforslag — se src/components/Standarden.tsx
+          for hvorfor forslagene står i halv styrke.
         */}
-        <section className="mt-12">
-          <h2 className="font-sans text-[0.75rem] font-semibold tracking-[0.12em] text-blekk uppercase">
-            Standarden
-          </h2>
-          {/*
-            BOKSEN GÅR I FULL BREDDE, TEKSTEN GJØR DET IKKE.
-
-            Første utkast satte `max-w` på selve boksen. Da stoppet den
-            stiplede rammen midt på siden mens radene over og under gikk helt
-            ut, og den loddrette kanten leses som noe som er gått i stykker —
-            ikke som en linjelengde. Målet er leselig linjelengde, og det er
-            en egenskap ved teksten.
-          */}
-          <div className="mt-4 rounded-flate border border-dashed border-kant px-5 py-5">
-            <p className="max-w-[62ch] text-[0.9375rem] leading-relaxed text-pretty text-blekk-dempet">
-              Ingenting er vedtatt for {omraadet} ennå. Magne tar det i
-              månedstimene — én time per produsent, der han ser på arbeidet mens
-              det gjøres. Det som blir bestemt, havner her med dato og eier.
-            </p>
-          </div>
-        </section>
+        <Standarden standard={standarden(f.id)} omraadet={omraadet} />
 
         {/*
           ── DOKUMENTENE ─────────────────────────────────────────────────────

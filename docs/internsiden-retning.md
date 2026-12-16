@@ -564,3 +564,41 @@ krever innlogging, og det gjør kontrollen også — `list()` trenger det samme
 tokenet. Bekreftelsen er Påls, ikke en måling. Skulle noe ligge igjen, er
 veien tilbake én kommando: `git revert 516c13c` henter siden og ruta tilbake
 i én deploy, og de virker som før.
+
+## Malverk i standarden (16.12.2026)
+
+Siden skal være fasiten på hvordan en innholdsprodusent i Reflektor jobber.
+Standarden er den seksjonen som bærer det. Den var tom i alle fem spor, og
+tomtilstanden sa kun hvem som fyller den og når.
+
+Det var riktig, men ikke nok. «Magne fyller dette» er en oppgave på
+størrelse med en kveld, og en oppgave på den størrelsen blir utsatt. Derfor
+har hvert spor nå fire overskriftsforslag med ett spørsmål under hvert.
+«Hva må være på plass før første tagning?» er fem minutter.
+
+**Forslagene må ikke kunne leses som vedtak.** Det er hele risikoen ved å
+legge tekst i et tomt felt: neste leser tror noen har bestemt det. Tre ting
+holder dem fra hverandre — merkelappen «Utkast — eksempler, ikke vedtak»,
+overskrifter satt i halv styrke mot en vedtatt standards fulle, og en
+avsluttende setning som ber om at de byttes ut. Ingen av dem sier hva
+standarden blir; de sier hva den kunne svare på.
+
+**Utkastet og svaret ligger i samme objekt** i `src/content/standarder.ts`.
+Den som åpner filen for å skrive, har spørsmålet foran seg mens han svarer,
+rett over den tomme `avsnitt`-lista. Skrives standarden, forsvinner utkastet
+av seg selv — ingen må huske å rydde det bort.
+
+`tests/standarder.test.ts` håndhever to ting: at ingen fase står igjen med
+både tom standard og for få utkastpunkter, og at en skrevet standard har
+dato og eier. En regel uten dato og eier kan ingen utfordre — man vet ikke
+om den er fra i fjor, og ikke hvem man skal spørre.
+
+### Bunntellerens nevner var feil
+
+Samme dag: bunnteksten sa «14 av 50 rubrikker er fagutkast». De 14 er talt
+blant de **16 publiserte**, ikke blant alle 50. Setningen leste som om 36
+rubrikker var i orden, mens 34 av dem ikke er publisert i det hele tatt.
+
+Feilen gjorde jobben mindre enn den er, og det er den ene retningen en
+teller aldri skal ta feil i. Nå står begge tallene med hver sin nevner: «14
+av 16 publiserte rubrikker er fagutkast. 34 til venter på gjennomgang.»
