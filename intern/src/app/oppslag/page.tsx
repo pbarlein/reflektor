@@ -21,10 +21,9 @@ const BOLKER_I_ORDEN: Bolk[] = ["handverk", "kunde", "oss"];
  * fra forsiden 12.12.2026 nettopp fordi den ikke er det man kommer for —
  * den er det man slår opp i når noe stopper.
  *
- * Formen er den samme som forsiden hadde: én rad per kategori, rutene til
- * høyre. Se historikken i `Oversikt` for hvorfor det ble rader og ikke
- * kolonner — kort sagt at et rutenett med to elementer i hver kolonne kan
- * leses begge veier.
+ * Formen er én rad per kategori, med rutene til høyre. Grunnen til rader og
+ * ikke kolonner: et rutenett med to elementer i hver kolonne kan leses begge
+ * veier, og leseren vet ikke hvilken vei som var ment.
  */
 export default async function Oppslag() {
   await krevBruker();

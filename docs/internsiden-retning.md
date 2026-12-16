@@ -400,3 +400,75 @@ Det siste leddet er målestokken. Ikke spart tid — fravær av etterslep.
 - **Skal siden hete noe annet?** «Internt» beskriver hvem, ikke hva.
 - **Eier Magne også malene?** Dokumentgeneratoren er den største
   automatiseringen som finnes. Hvis han eier faget, bør han eie dem.
+
+## Hva som faktisk ble bygget (16.12.2026)
+
+Bestilt: «bygg siden slik du mener den burde bygges og kjør den live.»
+Dokumentet over er grunnlaget; dette er hva det ble.
+
+### Beslutningen: fasene er ryggraden
+
+Anbefalingen sa at A — arbeidsflyten — er et presentasjonsvalg, ikke en
+sannhet. Det er nettopp derfor den kan brukes som form: den er den første
+ruta brukeren tar (NN/g), og den koster ingenting å ombestemme seg om.
+
+Siden var til nå sortert etter HVA TINGEN ER: Oppskrifter, Prompter, Maler.
+Tre like kort på forsiden. To ting var galt med det.
+
+**Ingen produsent er i «prompt-modus».** Man er i etterarbeidet, eller på vei
+til en befaring. Sorteringen svarte på et spørsmål ingen stiller.
+
+**«Oppskrifter — 0» var en inngang til ingenting.** Et kort som lover
+«Hvordan slipper jeg å gjøre dette manuelt?» og fører til en tom side, er
+feilmodusen researchen navngir: 66 % av undersøkte bedriftswikier var ubrukt
+siste halvår. Man åpner en tom side én gang.
+
+Nå er forsiden fire faser — planlegging, opptak, etterarbeid, publisering —
+med kunden på tvers. Ordene er bestillerens egne, fra begge meldingene.
+Under hver fase henger det som finnes: dokumentet, promptene, oppskriftene,
+oppslagene. Ingen rad er tom fra dag én, og oppskriftene kan fylle seg uten
+at noen måtte love dem først.
+
+### Projeksjon, ikke erstatning
+
+Det fantes to taksonomier fra før: åtte kategorier i oppslagene og tre faser
+i dokumentvelgeren. Begge er riktige for sitt formål — seks dokumenter
+fordelt på fem faser ville gitt en skjev velger med en tom bolk.
+
+`src/content/faser.ts` peker derfor på kategorier og maler der de bor, og
+eier ingenting. `tests/faser.test.ts` krever at hver kategori og hver mal er
+plassert nøyaktig én gang. Legger noen til en kategori uten å si hvilken fase
+den hører til, feiler testene.
+
+Det er den eneste måten en projeksjon kan forsvares på. En som kan bli
+ufullstendig i stillhet, er verre enn to taksonomier — da later den som den
+dekker alt.
+
+### Hullene er dagsordenen
+
+Standarden er tom i alle fem sporene. Oppskriftene er tomme. Seksjonene står
+likevel, med en tomtilstand som sier hvem som fyller den og når.
+
+Det var fristende å skjule dem. Da ser siden ferdig ut — og hullene er
+nettopp det månedstimene skal fylle. En fase uten en «det maskinen
+gjør»-seksjon ser ut som en fase der ingenting kan automatiseres.
+
+Ingen av tomtilstandene beskriver hva standarden skal bli. En oppdiktet
+setning om det, leses som en beslutning ingen har tatt.
+
+### Ryddet bort
+
+De fem «Kommer»-sidene — `/haster`, `/deadlines`, `/kunder`, `/onboarding`,
+`/video-checker` — er slettet, sammen med `Kommer.tsx`, `Snarveier.tsx`,
+`snarveier.ts`, `Maalet.tsx` og `Oversikt.tsx`. De tre siste var allerede
+foreldreløse. Forsiden lovet fem ting som ikke hadde flyttet seg siden
+september.
+
+### Det som ikke er gjort
+
+- **Ingen standard er skrevet.** Den er Magnes, og den skal komme fra
+  månedstimene — ikke fra en nettside.
+- **Ingen oppskrift er bygget.** Den første står fortsatt for tur.
+- **De 34 til gjennomgang ligger urørt.** Fasesidene teller dem, så det er
+  synlig hvor køen er dypest.
+- **Ukesnotatet er fortsatt tomt.** Det fylles første mandag kadensen går.

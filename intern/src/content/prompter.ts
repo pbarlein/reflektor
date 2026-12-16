@@ -1,3 +1,5 @@
+import type { Spor } from "./faser.ts";
+
 /**
  * Promptene: det du limer inn i Claude.
  *
@@ -18,6 +20,18 @@
  */
 export type Prompt = {
   slug: string;
+  /**
+   * Fasen prompten hører til.
+   *
+   * Det er feltet som gjør at prompten dukker opp der den trengs. En
+   * produsent som står i etterarbeidet, skal se etterarbeidets prompter
+   * uten å gå innom en felles liste og lete.
+   *
+   * Hver prompt hører til ÉN fase. En prompt som passer overalt, passer
+   * sjelden noe sted — og `src/content/faser.ts` har «kunden» for det som
+   * faktisk går på tvers.
+   */
+  spor: Spor;
   /** Situasjonen den hører til. Står som merkelapp over tittelen. */
   naar: string;
   tittel: string;
@@ -37,6 +51,7 @@ export type Prompt = {
 export const PROMPTER: readonly Prompt[] = [
   {
     slug: "bildetekster",
+    spor: "publisering",
     naar: "Etter en produksjonsdag",
     tittel: "Bildetekster til åtte videoer",
     prompt:
@@ -46,6 +61,7 @@ export const PROMPTER: readonly Prompt[] = [
   },
   {
     slug: "svar-om-resultater",
+    spor: "kunden",
     naar: "Kunden spør «virker det?»",
     tittel: "Svar på spørsmål om resultater",
     prompt:
@@ -55,6 +71,7 @@ export const PROMPTER: readonly Prompt[] = [
   },
   {
     slug: "konkurrentsjekk",
+    spor: "planlegging",
     naar: "Før kundemøtet",
     tittel: "Hva har konkurrentene gjort",
     prompt:
@@ -64,6 +81,7 @@ export const PROMPTER: readonly Prompt[] = [
   },
   {
     slug: "ideer-fra-det-som-virker",
+    spor: "planlegging",
     naar: "Når planen skal fylles",
     tittel: "Idéer ut fra det som allerede virker",
     prompt:

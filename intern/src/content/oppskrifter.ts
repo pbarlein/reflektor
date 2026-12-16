@@ -1,3 +1,5 @@
+import type { Spor } from "./faser.ts";
+
 /**
  * Oppskriftene: det maskinen gjør i stedet for deg.
  *
@@ -36,6 +38,16 @@ export type Niva = "selv" | "delvis";
 export type Oppskrift = {
   slug: string;
   tittel: string;
+  /**
+   * Fasen oppskriften hører til.
+   *
+   * Samme grunn som på promptene: en oppskrift finnes for å bli brukt midt
+   * i et arbeid, ikke for å bli funnet i en katalog. Tyngdepunktet kommer
+   * til å ligge på «etterarbeid» — det er fasen med mest repetisjon og
+   * færrest skjønnsvalg — men feltet er påkrevd for alle, så ingen
+   * oppskrift blir liggende utenfor der den skal brukes.
+   */
+  spor: Spor;
   /** Programmet den kjører i. Vises som merkelapp. */
   verktoy: string;
   niva: Niva;
