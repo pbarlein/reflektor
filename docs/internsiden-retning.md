@@ -329,26 +329,65 @@ klippevalg, look eller hva som er et godt bilde.
 
 ### Rekkefølge
 
-1. **Mål hvor timene går.** Én uke, de tre produsentene, grove kategorier.
-   Uten det er «automatiser etterarbeidet» en gjetning om hvor gevinsten
-   ligger, og researchen fant ingen bransjetall å låne.
-2. **Avklar åtte-kunder-spørsmålet.** Åtte per produsent er i taket for
+1. **Sett kadensen i gang.** Mandagsgjennomgangen og månedstimene kan
+   starte neste uke. Holder de ikke i tre måneder uten en nettside, vil en
+   nettside ikke redde dem — og da har dere spart byggingen.
+2. **Magne ser, han måler ikke.** I månedstimen sitter han ved siden av én
+   produsent mens hen faktisk jobber. Der ser han hvor det stopper, hvilken
+   omvei som brukes, og hvilken av de tre måtene som er best. Tre runder
+   gir ham alle tre måtene å gjøre hvert steg på.
+3. **Bygg oppskriften der det stopper oftest.** Det Magne har sett, ikke
+   det en måling peker ut.
+4. **Avklar åtte-kunder-spørsmålet.** Åtte per produsent er i taket for
    videotungt skreddersydd arbeid. Enten standardiseres tilbudet, eller så
-   justeres tallet. Dette avgjør hvor mye som må automatiseres, og det er
-   Påls beslutning, ikke en sidestruktur.
-3. **Sett kadensen i gang før siden finnes.** Mandagsgjennomgangen og
-   månedstimene kan starte neste uke med et delt dokument. Hvis de ikke
-   holder i tre måneder uten en nettside, vil en nettside ikke redde dem —
-   og da har dere spart byggingen.
-4. **Bygg verktøyet der mest tid går**, på den ene stasjonen målingen
-   peker ut. Ett verktøy som fjerner timer slår ti sider som forklarer.
-5. **Først da: struktur og navigasjon.** Arbeidsflyt som første rute, tema
-   som merking. De 16 i drift flyttes inn. De 34 til gjennomgang venter til
-   Magne har bestemt hvilke stasjoner som finnes.
+   justeres tallet. Det er Påls beslutning, ikke en sidestruktur.
+5. **Struktur og navigasjon til slutt.** De 16 i drift flyttes inn. De 34
+   til gjennomgang venter til Magne har bestemt hva som finnes.
 
-Rekkefølgen er snudd med vilje: første utgave begynte med å kartlegge
-syklusen og bygge siden. Evidensen sier at kadensen er den aktive
-ingrediensen, og den krever ingen kode.
+### Hvorfor ikke måle tiden (rettet 16.12.2026)
+
+Steg 1 i forrige utgave var «mål hvor timene går, én uke, tre produsenter,
+grove kategorier». Det er trukket tilbake. Tre grunner:
+
+**Det måler feil ting.** Timer forteller hvor tiden går. Magnes jobb er å
+finne hvilken av tre måter som er best. At én bruker 40 minutter på eksport
+og en annen 25, sier ingenting om hvem som gjør det riktig — kanskje den
+raske hopper over et kvalitetssteg.
+
+**Det har en sosial pris.** Magne er nettopp løftet over to likemenn. Å be
+Henrik og Viktor logge timene sine for Magne er et statustrekk uansett
+hvordan det formuleres, og den raskeste måten å gjøre en fagrolle til en
+kontrollrolle på. Da blir tallene pyntet, og målingen er verdiløs.
+
+**Evidensen støttet det aldri.** Ontario-studien sa at sjekklisten ikke
+virket — menneskene rundt den gjorde. Gallup sa at lederens aktive rolle
+gir 3,4×. Ingenting sa «mål først». Begrunnelsen for målingen var at
+researchen ikke fant bransjetall å låne — men fravær av et eksternt tall er
+ikke en grunn til å lage et internt. Det er en grunn til å spørre om tallet
+betyr noe.
+
+Det samme gjelder tellinger. Et forslag om å telle eksporter per
+produksjonsdag ble trukket av samme grunn: Magne vet allerede hvor mange
+det er, og eksport i flere formater er repeterende arbeid uten et eneste
+skjønnsvalg. Det skal skriptes enten det er 8 eller 38 ganger.
+
+Mønsteret som skal unngås: å strekke seg etter måling der et spørsmål til
+et menneske holder. På et team med tre produsenter som har gjort dette i
+årevis, er den dyreste delen av enhver måling at den utsetter arbeidet.
+
+**Konsekvens for siden:** tidskolonnen på `/oppskrifter` er fjernet. Den
+krevde at noen tok tiden før en oppskrift kunne listes, og den friksjonen
+er nøyaktig det som gjør at ting ikke blir lagt inn. Feltet `fjerner` gjør
+allerede jobben: det tvinger fram spørsmålet «hva tar denne bort?».
+
+### Målet, med kundens ord
+
+Formidle de beste arbeidsprosessene og tankesettet for å lykkes. Gi mer tid
+til kreativitet og gode kunderelasjoner ved å effektivisere planlegging,
+opptak og etterarbeid. Hver produsent skal ha åtte faste kunder **uten for
+mye stress og uferdige oppgaver**.
+
+Det siste leddet er målestokken. Ikke spart tid — fravær av etterslep.
 
 ## Spørsmål som må avklares før bygging
 

@@ -3,9 +3,23 @@
  *
  * ── HVER OPPSKRIFT MÅ SI HVA DEN FJERNER ──────────────────────────────────
  *
- * `fjerner` og `timer` er påkrevd, ikke valgfritt. Det er regelen som
- * holder listen ren: en oppskrift uten et tall er en forklaring, og
- * forklaringer hører hjemme i oppslagene.
+ * `fjerner` er påkrevd. Det er regelen som holder listen ren: en oppskrift
+ * som ikke kan si hva den tar bort, er en forklaring, og forklaringer hører
+ * hjemme i oppslagene.
+ *
+ * ── TIDSKOLONNEN ER FJERNET (16.12.2026) ──────────────────────────────────
+ *
+ * Det sto et `timer`-felt her, og spart tid var hele organiseringsprinsippet
+ * på siden. Det er borte, bestilt.
+ *
+ * Grunnen er at tallet krevde at noen tok tiden før en oppskrift kunne
+ * listes — og den friksjonen er nøyaktig det som gjør at ting IKKE blir
+ * lagt inn. `fjerner` gjør allerede den viktige jobben: den tvinger fram
+ * spørsmålet «hva tar denne bort?». Timetallet gjorde ikke mer enn det, og
+ * kostet en stoppeklokke.
+ *
+ * Målet er ikke en spart-tid-statistikk. Det er at hver produsent skal
+ * kunne ha åtte faste kunder uten for mye stress og uferdige oppgaver.
  *
  * ── TO NIVÅER, OG FORSKJELLEN ER ÆRLIG ────────────────────────────────────
  *
@@ -27,8 +41,6 @@ export type Oppskrift = {
   niva: Niva;
   /** Hva den tar bort, konkret og tellbart. */
   fjerner: string;
-  /** Spart tid per produsent per måned. Målt, ikke antatt. */
-  timer: number;
   /** Én til to setninger. Hva den gjør, ikke hvordan. */
   kort: string;
 };
@@ -41,14 +53,7 @@ export const NIVANAVN: Record<Niva, string> = {
 /**
  * Oppskriftene som finnes.
  *
- * TOM MED VILJE. Ingen av dem er bygget ennå, og en liste med oppdiktede
- * tidsbesparelser ville gjort den eneste tallkolonnen på siden til fiksjon.
- * Den første som skal bygges er eksport av alle fire formater fra Resolve
- * — se docs/internsiden-retning.md.
+ * TOM MED VILJE. Ingen av dem er bygget ennå. Den første som står for tur
+ * er eksport av flere formater fra Resolve — se docs/internsiden-retning.md.
  */
 export const OPPSKRIFTER: readonly Oppskrift[] = [];
-
-/** Sum spart tid. Null så lenge listen er tom, og det skal den vise. */
-export function sparteTimer(): number {
-  return OPPSKRIFTER.reduce((sum, o) => sum + o.timer, 0);
-}

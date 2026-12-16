@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { OPPSKRIFTER, sparteTimer } from "@/content/oppskrifter";
+import { OPPSKRIFTER } from "@/content/oppskrifter";
 import { PROMPTER } from "@/content/prompter";
 import { MALER } from "@/content/maler";
 
@@ -19,8 +19,6 @@ import { MALER } from "@/content/maler";
  * åttende. De telles her, hver gang.
  */
 export function Inngangene() {
-  const timer = sparteTimer();
-
   const INNGANGER = [
     {
       tittel: "Oppskrifter",
@@ -31,8 +29,12 @@ export function Inngangene() {
         OPPSKRIFTER.length === 1
           ? "1 oppskrift"
           : `${OPPSKRIFTER.length} oppskrifter`,
-      /* Tom liste sparer null timer, og det skal den si. */
-      hoyre: timer > 0 ? `~${timer} t/mnd spart` : "Ingen bygget ennå",
+      /*
+        Høyrekolonnen sier hva du gjør med inngangen, som på de to andre.
+        Her sto «~14 t/mnd spart» til 16.12.2026 — se oppskrifter.ts for
+        hvorfor tidstallet er borte.
+      */
+      hoyre: OPPSKRIFTER.length > 0 ? "Kjører for deg" : "Ingen bygget ennå",
     },
     {
       tittel: "Prompter",
