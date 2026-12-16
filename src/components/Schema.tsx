@@ -532,6 +532,13 @@ export function BrodsmuleSchema({
  * tallene, ikke når siden ble skrevet, og en `datePublished` vi ikke kan
  * belegge ville vært en påstand for maskiner vi ikke ville tort å skrive
  * for mennesker.
+ *
+ * SPØRSMÅLET ER STILT OG AVGJORT 16.12.2026. Ahrefs melder det som
+ * «Article page missing machine-readable dates» på begge casene, og som
+ * en Google-feil for rike resultater på /vart-arbeid/soulcake. Datoen
+ * sidene gikk live finnes i prosjekthistorikken og kunne vært brukt.
+ * Pål valgte å la feltet stå tomt. Legg den ikke inn fordi en rapport
+ * ber om den — varselet er kjent og akseptert.
  */
 export function KundecaseSchema({
   tittel,
