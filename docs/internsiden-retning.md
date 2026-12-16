@@ -521,7 +521,7 @@ prosjektnavnet (`reflektor-intern`) før slettingen, ikke bare prosjekt-ID-en,
 og å søke opp alle forekomster av variabelnavnet i begge prosjektene først —
 det eneste treffet lå i salgssidens `src/lib/lead.ts`.
 
-### 3. `rapport/`-mappa i blob-lageret — står fortsatt
+### 3. `rapport/`-mappa i blob-lageret — tømt 16.12.2026
 
 Store `store_m7Jb1i389KqQNIuS`. Inneholder ukerapporter med annonseforbruk
 og kundenavn. `lesing/`, `kunde/` og `laerdom/` i samme lager er i aktiv
@@ -556,5 +556,11 @@ lagt et hull i autentiseringslaget for en jobb som gjøres én gang. En
 uopprettelig sletting av filer med kundenavn og annonseforbruk tåler godt at
 en innlogget person ser listen først.
 
-**Begge filene slettes så snart mappa er tom.** Står de igjen etter dette,
-er det en forglemmelse, ikke en beslutning.
+**Begge filene ble fjernet igjen samme dag**, da Pål meldte at
+oppryddingen var kjørt. De levde i to deployer.
+
+**Det som ikke ble verifisert herfra:** at lageret faktisk er tomt. Sletting
+krever innlogging, og det gjør kontrollen også — `list()` trenger det samme
+tokenet. Bekreftelsen er Påls, ikke en måling. Skulle noe ligge igjen, er
+veien tilbake én kommando: `git revert 516c13c` henter siden og ruta tilbake
+i én deploy, og de virker som før.
