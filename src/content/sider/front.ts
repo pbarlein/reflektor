@@ -330,9 +330,27 @@ export const front: Side = {
       navn: "Kontakt",
       jobb: "Skjemaet. Eneste inbound-strøm siden jobber for.",
       slots: {
-        "front.contact.h2": tekst("Se hva vi ville filmet hos dere", {
-          maksTegn: 60,
-        }),
+        /*
+         * OVERSKRIFTEN BYTTET 16.12.2026. Her sto «Se hva vi ville
+         * filmet hos dere». Pål: «byråvås». Han har rett — den lovet
+         * ikke noe, den tiltet. «Ville filmet» er dessuten konjunktiv
+         * om noe vi faktisk gjør.
+         *
+         * Den nye sier hva leseren skal gjøre og hva de får. Begge
+         * deler er allerede dokumentert på siden: skjemafeltene ber om
+         * firmanavn og nettside, og under knappen står «Svar innen tre
+         * virkedager: et konkret forslag, ikke en generisk
+         * presentasjon». Ingen ny påstand er funnet på.
+         *
+         * Samme linje står som H1 på /kontaktoss. De to skal følge
+         * hverandre — det annonseres mot begge.
+         */
+        "front.contact.h2": tekst(
+          "Fortell om bedriften, så lager vi et forslag",
+          {
+            maksTegn: 60,
+          },
+        ),
         /*
          * INGRESSEN ER FJERNET 19.09.2026, ikke omskrevet.
          *

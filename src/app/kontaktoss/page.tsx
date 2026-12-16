@@ -53,7 +53,7 @@ export default function KontaktOss() {
         <Container>
           <Eyebrow>Kontakt</Eyebrow>
           <h1 className="mt-4 max-w-3xl text-4xl text-balance sm:text-5xl lg:text-6xl">
-            Se hva vi ville filmet hos dere
+            Fortell om bedriften, så lager vi et forslag
           </h1>
           <p className="mt-8 max-w-2xl border-l-2 border-aksent pl-6 text-lg leading-relaxed text-pretty sm:pl-8 sm:text-xl">
             Innen {tilbud.strategiforslagVirkedager} virkedager får dere et

@@ -96,10 +96,15 @@ export function Kontakt() {
                 klippene kom inn — bevegelse ved siden av et skjema kan
                 trekke blikket. Nå finnes ikke problemet.
 
-                HVORFOR AKKURAT DETTE BILDET: overskriften spør «se hva vi
-                ville filmet hos dere». Bildet svarer på hvem som dukker
-                opp — stativ på ryggen, kamera i hånda, koffert etter seg.
-                Det er hele leveransen i ett bilde.
+                HVORFOR AKKURAT DETTE BILDET: det svarer på hvem som
+                faktisk dukker opp — stativ på ryggen, kamera i hånda,
+                koffert etter seg. Hele leveransen i ett bilde, ved siden
+                av skjemaet der man bestemmer seg.
+
+                Begrunnelsen sto tidligere som et svar på overskriften
+                «se hva vi ville filmet hos dere». Den overskriften er
+                byttet 16.12.2026, men bildevalget står: det er ikke
+                overskriften som gjør bildet riktig her.
 
                 De to montasjevideoene som også lå ved er ikke brukt. De
                 er 2,4:1, bygget for å være brede, og i denne rammen
