@@ -472,3 +472,52 @@ september.
 - **De 34 til gjennomgang ligger urørt.** Fasesidene teller dem, så det er
   synlig hvor køen er dypest.
 - **Ukesnotatet er fortsatt tomt.** Det fylles første mandag kadensen går.
+
+## Rester etter rapportsenteret, utenfor repoet (16.12.2026)
+
+Koden ble slettet 10.12.2026. Tre ting lever videre utenfor repoet, og de
+blir ikke borte av en commit.
+
+### 1. Den planlagte oppgaven kjører fortsatt — 45 ganger i uka
+
+`Ukerapport: gjennomfør ja-beslutninger`, cron `37 8-17 * * 1-5`, altså ni
+ganger hver virkedag. Steg 1 henter
+`https://reflektor-intern.vercel.app/api/rapport` med en bearer-nøkkel.
+
+Den ruten finnes ikke lenger. Kallet gir nå `401 {"feil":"ikke-innlogget"}`
+fra proxyen. Det er gyldig JSON, så oppgaven treffer ikke sin egen
+feilgren — den finner ingen `decision`, konkluderer «Ingen ny beslutning»
+og avslutter. Hver kjøring er en stille nullkjøring, og statusen er
+SUCCEEDED. Den har gjort dette siden 10.12.
+
+**Det som er verdt å merke seg:** oppgaven er loopen som gjennomfører ja-
+og nei-svarene på annonsebeslutninger. Den er død, ikke bare støyete. Det
+finnes heller ingen side å svare på lenger.
+
+Valget er Påls: slå den av, eller skriv den om til å lese beslutningen et
+annet sted. Den skal ikke slettes uten at det er bestemt — den rører
+annonsekontoer, og prompten er verdt å ta vare på.
+
+### 2. Tre døde miljøvariabler på `reflektor-intern`
+
+`RAPPORT_NOKKEL`, `CRON_SECRET` og `RESEND_API_KEY`. Ingen av dem har en
+referanse igjen i `intern/src`, `intern/scripts` eller `intern/tests` —
+kontrollert 16.12.2026.
+
+**`RESEND_API_KEY` skal BARE bort fra `reflektor-intern`.** Den samme
+nøkkelen står på salgssideprosjektet, der `src/lib/lead.ts` bruker den til
+leadlevering. Det er den eneste KPI-en. Sletter man den der, slutter
+skjemaleads å komme fram uten at noe feiler synlig.
+
+Disse kan ikke slettes herfra: Vercel-koblingen har ingen sletteoperasjon
+for miljøvariabler, og `vercel`-kommandolinjen er ikke installert i
+containeren.
+
+### 3. `rapport/`-mappa i blob-lageret
+
+Store `store_m7Jb1i389KqQNIuS`. Inneholder ukerapporter med annonseforbruk
+og kundenavn. `lesing/`, `kunde/` og `laerdom/` i samme lager er i aktiv
+bruk og skal stå.
+
+Heller ikke dette kan gjøres herfra: koblingen har ingen operasjoner på
+blob-objekter, bare på lageret som ressurs.
