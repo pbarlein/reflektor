@@ -107,19 +107,45 @@ export function Hero() {
             Fortsatt dekorativt — informasjonen ligger i teksten ved siden
             av, og klippet er uten lyd.
 
-            VEKT: dette klippet er LCP-elementet, siden det maler før H1
-            rekker det. Målt gikk LCP fra 996 ms (H1) til 1 232 ms da det
-            kom inn, og førstelasten fra 0,99 til 2,72 MB. Derfor er det
-            kodet hardere enn de andre — CRF 36 og åtte sekunder — etter at
-            samme bilderute ved faktisk visningsstørrelse viste ingen
-            synlig forskjell mot CRF 31. Endres dette klippet, må LCP
-            måles på nytt.
+            VEKT OG SKARPHET — OPPDATERT 16.12.2026 ETTER AT PÅL MELDTE AT
+            FILMEN VAR USKARP. Den var det, og årsaken var ikke
+            komprimeringen: klippet lå i 720 px bredde og BLE FORSTØRRET av
+            nettleseren. Målt på flaten det faktisk vises i:
 
-            CRF 33 → 36 den 04.10.2026: 1 011 → 738 kB. Dette er det ene
-            klippet HVER besøkende laster ned, så prosentene her teller mer
-            enn i galleriet lenger nede. Samme bilderute i 364×416 — flaten
-            klippet faktisk vises i på mobil — er ikke til å skille fra
-            CRF 33. LCP er målt på nytt etter endringen.
+              iPhone 390 px @3x   1 026 px bredde  → 720 strukket 1,43x
+              iPad 834 px @2x     1 572 px bredde  → strukket 2,18x
+              laptop 1440 px @2x    874 px bredde  → strukket 1,21x
+
+            Klippet er nå 900 px bredt. Oppløsning slår komprimering her:
+            målt mot originalen i iPhone-størrelse gir 900 px CRF 36 bedre
+            bilde enn 1080 px CRF 34, og på 166 kB mindre. 900 px er valgt
+            fordi 1 080 px koster dobbelt uten å gi mer der det telles.
+
+              720 CRF36 (før)   738 kB   SSIM 0,946
+              900 CRF36 (nå)  1 047 kB   SSIM 0,959
+              900 CRF35       1 167 kB   SSIM 0,962   — 120 kB for 0,004
+              900 CRF34       1 300 kB   SSIM 0,966
+
+            LASTETIDEN ER MÅLT FØR OG ETTER, strupet til 1,6 Mbit/s og
+            150 ms svartid: LCP 676 → 684 ms, og filmen begynner å spille
+            etter 2 864 → 2 860 ms. Begge uendret. Overført på førstelast
+            gikk fra 1,16 til 1,52 MB.
+
+            LCP-ELEMENTET ER IKKE LENGER DETTE KLIPPET, og den gamle
+            merknaden her sa at det var. Målt 16.12.2026 er det et avsnitt
+            i tekstspalten. Heroen ble strammet 10.12.2026, og da gikk
+            teksten forbi. Endres klippet igjen, mål LCP på nytt — men vit
+            at den gamle begrunnelsen for å kode det hardere enn de andre ikke
+            lenger holder.
+
+            HISTORIKK: CRF 33 → 36 den 04.10.2026 tok fila fra 1 011 til
+            738 kB. Den avveiningen var riktig for 720 px; den var bare
+            gjort på feil oppløsning.
+
+            PLAKATEN FULGTE MED. Den lå i 540 px og ble strukket 1,9x på
+            iPhone — altså mer uskarp enn filmen, og det er plakaten man
+            ser først. Samme bilderute, seks sekunder inn i klippet, ligger
+            nå i 900 px: 58 → 99 kB.
           */}
             {/*
             Klippet ligger ABSOLUTT inne i figuren. Uten det bestemmer
