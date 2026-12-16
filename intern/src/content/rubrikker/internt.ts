@@ -8,67 +8,6 @@ import type { Rubrikk } from "../rubrikktype.ts";
  * hovedprosjektets site.ts. Alt annet i huben er fagutkast.
  */
 export const INTERNT: readonly Rubrikk[] = [
-  {
-    slug: "malet",
-    nr: 11,
-    tittel: "Målet: at kunder blir, og at de kommer tilbake",
-    sammendrag:
-      "De to målene alle i Reflektor jobber mot, og den ene måten vi kommer dit på. Alt annet i denne huben er midler til dette.",
-    kategori: "posisjon",
-    status: "gjennomgang",
-    medie: {
-      type: "video",
-      fil: "reels/produksjonsdag",
-      alt: "Kamera rigget på stativ i en døråpning under en produksjonsdag",
-    },
-    oppdatert: "2026-09-21",
-    godkjent: true,
-    ansvarlig: "Daglig leder",
-    kilde: "Påls egne ord, gjengitt ordrett og uten omskrivinger.",
-    prioritet: 100,
-    oppsummering: [
-      { tekst: "De to målene", anker: "mal" },
-      { tekst: "Hvordan", anker: "hvordan" },
-      { tekst: "Hvorfor akkurat disse tre ordene", anker: "hvorfor" },
-    ],
-    innhold: [
-      { type: "seksjon", id: "mal", tittel: "De to målene" },
-      {
-        type: "avsnitt",
-        tekst:
-          "Alle ansatte i Reflektor har de samme to målene. De er verdt å kunne utenat, fordi de avgjør hvilken av to mulige handlinger som er riktig, nesten hver eneste dag.",
-      },
-      {
-        type: "punkter",
-        punkter: [
-          "At faste kunder aldri sier opp",
-          "At engangskunder kommer tilbake til oss",
-        ],
-      },
-      { type: "seksjon", id: "hvordan", tittel: "Hvordan" },
-      {
-        type: "sitat",
-        tekst: "Ved å alltid være proaktiv, godt forberedt og entusiastisk.",
-        kilde: "Pål",
-      },
-      { type: "seksjon", id: "hvorfor", tittel: "Hvorfor akkurat de tre" },
-      {
-        type: "avsnitt",
-        tekst:
-          "Legg merke til at ingen av de tre handler om utstyr, teknikk eller talent. De handler om hvordan kunden opplever å jobbe med oss — før, under og etter produksjonsdagen. Det er den opplevelsen som avgjør om noen sier opp, og den er innenfor alles kontroll.",
-      },
-      {
-        type: "avsnitt",
-        tekst:
-          "Det er også påfallende likt det undersøkelser av byråbytte peker på: kunder går fordi ingen tok initiativ, ikke fordi arbeidet var dårlig. Se rubrikken om hvorfor kunder slutter.",
-      },
-      {
-        type: "merknad",
-        tekst:
-          "Står du fast i et valg og ingen rutine dekker det: spør hvilket alternativ som gjør det mest sannsynlig at kunden blir. Det svaret er nesten alltid riktig.",
-      },
-    ],
-  },
 
   {
     slug: "hva-abonnementet-inneholder",
@@ -79,7 +18,6 @@ export const INTERNT: readonly Rubrikk[] = [
     sammendrag:
       "Leveransen, prisen og vilkårene ordrett slik de står på nettsiden. Kunn dette før du snakker med en kunde om omfang.",
     kategori: "posisjon",
-    status: "lansert",
     medie: {
       type: "bilde",
       fil: "arbeid/pa-vei",
@@ -159,7 +97,6 @@ export const INTERNT: readonly Rubrikk[] = [
     sammendrag:
       "Pristransparens er den ene posisjoneringen Reflektor faktisk eier. Slik skrives prisen, og hvorfor vi aldri er vage om den.",
     kategori: "posisjon",
-    status: "lansert",
     medie: {
       type: "bilde",
       fil: "arbeid/dag6-vegg",

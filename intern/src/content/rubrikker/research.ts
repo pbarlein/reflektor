@@ -9,7 +9,6 @@ export const RESEARCH: readonly Rubrikk[] = [
     sammendrag:
       "Den samme oppskriften virker ikke for en restaurant og en industribedrift. Her er forskjellene som faktisk betyr noe, og hvordan du leser dem.",
     kategori: "research",
-    status: "lansert",
     medie: {
       type: "bilde",
       fil: "arbeid/noods",
@@ -220,76 +219,6 @@ export const RESEARCH: readonly Rubrikk[] = [
     ],
   },
 
-  {
-    slug: "kartlegg-konkurrentene",
-    nr: 47,
-    tittel: "Kartlegg de tre nærmeste konkurrentene",
-    sammendrag:
-      "En halvtimes arbeid som gjør første strategiforslag konkret i stedet for generelt. Hva du ser etter, og hva du skal la være å notere.",
-    kategori: "research",
-    status: "gjennomgang",
-    medie: {
-      type: "video",
-      fil: "reels/gekko",
-      alt: "Syklist på en sti i skogen",
-    },
-    oppdatert: "2026-09-21",
-    godkjent: false,
-    ansvarlig: "Produsent",
-    prioritet: 84,
-    oppsummering: [
-      { tekst: "Velg tre riktige konkurrenter, ikke tre store", anker: "velg" },
-      { tekst: "Fem ting å notere per konto", anker: "noter" },
-      { tekst: "Funnet skal få plass på fem linjer", anker: "resultat" },
-    ],
-    innhold: [
-      {
-        type: "avsnitt",
-        tekst:
-          "Vi lover strategiforslag innen tre virkedager. Det er kort tid, og derfor må researchen være avgrenset på forhånd: tre konkurrenter, én time, fem ting å se etter.",
-      },
-      { type: "seksjon", id: "velg", tittel: "Hvilke tre" },
-      {
-        type: "avsnitt",
-        tekst:
-          "Velg tre kontoer som selger noe likt til noen like, i et marked kunden kjenner igjen. Den største aktøren i Norge er nesten aldri en av dem — budsjettet og rekkevidden deres gjør innholdet umulig å lære noe av, og kunden blir bare motløs av å se det.",
-      },
-      {
-        type: "avsnitt",
-        tekst:
-          "Er kunden lokal, skal minst to av de tre være lokale. En restaurant i Oslo konkurrerer ikke med en restaurant i Bergen om de samme gjestene.",
-      },
-      { type: "seksjon", id: "noter", tittel: "Fem ting per konto" },
-      {
-        type: "sjekkliste",
-        tittel: "Maks 20 minutter hver",
-        punkter: [
-          "Hvor ofte publiserer de? Tell de siste fire ukene, ikke de siste fire postene.",
-          "Hvilke tre poster har merkbart mer respons enn resten på samme konto?",
-          "Hva viser de tre postene faktisk — person, produkt, sted eller prosess?",
-          "Er det tale i dem, eller bare musikk og tekst?",
-          "Hvor lange er de? Noter sekunder, ikke «korte».",
-        ],
-      },
-      {
-        type: "merknad",
-        tekst:
-          "Ikke noter hva du synes om innholdet. Smaken din er irrelevant her. Det eneste som teller er hva som skiller de tre beste postene fra de tjue andre.",
-      },
-      { type: "seksjon", id: "resultat", tittel: "Fem linjer, ikke fem sider" },
-      {
-        type: "avsnitt",
-        tekst:
-          "Resultatet skal kunne leses opp i et kundemøte uten forklaring. Klarer du ikke det, har du samlet inntrykk i stedet for funn.",
-      },
-      {
-        type: "sitat",
-        tekst:
-          "Et strategiforslag som kunne vært sendt til hvilken som helst kunde i samme bransje, er ikke et strategiforslag.",
-        kilde: "Utkast — til diskusjon",
-      },
-    ],
-  },
 
   {
     slug: "hooks-som-virker",
@@ -298,7 +227,6 @@ export const RESEARCH: readonly Rubrikk[] = [
     sammendrag:
       "Åpningen er det eneste i en ferdig video du kan bytte uten å filme på nytt. Her er hva Instagram selv sier avgjør distribusjon, og hvordan du bygger et bibliotek i stedet for å finne opp én åpning hver gang.",
     kategori: "research",
-    status: "lansert",
     medie: {
       type: "video",
       fil: "reels/antonburst",
@@ -457,137 +385,5 @@ export const RESEARCH: readonly Rubrikk[] = [
     ],
   },
 
-  {
-    slug: "innsikt-fra-kundens-folk",
-    nr: 49,
-    tittel: "Hent innsikten fra dem som møter kundene",
-    sammendrag:
-      "Ledelsen vet hva bedriften vil si. De i førstelinja vet hva folk faktisk lurer på. Fire spørsmål som gir en måneds innhold.",
-    kategori: "research",
-    status: "gjennomgang",
-    medie: {
-      type: "bilde",
-      fil: "arbeid/servering",
-      alt: "Gjester rundt et bord som jubler sammen",
-    },
-    oppdatert: "2026-09-21",
-    godkjent: false,
-    ansvarlig: "Produsent",
-    prioritet: 70,
-    oppsummering: [
-      { tekst: "Fire spørsmål, stilt til riktig person", anker: "sporsmal" },
-      { tekst: "Hvor og hvordan du stiller dem", anker: "hvordan" },
-      { tekst: "Det ene svaret som er mest verdt", anker: "gull" },
-    ],
-    innhold: [
-      {
-        type: "avsnitt",
-        tekst:
-          "De to listene — hva bedriften vil si, og hva kundene lurer på — overlapper sjeldnere enn man skulle tro. Den andre er den som gir innhold folk stopper på.",
-      },
-      { type: "seksjon", id: "sporsmal", tittel: "De fire spørsmålene" },
-      {
-        type: "sjekkliste",
-        tittel: "Til noen som møter kunder daglig",
-        punkter: [
-          "Hva spør folk om oftest — det samme spørsmålet, hver uke?",
-          "Hva blir folk overrasket over når de får vite det?",
-          "Hva tror folk om dere som ikke stemmer?",
-          "Hva er dere stolte av som nesten ingen utenfra vet om?",
-        ],
-      },
-      { type: "seksjon", id: "hvordan", tittel: "Hvor du stiller dem" },
-      {
-        type: "avsnitt",
-        tekst:
-          "Still dem løst, i en pause, uten notatblokk framme. De samme spørsmålene i et møterom med ledelsen til stede gir et annet og dårligere svar, fordi folk da svarer på vegne av bedriften i stedet for på vegne av seg selv.",
-      },
-      {
-        type: "avsnitt",
-        tekst:
-          "Skriv ned svarene rett etterpå, med deres ord. Ikke oversett til markedsføringsspråk. Formuleringene deres er allerede prøvd på ekte kunder. Bruk dem som de er.",
-      },
-      { type: "seksjon", id: "gull", tittel: "Spørsmål tre" },
-      {
-        type: "avsnitt",
-        tekst:
-          "«Hva tror folk om dere som ikke stemmer» er det vanskeligste å svare på og det mest verdt. En misforståelse som gjentar seg, er et innholdstema som allerede har publikum — noen lurer på det, og ingen har svart.",
-      },
-    ],
-  },
 
-  {
-    slug: "hvem-snakker-vi-til",
-    nr: 50,
-    tittel: "Hvem snakker vi egentlig til",
-    sammendrag:
-      "«Alle» er ikke en målgruppe, men en persona full av påfunn er ikke bedre. Slik beskriver du mottakeren på en måte som faktisk endrer hva du filmer.",
-    kategori: "research",
-    status: "gjennomgang",
-    medie: {
-      type: "bilde",
-      fil: "arbeid/peppes1-1600",
-      alt: "Person i blå jakke som spiser en bit, med tekstur i veggen bak",
-    },
-    oppdatert: "2026-09-21",
-    godkjent: false,
-    ansvarlig: "Produsent",
-    prioritet: 62,
-    oppsummering: [
-      { tekst: "Hvorfor personas som regel er bortkastet", anker: "persona" },
-      { tekst: "Beskriv situasjonen, ikke personen", anker: "situasjon" },
-      { tekst: "Tre spørsmål som endrer opptaket", anker: "endrer" },
-    ],
-    innhold: [
-      { type: "seksjon", id: "persona", tittel: "Problemet med personas" },
-      {
-        type: "avsnitt",
-        tekst:
-          "«Kari, 34, glad i friluftsliv og gode opplevelser» er en oppdiktet person med oppdiktede egenskaper. Den endrer ingenting i hva vi filmer, og den føles produktiv å lage. Det er en dårlig kombinasjon.",
-      },
-      {
-        type: "seksjon",
-        id: "situasjon",
-        tittel: "Beskriv situasjonen i stedet",
-      },
-      {
-        type: "avsnitt",
-        tekst:
-          "Det nyttige er ikke hvem mottakeren er, men hvilken situasjon hen er i når innholdet dukker opp. «Står på trikken klokka 17 og har ikke bestemt seg for middag» er en beskrivelse du kan filme mot. «Er 34 og liker kvalitet» er det ikke.",
-      },
-      {
-        type: "punkter",
-        punkter: [
-          "Hva skjer rett før de ser dette?",
-          "Hva er de i ferd med å bestemme seg for?",
-          "Hva holder dem tilbake akkurat nå?",
-        ],
-      },
-      {
-        type: "eksempel",
-        data: {
-          url: "https://www.instagram.com/reel/Db09WXRj45y/",
-          konto: "caterpillarinc",
-          hvem: "Caterpillar — amerikansk produsent av anleggsmaskiner. Selger gravemaskiner, dozere og motorer til entreprenører og industri.",
-          folgere: 1091197,
-          visninger: 137776,
-          likes: 2366,
-          hentet: "2026-09-21",
-          seEtter:
-            "Bildeteksten lyder: «Noen barn drømmer om berg-og-dalbane. Andre drømmer om å kjøre minigraver.» Bildet er en sandkasse med to små gravemaskiner, der det ellers ville stått husker. Ingen persona, ingen alder og ingen interesser — bare en situasjon: en familie som skal finne på noe i helgen. Legg merke til at et anleggsmaskinselskap her snakker til foreldre og ikke til entreprenører. Situasjonen bestemte hvem, ikke omvendt.",
-        },
-      },
-      { type: "seksjon", id: "endrer", tittel: "Hva det endrer i opptaket" },
-      {
-        type: "avsnitt",
-        tekst:
-          "En som er sulten nå, trenger å se maten på nært hold og vite at det er åpent. En som planlegger et selskap om tre uker, trenger å se lokalet, bordoppsettet og hvor mange som får plass. Samme restaurant, to helt ulike opptak — og begge er riktige, til hver sin situasjon.",
-      },
-      {
-        type: "merknad",
-        tekst:
-          "Er du usikker: spør kunden hva folk sier når de ringer. Setningene de gjentar i telefonen, er situasjonene.",
-      },
-    ],
-  },
 ];

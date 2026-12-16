@@ -2,7 +2,7 @@ import Link from "next/link";
 
 import { OPPSKRIFTER } from "@/content/oppskrifter";
 import { PROMPTER } from "@/content/prompter";
-import { I_DRIFT } from "@/content/rubrikker";
+import { RUBRIKKER } from "@/content/rubrikker";
 
 /**
  * Katalogene: de tre samlede listene, nederst på forsiden.
@@ -34,7 +34,7 @@ export function Katalogene() {
     {
       navn: "Oppslag",
       sti: "/oppslag",
-      tall: `${I_DRIFT.length} tekster`,
+      tall: `${RUBRIKKER.length} tekster`,
       om: "Faget, til å slå opp i når noe stopper.",
     },
     {

@@ -1,8 +1,4 @@
-import {
-  I_DRIFT,
-  TIL_GJENNOMGANG,
-  antallUgodkjente,
-} from "@/content/rubrikker";
+import { RUBRIKKER, antallUgodkjente } from "@/content/rubrikker";
 import { hentBruker } from "@/lib/tilgang";
 
 /**
@@ -13,15 +9,17 @@ import { hentBruker } from "@/lib/tilgang";
  * hvis noen gjør noe. En teller nederst er den billigste påminnelsen som
  * finnes.
  *
- * ── NEVNEREN VAR FEIL, OG RETTET 16.12.2026 ───────────────────────────────
+ * ── NEVNEREN VAR FEIL, OG LØSTE SEG 16.12.2026 ────────────────────────────
  *
- * Det sto «14 av 50 rubrikker er fagutkast». De 14 er riktige, men de er
- * talt blant de 16 PUBLISERTE — ikke blant alle 50. Setningen leste derfor
- * som om 36 rubrikker var i orden, mens 34 av dem ikke er publisert i det
- * hele tatt og venter på gjennomgang.
+ * Det sto «14 av 50 rubrikker er fagutkast». De 14 var talt blant de 16
+ * PUBLISERTE, ikke blant alle 50 — setningen leste som om 36 rubrikker var
+ * i orden, mens 34 av dem ikke var publisert i det hele tatt.
  *
- * Feilen gjorde jobben mindre enn den er, og det er den retningen en teller
- * aldri skal ta feil i. Nå står begge tallene, hver med sin egen nevner.
+ * De 34 er nå slettet, og da er alt som finnes, publisert. Nevneren og
+ * telleren har endelig samme grunnlag, og setningen er sann uten forbehold.
+ *
+ * Lærdommen står igjen selv om tallene har flyttet seg: en teller skal
+ * aldri kunne ta feil i retning av at jobben ser mindre ut enn den er.
  */
 export async function Bunnfelt() {
   const bruker = await hentBruker();
@@ -36,20 +34,12 @@ export async function Bunnfelt() {
           Reflektor internt — kun for ansatte. Ikke del lenker utenfor huset.
         </p>
         <p>
-          {utkast === 0 && TIL_GJENNOMGANG.length === 0 ? (
+          {utkast === 0 ? (
             "Alt innhold er kvalitetssikret."
           ) : (
             <>
               <span className="font-medium text-varsel">{utkast}</span> av{" "}
-              {I_DRIFT.length} publiserte rubrikker er fagutkast.{" "}
-              {TIL_GJENNOMGANG.length > 0 && (
-                <>
-                  <span className="font-medium text-varsel">
-                    {TIL_GJENNOMGANG.length}
-                  </span>{" "}
-                  til venter på gjennomgang.
-                </>
-              )}
+              {RUBRIKKER.length} rubrikker er fagutkast som må kvalitetssikres.
             </>
           )}
         </p>

@@ -38,15 +38,6 @@ export type Faseinnhold = {
   oppskrifter: readonly Oppskrift[];
   /** Oppslag i drift. Dette er det produsenten faktisk kan lese. */
   oppslag: readonly Rubrikk[];
-  /**
-   * Oppslag som er skrevet men ikke godkjent ennå.
-   *
-   * Tallet står på fasesiden fordi det er Magnes kø, ikke en feil. En
-   * produsent som ser «2 i drift» på en fase med fem skrevne tekster, skal
-   * vite at de tre andre finnes og venter på noen — ikke tro at faget er
-   * tynt dekket.
-   */
-  tilGjennomgang: number;
 };
 
 export function faseinnhold(fase: Fase): Faseinnhold {
@@ -57,9 +48,6 @@ export function faseinnhold(fase: Fase): Faseinnhold {
     maler: MALER.filter((m) => fase.maler.includes(m.slug)),
     prompter: PROMPTER.filter((p) => p.spor === fase.id),
     oppskrifter: OPPSKRIFTER.filter((o) => o.spor === fase.id),
-    oppslag: rubrikker
-      .filter((r) => r.status === "lansert")
-      .toSorted((a, b) => b.prioritet - a.prioritet),
-    tilGjennomgang: rubrikker.filter((r) => r.status === "gjennomgang").length,
+    oppslag: rubrikker.toSorted((a, b) => b.prioritet - a.prioritet),
   };
 }

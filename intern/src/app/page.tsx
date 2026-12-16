@@ -4,7 +4,7 @@ import { Katalogene } from "@/components/Katalogene";
 import { Sok } from "@/components/Sok";
 import { Ukesnotatet } from "@/components/Ukesnotatet";
 import { Verdiene } from "@/components/Verdiene";
-import { I_DRIFT } from "@/content/rubrikker";
+import { RUBRIKKER } from "@/content/rubrikker";
 import { krevBruker } from "@/lib/tilgang";
 
 /**
@@ -63,7 +63,7 @@ export default async function Forside() {
           først. Søket går på tvers av alt.
         */}
         <div className="mt-8">
-          <Sok rubrikker={I_DRIFT} />
+          <Sok rubrikker={RUBRIKKER} />
         </div>
 
         <div className="mt-12">

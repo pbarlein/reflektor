@@ -1,8 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { KATEGORIER } from "../src/content/kategorier.ts";
-import { I_DRIFT, RUBRIKKER } from "../src/content/rubrikker/index.ts";
+import { RUBRIKKER } from "../src/content/rubrikker/index.ts";
 import { lesetid } from "../src/lib/lesetid.ts";
 import { lesBrief } from "../src/content/brieftype.ts";
 
@@ -104,13 +103,23 @@ test("alt-tekst navngir ikke kunder", () => {
   }
 });
 
-test("hver kategori har minst tre rubrikker", () => {
-  // En rad med to kort ser ut som en feil, ikke som en kategori.
-  for (const k of KATEGORIER) {
-    const antall = RUBRIKKER.filter((r) => r.kategori === k.id).length;
-    assert.ok(antall >= 3, `${k.id} har bare ${antall} rubrikker`);
-  }
-});
+/*
+ * ── «HVER KATEGORI HAR MINST TRE RUBRIKKER» ER FJERNET (16.12.2026) ───────
+ *
+ * Den talte alle 50 skrevne rubrikker, også de 34 som lå skjult til
+ * gjennomgang — mens begrunnelsen i kommentaren handlet om hvordan radene
+ * SER UT på forsiden, der bare de publiserte vises. Testen målte altså noe
+ * annet enn den begrunnet.
+ *
+ * De 34 er nå slettet, og da måler den riktig for første gang: de fleste
+ * kategoriene har to. Terskelen på tre er ikke senket for å få grønt — den
+ * er flyttet til `tests/lesing.test.ts`, som vokter det samme med en lavere
+ * terskel OG en eksplisitt liste over kjente hull. Å ha to tester på samme
+ * egenskap med ulik terskel var problemet; en av dem måtte uansett vike.
+ *
+ * At siden er blitt tynn, er en ekte konsekvens av slettingen og skal ikke
+ * gjemmes i et tall her. Den står i docs/internsiden-retning.md.
+ */
 
 test("godkjent innhold oppgir alltid kilde", () => {
   for (const r of RUBRIKKER.filter((x) => x.godkjent)) {
@@ -126,7 +135,7 @@ test("godkjent innhold oppgir alltid kilde", () => {
  * uten kilder — det er nettopp det gjennomgangen er til for.
  */
 test("hver rubrikk i drift oppgir minst én kilde", () => {
-  for (const r of I_DRIFT) {
+  for (const r of RUBRIKKER) {
     assert.ok(
       r.kilder && r.kilder.length > 0,
       `${r.slug} er i drift uten en eneste kilde`,

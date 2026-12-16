@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import { KATEGORIER, type KategoriId } from "../src/content/kategorier.ts";
-import { I_DRIFT, RUBRIKKER } from "../src/content/rubrikker/index.ts";
+import { RUBRIKKER } from "../src/content/rubrikker/index.ts";
 import type { Rubrikk } from "../src/content/rubrikktype.ts";
 import {
   NY_MAKS,
@@ -73,7 +73,7 @@ const MANGLER: Partial<Record<KategoriId, number>> = {
 
 test("ingen kategori står nesten tom", () => {
   for (const k of KATEGORIER) {
-    const antall = I_DRIFT.filter((r) => r.kategori === k.id).length;
+    const antall = RUBRIKKER.filter((r) => r.kategori === k.id).length;
     const kjentHull = MANGLER[k.id];
 
     if (kjentHull !== undefined) {
@@ -94,37 +94,18 @@ test("ingen kategori står nesten tom", () => {
   }
 });
 
-test("alt som er skrevet har en gyldig status, og ingenting er tapt", () => {
-  for (const r of RUBRIKKER) {
-    assert.ok(
-      r.status === "lansert" || r.status === "gjennomgang",
-      `${r.slug}: ugyldig status «${r.status}»`,
-    );
-  }
-  assert.equal(
-    I_DRIFT.length + RUBRIKKER.filter((r) => r.status === "gjennomgang").length,
-    RUBRIKKER.length,
-    "alle rubrikker skal være enten i drift eller til gjennomgang",
-  );
-});
-
-test("den fremhevede rubrikken er i drift", () => {
-  /*
-   * «Start her» på forsiden peker på den fremhevede. Ligger den til
-   * gjennomgang, sender forsiden den ansatte til en side som ikke er
-   * vedtatt — og det er den ene lenken alle nye følger først.
-   *
-   * Dette skjedde faktisk: «Målet» var fremhevet, og ble tatt ut av
-   * lanseringen. Testen finnes fordi feilen ble gjort.
-   */
-  for (const r of RUBRIKKER.filter((x) => x.fremhevet)) {
-    assert.equal(
-      r.status,
-      "lansert",
-      `${r.slug} er fremhevet, men ligger til gjennomgang`,
-    );
-  }
-});
+/*
+ * ── TO TESTER ER FJERNET HER (16.12.2026) ─────────────────────────────────
+ *
+ * «alt som er skrevet har en gyldig status» og «den fremhevede rubrikken er
+ * i drift» vokter begge `status`-feltet, som er borte. Da kan de ikke feile
+ * lenger, og en test som ikke kan feile er verre enn ingen test: den teller
+ * med i en grønn kjøring uten å dekke noe.
+ *
+ * Den andre av dem fantes fordi feilen var gjort én gang — «Målet» var
+ * fremhevet og samtidig tatt ut av lanseringen. Den klassen av feil finnes
+ * ikke nå som alt som er skrevet, også vises.
+ */
 
 test("høyst én rubrikk er fremhevet, og den sier hvorfor", () => {
   /*

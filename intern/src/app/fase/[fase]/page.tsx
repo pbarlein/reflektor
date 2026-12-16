@@ -68,8 +68,7 @@ export default async function Faseside({ params }: Props) {
   const f = finnFase(fase);
   if (!f) notFound();
 
-  const { maler, prompter, oppskrifter, oppslag, tilGjennomgang } =
-    faseinnhold(f);
+  const { maler, prompter, oppskrifter, oppslag } = faseinnhold(f);
 
   /*
     FORRIGE OG NESTE GJELDER BARE DE FIRE.
@@ -264,19 +263,6 @@ export default async function Faseside({ params }: Props) {
                 </li>
               ))}
             </ul>
-            {tilGjennomgang > 0 && (
-              /*
-                Køen er Magnes, ikke en feil. En produsent som ser to tekster
-                på en fase skal vite at det finnes flere som venter på noen —
-                ikke tro at faget er tynt dekket.
-              */
-              <p className="mt-4 border-t border-kant-regel pt-3 text-[0.8125rem] leading-relaxed text-pretty text-blekk-svak">
-                {tilGjennomgang}{" "}
-                {tilGjennomgang === 1 ? "tekst til" : "tekster til"} om{" "}
-                {omraadet} er skrevet, men ikke godkjent. De ligger til
-                gjennomgang.
-              </p>
-            )}
           </section>
         )}
 

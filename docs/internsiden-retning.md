@@ -602,3 +602,52 @@ rubrikker var i orden, mens 34 av dem ikke er publisert i det hele tatt.
 Feilen gjorde jobben mindre enn den er, og det er den ene retningen en
 teller aldri skal ta feil i. Nå står begge tallene med hver sin nevner: «14
 av 16 publiserte rubrikker er fagutkast. 34 til venter på gjennomgang.»
+
+## De 34 uferdige rubrikkene er slettet (16.12.2026)
+
+Bestilt av Pål. De var skrevet for den forrige retningen, lå skjult bak
+`status: "gjennomgang"`, og ventet på en kvalitetssikring ingen rakk.
+
+**Hva som gikk:** 34 rubrikker. To filer ble stående tomme og er fjernet —
+`forretning.ts` og `marked.ts`. Igjen står 16, og alle er publiserte.
+
+**Hele gjennomgangsmekanismen fulgte med.** Da bunken forsvant, hadde den
+ingenting å holde på: `/gjennomgang`-siden, knappen «Til gjennomgang» i
+toppfeltet, `src/lib/redaktor.ts`, `gjennomgangPerRolle()`, `I_DRIFT`,
+`TIL_GJENNOMGANG` og selve `status`-feltet. Fire steder i grensesnittet
+kunne etter slettingen aldri vises igjen. Å la dem stå ville vært å beholde
+et skjult utkaststeg uten utkast.
+
+**Dette er en beslutning, ikke en forglemmelse.** `godkjent` gjør jobben som
+faktisk trengs: teksten vises, og den bærer merket «fagutkast» til noen med
+fagansvar sier noe annet. Å vise hullet er retningen hele siden er bygget
+på — en bunke som ligger skjult til noen rekker den, blir en bunke ingen
+rekker. Det var nettopp det som skjedde.
+
+### Prisen: siden er blitt tynn, og det skal stå her
+
+| Kategori | Rubrikker |
+|---|---|
+| research | 2 |
+| planlegging | **1** |
+| opptak | 2 |
+| redigering | 2 |
+| publisering | 2 |
+| kunde | 3 |
+| standard | 2 |
+| posisjon | 2 |
+
+Planleggingsfasen står igjen med én tekst, og raden på `/oppslag` har ett
+kort med tomrom ved siden av. Det er ærlig gjengitt, men det er ikke bra.
+`tests/lesing.test.ts` fører hullet eksplisitt i `MANGLER`, slik at det
+ikke kan glemmes bort i stillhet.
+
+Testen «hver kategori har minst tre rubrikker» er fjernet. Den talte alle 50
+skrevne — også de skjulte — mens begrunnelsen handlet om hvordan radene ser
+ut på forsiden, der bare de publiserte vises. Den målte altså noe annet enn
+den begrunnet. Terskelen er ikke senket for å få grønt: `lesing.test.ts`
+vokter det samme, med lavere terskel og en liste over kjente hull.
+
+**Det som nå er den åpenbare neste jobben** er ikke å kvalitetssikre de 14
+gjenværende fagutkastene, men å fylle planlegging. En fase i ryggraden med
+én tekst under seg, er den ene raden som får resten til å se uferdig ut.

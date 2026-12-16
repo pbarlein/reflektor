@@ -16,7 +16,6 @@ export const KUNDE: readonly Rubrikk[] = [
     sammendrag:
       "Pris er nesten aldri grunnen. Undersøkelser peker på det samme hver gang: manglende initiativ og dårlig kommunikasjon. Begge deler er innenfor vår kontroll.",
     kategori: "kunde",
-    status: "lansert",
     medie: {
       type: "video",
       fil: "reels/egon",
@@ -129,7 +128,6 @@ export const KUNDE: readonly Rubrikk[] = [
     sammendrag:
       "Kunden ser oss én dag i måneden. De resterende tjuetre er det opp til oss om vi finnes. En rytme som gjør «proaktiv» til noe konkret.",
     kategori: "kunde",
-    status: "lansert",
     medie: {
       type: "bilde",
       fil: "arbeid/pa-vei",
@@ -239,265 +237,9 @@ export const KUNDE: readonly Rubrikk[] = [
     ],
   },
 
-  {
-    slug: "forventninger-fra-dag-en",
-    nr: 16,
-    tittel: "Sett forventningene før de settes for deg",
-    sammendrag:
-      "De fleste konflikter med kunder er forventninger som aldri ble uttalt. Fem ting som skal være sagt høyt i oppstarten.",
-    kategori: "kunde",
-    status: "gjennomgang",
-    medie: {
-      type: "bilde",
-      fil: "arbeid/stallen-1600",
-      alt: "Et kjøkkenteam samlet rundt en rød bok",
-    },
-    oppdatert: "2026-09-21",
-    godkjent: false,
-    ansvarlig: "Kundeansvarlig",
-    prioritet: 88,
-    oppsummering: [
-      { tekst: "Konflikter er uuttalte forventninger", anker: "uuttalt" },
-      { tekst: "Fem ting som må sies høyt", anker: "fem" },
-      { tekst: "Si det som er ubehagelig først", anker: "ubehagelig" },
-    ],
-    innhold: [
-      { type: "seksjon", id: "uuttalt", tittel: "Uuttalte forventninger" },
-      {
-        type: "avsnitt",
-        tekst:
-          "Nesten hver vanskelig samtale med en kunde kan spores tilbake til noe ingen sa i starten. Kunden trodde noe, vi antok noe annet, og begge oppdaget det først da det ble et problem.",
-      },
-      { type: "seksjon", id: "fem", tittel: "Fem ting som må sies" },
-      {
-        type: "sjekkliste",
-        tittel: "I oppstartsmøtet",
-        punkter: [
-          "Hva som inngår, og hva som ikke gjør det — særlig kommentarfelt, stories og betalt annonsering.",
-          "At 8–10 videoer er et produksjonsmål, ikke en garanti, og hvorfor.",
-          "At stillbilder dekkes ved behov, men deler kapasitet med video.",
-          "Hvem hos dem som bestemmer, og hvem vi kontakter til daglig.",
-          "Hva vi trenger fra dem: folk som stiller, tilgang til lokalet, og beskjed i tide.",
-        ],
-      },
-      { type: "seksjon", id: "ubehagelig", tittel: "Si det ubehagelige først" },
-      {
-        type: "avsnitt",
-        tekst:
-          "Det er fristende å la det som begrenser leveransen ligge til senere. Ikke gjør det. Å si «vi håndterer ikke kommentarfeltet» i første møte er en detalj. Å si det i måned fire, etter at en kunde har fått en sur kommentar liggende i tre dager, er en konflikt.",
-      },
-      {
-        type: "avsnitt",
-        tekst:
-          "Vi sier tydelig hva som ikke inngår, fordi «SoMe-byrå» betyr ulike ting hos ulike leverandører. En kunde som vet hva hen ikke får, blir sjeldnere skuffet tre måneder ut.",
-      },
-    ],
-  },
 
-  {
-    slug: "daarlige-nyheter",
-    nr: 17,
-    tittel: "Å gi dårlige nyheter",
-    sammendrag:
-      "Noe kommer til å gå galt. Måten du sier fra på avgjør om det blir en ripe eller et brudd.",
-    kategori: "kunde",
-    status: "gjennomgang",
-    medie: {
-      type: "bilde",
-      fil: "arbeid/bekkestua",
-      alt: "To personer passerer hverandre i motlys fra et vindu",
-    },
-    oppdatert: "2026-09-21",
-    godkjent: false,
-    ansvarlig: "Kundeansvarlig",
-    prioritet: 82,
-    oppsummering: [
-      { tekst: "Tidlig slår alltid pent", anker: "tidlig" },
-      { tekst: "Fire deler i beskjeden", anker: "deler" },
-      { tekst: "Ikke forklar for mye", anker: "forklar" },
-      { tekst: "Hva du aldri gjør", anker: "aldri" },
-    ],
-    innhold: [
-      { type: "seksjon", id: "tidlig", tittel: "Tidlig slår pent" },
-      {
-        type: "avsnitt",
-        tekst:
-          "En forsinkelse du melder på mandag er en forsinkelse. Den samme forsinkelsen kunden oppdager selv på torsdag, er et tillitsbrudd. Forskjellen er ikke størrelsen på problemet — det er hvem som oppdaget det først.",
-      },
-      { type: "seksjon", id: "deler", tittel: "Fire deler" },
-      {
-        type: "steg",
-        steg: [
-          {
-            tittel: "1 — Si hva som har skjedd",
-            tekst: "Si det rett fram, i første setning, uten oppbygging.",
-          },
-          {
-            tittel: "2 — Si hva det betyr for dem",
-            tekst:
-              "Beskriv konsekvensen i deres kalender, ikke i vår: «Torsdagens post går ut mandag i stedet.»",
-          },
-          {
-            tittel: "3 — Si hva vi gjør med det",
-            tekst:
-              "Vær konkret, og nevn helst noe som allerede er satt i gang.",
-          },
-          {
-            tittel: "4 — Si når de hører fra deg igjen",
-            tekst:
-              "Gi et konkret tidspunkt. Dette er delen folk glemmer, og den som gjør mest for roen.",
-          },
-        ],
-      },
-      { type: "seksjon", id: "forklar", tittel: "Ikke forklar for mye" },
-      {
-        type: "avsnitt",
-        tekst:
-          "En lang forklaring leser som en unnskyldning, selv når den er sann. Kunden trenger å vite hva som skjer videre, ikke hvorfor kameraet sviktet. Hold årsaken til én setning med mindre de spør.",
-      },
-      { type: "seksjon", id: "aldri", tittel: "Aldri" },
-      {
-        type: "punkter",
-        punkter: [
-          "Aldri legg skylden på en kollega, en underleverandør eller kunden selv. Utad er det oss.",
-          "Aldri lov noe du ikke vet at du kan holde, for å dempe stemningen der og da.",
-          "Aldri la det ligge til neste møte fordi det passer dårlig nå.",
-        ],
-      },
-    ],
-  },
 
-  {
-    slug: "naar-kunden-er-misfornoyd",
-    nr: 18,
-    tittel: "Når kunden er misfornøyd",
-    sammendrag:
-      "Kritikk er informasjon, men den kommer sjelden pent pakket. Slik tar du imot den uten å bli defensiv, og uten å love bort mer enn vi kan holde.",
-    kategori: "kunde",
-    status: "gjennomgang",
-    medie: {
-      type: "bilde",
-      fil: "arbeid/peppes2-vegg",
-      alt: "Person i rosa jakke ved et bord i et lokale med dempet lys",
-    },
-    oppdatert: "2026-09-21",
-    godkjent: false,
-    ansvarlig: "Kundeansvarlig",
-    prioritet: 74,
-    oppsummering: [
-      { tekst: "Første jobb: forstå hva de faktisk sier", anker: "forsta" },
-      { tekst: "Skill mellom smak, forventning og feil", anker: "skill" },
-      { tekst: "Hva du gjør med hver av de tre", anker: "gjor" },
-    ],
-    innhold: [
-      { type: "seksjon", id: "forsta", tittel: "Forstå først" },
-      {
-        type: "avsnitt",
-        tekst:
-          "Den første reaksjonen er å forklare. Ikke gjør det. Still ett spørsmål til før du sier noe: «Kan du vise meg hvilken du tenker på?» eller «Hva var det du hadde sett for deg?» Mange klager endrer form i det de blir konkrete.",
-      },
-      { type: "seksjon", id: "skill", tittel: "Tre slags misnøye" },
-      {
-        type: "tabell",
-        kolonner: ["Type", "Høres ut som", "Hva det egentlig er"],
-        rader: [
-          [
-            "Smak",
-            "«Jeg liker ikke den musikken»",
-            "En preferanse. Legitim, og billig å innfri",
-          ],
-          [
-            "Forventning",
-            "«Jeg trodde vi skulle få flere»",
-            "Noe som ble uklart i oppstarten",
-          ],
-          [
-            "Feil",
-            "«Navnet vårt er stavet feil»",
-            "Vår feil. Skal rettes uten diskusjon",
-          ],
-        ],
-      },
-      { type: "seksjon", id: "gjor", tittel: "Hva du gjør" },
-      {
-        type: "punkter",
-        punkter: [
-          "Smak: fiks det hvis det er lett, og noter preferansen så den ikke gjentas. Ikke argumenter mot noens smak.",
-          "Forventning: gå tilbake til hva som faktisk er avtalt, rolig og uten å ha rett. Avklar for framtiden i samme samtale.",
-          "Feil: beklag én gang, rett det raskt, og si hva vi gjør for at det ikke skjer igjen. Ikke beklag tre ganger — det gjør feilen større enn den er.",
-        ],
-      },
-      {
-        type: "merknad",
-        tekst:
-          "Er du i tvil om det er en forventning eller en feil, behandle det som en feil. Det koster oss lite, og det fjerner diskusjonen om hvem som har skylden.",
-      },
-    ],
-  },
 
-  {
-    slug: "kundemotet",
-    nr: 19,
-    tittel: "Kundemøtet: struktur som gjør det verdt tiden",
-    sammendrag:
-      "Et møte uten struktur blir en statusoppdatering. Fire deler som gjør at kunden går ut med noe de ikke hadde da de kom inn.",
-    kategori: "kunde",
-    status: "gjennomgang",
-    medie: {
-      type: "bilde",
-      fil: "arbeid/scene-vegg",
-      alt: "Presentasjon foran storskjerm i en konferansesal",
-    },
-    oppdatert: "2026-09-21",
-    godkjent: false,
-    ansvarlig: "Kundeansvarlig",
-    prioritet: 66,
-    oppsummering: [
-      { tekst: "Fire deler, i denne rekkefølgen", anker: "deler" },
-      { tekst: "Begynn med det som gikk bra", anker: "bra" },
-      { tekst: "Avslutt med hvem som gjør hva", anker: "slutt" },
-    ],
-    innhold: [
-      { type: "seksjon", id: "deler", tittel: "Fire deler" },
-      {
-        type: "steg",
-        steg: [
-          {
-            tittel: "1 — Hva vi leverte siden sist",
-            tekst:
-              "Hold det kort, vis det i stedet for å fortelle om det, og bruk maks to minutter.",
-          },
-          {
-            tittel: "2 — Hva vi ser i tallene",
-            tekst:
-              "Bruk tre setninger: hva vi ser, hva vi tror det betyr, og hva vi gjør med det.",
-          },
-          {
-            tittel: "3 — Hva vi foreslår framover",
-            tekst:
-              "Her ligger verdien av møtet. Kom med noe konkret, ikke en meny å velge fra.",
-          },
-          {
-            tittel: "4 — Hva vi trenger fra dere",
-            tekst:
-              "Be om folk, tilgang, datoer og beslutninger — og sett en frist på hvert punkt.",
-          },
-        ],
-      },
-      { type: "seksjon", id: "bra", tittel: "Begynn med det som gikk bra" },
-      {
-        type: "avsnitt",
-        tekst:
-          "Ikke som smisking, men fordi det setter rammen: dette er et samarbeid som produserer noe. Et møte som åpner med problemer, blir et problemmøte uansett hva som står på resten av agendaen.",
-      },
-      { type: "seksjon", id: "slutt", tittel: "Avslutt med hvem som gjør hva" },
-      {
-        type: "avsnitt",
-        tekst:
-          "Bruk de siste to minuttene på å lese opp hvem som gjør hva, og innen når. Send det samme skriftlig før dagen er omme. Det tar fem minutter, og det fjerner nesten all tvil om hva som ble sagt.",
-      },
-    ],
-  },
 
   {
     /*
@@ -516,7 +258,6 @@ export const KUNDE: readonly Rubrikk[] = [
     sammendrag:
       "«Godt forberedt» er det andre ordet i målet vårt. Her er hva det betyr konkret, i minuttene før du går inn.",
     kategori: "kunde",
-    status: "lansert",
     medie: {
       type: "bilde",
       fil: "arbeid/scene-vegg",
