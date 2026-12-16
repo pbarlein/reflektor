@@ -107,77 +107,87 @@ export function Hero() {
             Fortsatt dekorativt — informasjonen ligger i teksten ved siden
             av, og klippet er uten lyd.
 
-            SKARPHET — TO RUNDER SAMME DAG, 16.12.2026. Pål meldte først
-            at filmen var uskarp, så at den var «ganske grainy». To ulike
-            feil, og den andre var den store.
+            SKARPHET — TRE RUNDER SAMME DAG, 16.12.2026, etter tre
+            tilbakemeldinger fra Pål: «noe blurry», «ganske grainy», og
+            til slutt «blurry på desktop» igjen. Tre ulike feil.
 
-            RUNDE 1 — OPPLØSNING. Klippet lå i 720 px og ble forstørret av
-            nettleseren. Målt på flaten det faktisk vises i:
+            RUNDE 1 — OPPLØSNING. Klippet lå i 720 px og ble forstørret.
+            Flaten det faktisk vises i, i device-piksler:
 
-              iPhone 390 px @3x   1 026 px bredde   720 strukket 1,43x
-              iPad 834 px @2x     1 572 px bredde   strukket 2,18x
-              desktop (alle)        874 px bredde   strukket 1,21x
+              iPhone 390 @3x    1 026 px
+              iPad 834 @2x      1 572 px
+              desktop, alle       874 px
+              desktop 1x          437 px
 
             Desktop-tallet er ikke vindusavhengig: figuren er låst til
-            437 css px fra lg og oppover, så 874 device px på retina er
-            taket. 900 px dekker desktop helt og iPhone nesten.
+            437 css px fra lg og oppover, så 874 på retina er taket.
 
-            RUNDE 2 — KOMPRIMERING, OG DET VAR HER FEILEN LÅ. Runde 1
-            beholdt CRF 36, og konklusjonen «oppløsning slår komprimering»
-            ble målt med SSIM nedskalert til mobilstørrelse. Den
-            nedskaleringen skjuler nettopp blokkartefakter. På desktop
-            vises klippet ~1:1, og da er 8x8-blokkene synlige — mest i
-            flate flater: hvit dunjakke (3,5 s) og overskyet himmel
-            (2,7 s). Det var det Pål så.
+            RUNDE 2 — BLOKKARTEFAKTER. CRF 36 ga synlige 8x8-blokker i
+            flate flater (hvit dunjakke 3,5 s, overskyet himmel 2,7 s).
+            Feilen i runde 1 var å måle SSIM nedskalert til mobilstørrelse:
+            den nedskaleringen skjuler nettopp blokker.
 
-            Målt mot TAPSFRI referanse i ekte visningsstørrelse:
+            RUNDE 3 — OPPLØSNING IGJEN, OG DETTE ER DEN VIKTIGE. 900 px
+            vises ~1:1 på desktop. 1:1 er IKKE optimalt for video. Koder
+            man i 1 440 px og lar nettleseren skalere ned til 874, blir to
+            ting bedre samtidig: ekte detalj overlever (hårstrå, glidelås,
+            HOKA-logoen i 6,2 s), og det som er igjen av kompresjonsstøy
+            midles bort i nedskaleringen. Derfor tåler 1 440 px HØYERE CRF
+            enn 900 px gjorde — CRF 32 i 1 440 har null synlige blokker i
+            himmelen, der CRF 32 i 900 fortsatt hadde dem.
 
-                               fil      desktop 874   iPhone 1026
-              900 CRF36    1 047 kB         0,957         0,958
-              900 CRF32    1 560 kB         0,971         0,970
-              900 CRF30    1 937 kB         0,976         0,976   ← valgt
-              720 CRF27    1 870 kB         0,977         0,976
-              800 CRF29    1 779 kB         0,976         0,975
+            Målt mot tapsfri referanse i ekte visningsstørrelse:
 
-            720 px CRF 27 scorer like høyt på 67 kB mindre, men SSIM
-            premierer glatt framfor detaljert når bildet er oppskalert;
-            hårstrå og tekstur er synlig finere på 900. Derfor 900.
+                              fil     desktop 874   iPhone 1026
+              900 CRF30   1 937 kB        0,976         0,976
+              1440 CRF34  2 716 kB        0,978         0,977
+              1440 CRF33  2 993 kB        0,980         0,979
+              1440 CRF32  3 297 kB        0,982         0,982   ← valgt
+              1440 CRF30  4 044 kB        0,986         0,985
 
-            Prøvd og forkastet: hqdn3d-støyfjerning før koding (sparte
-            7 kB — originalen er allerede ren etter 2,4x nedskalering) og
-            sterkere deblokkfilter på CRF 32/33 (blokkene ble ikke borte,
-            bare mykere i kantene).
+            SSIM undervurderer gevinsten her: 1 440 CRF 34 scorer så vidt
+            over 900 CRF 30, men er visuelt tydelig skarpere ved 1:1-
+            sammenligning. Tallene er gulvet, ikke fasiten.
 
-            Koding: -preset veryslow -crf 30 -x264-params
-            aq-mode=3:aq-strength=1.0. aq-mode 3 flytter bits til flate og
-            mørke felt, altså dit problemet var.
+            Prøvd og forkastet: 720/800/1080/1200 px på flere CRF-nivåer
+            (1 200 px faller av på iPhone), hqdn3d-støyfjerning før koding
+            (sparte 7 kB) og sterkere deblokkfilter (mykere kanter, ikke
+            færre blokker).
 
-            DETTE KOSTER LASTETID, OG TALLET SKAL IKKE BORTFORKLARES.
-            Strupet til 1,6 Mbit/s og 150 ms svartid, median av tre:
+            Koding: -preset veryslow -crf 32 -x264-params
+            aq-mode=3:aq-strength=1.0.
 
-              LCP               688 ms  (var 676 ms med 720 px CRF 36)
-              filmen spiller    5 053 ms  (var 2 926 ms)
-              overført totalt   2,16 MB  (var 1,16 MB)
+            KOSTNADEN, MÅLT, MEDIAN AV TRE, 22 s observasjon:
 
-            LCP er uendret fordi LCP-elementet IKKE lenger er dette
-            klippet — det er et avsnitt i tekstspalten etter at heroen ble
-            strammet 10.12.2026. Den gamle merknaden her påsto at klippet
-            var LCP. Det er rettet. Endres klippet igjen: mål på nytt.
+                             spillestart        hakk
+              1,6 Mbit/s     5,0 → 11,1 s      2 → 3
+              5 Mbit/s       1,63 → 1,88 s     2 → 2
+              12 Mbit/s      1,22 → 1,32 s     2 → 2
 
-            De 2,1 sekundene ekstra før filmen spiller gjelder treg
-            mobillinje. Plakaten er skarp og vises med én gang, så ruta er
-            aldri tom. Blir dette for dyrt, er den billigste knappen å
-            korte klippet fra 8 s — ikke å skru CRF opp igjen.
+            To «hakk» er loop-grensen og finnes i begge versjoner. Det
+            tredje, på 1,6 Mbit/s, er ekte. Over 5 Mbit/s er forskjellen
+            borte.
 
-            HISTORIKK: CRF 33 → 36 den 04.10.2026 tok fila fra 1 011 til
-            738 kB, og den avveiningen ble gjort på 720 px med SSIM i
-            mobilstørrelse. Begge delene gjorde at blokkene ikke ble sett.
+            HVORFOR DET LIKEVEL ER RIKTIG: Search Console 01.11–15.12.2026
+            gir 155 klikk fra desktop mot 78 fra mobil. To tredeler av
+            søketrafikken sitter på den skjermen der 1 440 px betaler seg,
+            og de sitter som regel på bredbånd.
 
-            PLAKATEN. Lå i 540 px og ble strukket 1,9x — mer uskarp enn
-            filmen, og det er plakaten man ser først. Nå 900 px, og hentet
-            fra ORIGINALEN i stedet for fra den komprimerte mp4-en: samme
-            bilderute (6,0 s, kontrollert ved rutesammenligning), SSIM
-            0,945 → 0,985 for 27 kB. 58 → 132 kB.
+            LCP ER IKKE PÅVIRKET og skal ikke forveksles med dette.
+            LCP-elementet er et avsnitt i tekstspalten, ikke klippet —
+            heroen ble strammet 10.12.2026 og da gikk teksten forbi. Målt
+            på levende side: 324 ms på 4G, 692 ms på treg 3G, CLS 0.
+            Endres klippet igjen: mål på nytt, og mål spillestart og hakk
+            i tillegg, ikke bare LCP.
+
+            HISTORIKK: CRF 33 → 36 den 04.10.2026 (1 011 → 738 kB) ble
+            avgjort på 720 px med SSIM i mobilstørrelse. Begge delene
+            gjorde at blokkene ikke ble sett.
+
+            PLAKATEN. Lå i 540 px, så 900 px, nå 1 440 px — og hentes fra
+            ORIGINALEN, ikke fra den komprimerte mp4-en. Samme bilderute
+            (6,0 s, kontrollert ved rutesammenligning hver gang).
+            SSIM mot tapsfri: 0,945 → 0,985 → 0,990. 58 → 132 → 203 kB.
           */}
             {/*
             Klippet ligger ABSOLUTT inne i figuren. Uten det bestemmer
