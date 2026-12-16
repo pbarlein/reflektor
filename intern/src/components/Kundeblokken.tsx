@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { Medieflate } from "@/components/Medieflate";
+import { Merkelapp } from "@/components/Merkelapp";
 import { KUNDEN } from "@/content/faser";
 import { faseinnhold } from "@/lib/fase";
 
@@ -54,13 +55,9 @@ export function Kundeblokken() {
     >
       <div className="grid gap-8 p-7 sm:p-10 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-center lg:gap-12 lg:p-12">
         <div>
-          <p className="flex items-center gap-2.5 font-sans text-[0.75rem] font-semibold tracking-[0.12em] text-pa-dyp-dempet uppercase">
-            <span
-              aria-hidden
-              className="block size-1.5 rounded-full bg-aksent-pa-dyp"
-            />
+          <Merkelapp tone="pa-dyp-dempet" prikk="dyp">
             På tvers av alle fire
-          </p>
+          </Merkelapp>
 
           <h2
             id="kunden-tittel"

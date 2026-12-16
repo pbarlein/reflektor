@@ -705,3 +705,158 @@ ute, og den generelle grensen på minst to gjelder igjen for alle kategorier.
 Listen er beholdt tom — den er mekanismen for å registrere neste hull.
 
 Etter dette: 19 rubrikker. Planlegging 4, kunde 3, resten 2.
+
+---
+
+## Research-runde og opprydding, 16.12.2026 (kveld)
+
+Bestilt: «ta en grundig runde med ekstern research og finn gode eksempler på
+webdesign i verdensklasse», legg til grafiske elementer eller animasjoner som
+«beriker det visuelle uttrykket og gjør ting enda enklere å forstå og mer
+intuitivt, konkret og fjerner støy», og gjør verdiene om til én setning.
+
+### Hva researchen faktisk ga — og hva den ikke ga
+
+Fire kilder ble lest i sin helhet. Det som ble funnet, står her slik det ble
+funnet, også der det ikke svarte på spørsmålet.
+
+| Kilde | Det som var brukbart |
+|---|---|
+| NN/g, *Progressive disclosure* (Nielsen 2006) | **Maks to nivåer.** «Designs that go beyond 2 disclosure levels typically have low usability because users often get lost.» Siden har to: forside → fase → oppslag er to klikk. Den grensa er altså nådd, ikke overskredet. Veien videre er bredde, ikke dybde. |
+| NN/g, *Information scent* (Budiu 2020) | Lenketeksten er «the most important component». Unngå interne ord leseren ikke bruker. Bilder skal vise en representativ ting, ikke en dekorativ. Og: hold det etiketten lover. |
+| NN/g, *Animation purpose* | «Animation in UX must be unobtrusive, brief, and subtle.» Bruk den til kvittering, tilstandsskifte og navigasjon. Innzooming betyr «dypere inn i hierarkiet». Advarer eksplisitt mot mange samtidige animasjoner. |
+| web.dev, *Animations guide* | Animer `transform` og `opacity`. Aldri `top`/`left` (utløser layout) eller skygger (dyr maling). `will-change` først etter et målt problem. |
+
+**Det researchen IKKE ga:** ingen av kildene oppga millisekunder eller
+easing-kurver. Material 3 sin tokenside lastet bare tittelen. De tallene er
+derfor ikke hentet utenfra — de er husets egne, fra
+`src/styles/tokens/motion.css`, som sto ubrukt på intranettet til nå.
+
+NN/g sin *Intranet Design Annual* ble lest og forkastet som kilde: den
+rapporterer at vinnerne har 21 personer i kjerneteamet og bruker 25 måneder på
+en redesign. Det er tall fra store konsern, og de sier ingenting om et
+oppslagsverk for tre produsenter.
+
+**Browserstatus, desember 2026:** rulledrevne animasjoner er i alle tre
+motorene — Chrome/Edge fra 115, Safari fra 26, og Firefox 159 slo det på som
+standard. Chrome anbefaler å teste `animation-range` i tillegg til
+`animation-timeline`, fordi delvise implementasjoner svarer ja på den første.
+
+### Verdiene er én setning
+
+> Vi er alltid proaktive, godt forberedte og entusiastiske!
+
+Én grammatisk retting mot bestillingen: *godt forberedt* → *godt forberedte*.
+Predikative adjektiv bøyes i tall etter subjektet, og subjektet er «vi». Med
+entall sto det ene leddet i feil form mellom to i flertall.
+
+Sitatet i `rubrikker/kunde.ts` — «Ved å alltid være proaktiv, godt forberedt og
+entusiastisk», tilskrevet Pål — står uendret i entall. Det er et sitat, og
+«ved å være» har en underforstått enkeltperson som subjekt, ikke «vi». Begge
+former er riktige der de står. Det er skrevet ned i `verdier.ts` så ingen
+bruker tid på å «rette» den ene til den andre.
+
+### Fem funn som ble rettet, ikke diskutert
+
+Alle fem ble funnet ved å se på siden eller måle den, ikke ved å lese koden.
+
+1. **Tilbakelenken på en oppslagsside løy.** Den sa «Alle rubrikker» og gikk
+   til forsiden. Forsiden er fasene. Nå: «Alle oppslag» → `/oppslag`.
+2. **«Rubrikk» var husets interne ord.** Alt annet sier «oppslag». Ordet er
+   luket ut av 404-siden og bunnteksten også.
+3. **404-siden sa «Denne rubrikken finnes ikke»** om enhver ukjent adresse,
+   også `/dokument/feilstavet`. Den sier «Denne siden» nå, og har to utganger
+   i stedet for én.
+4. **Utkastmerket strøk AA med 4,44.** Merket la `--varsel-flate` oppå
+   varselboksen, som allerede har samme tone — altså tonen to ganger. Fyllet
+   er fjernet og erstattet med en ring. Da kan den ikke stables.
+5. **Hjelpeteksten i dokumentskjemaet strøk AA med 4,28.** `blekk-svak` på
+   `bg-dempet`, nøyaktig den kombinasjonen globals.css sier aldri skal
+   forekomme. Teksten er flyttet til `blekk-dempet`, som virker på alle tre
+   flatene.
+
+Funn 4 og 5 kom fra axe. Siden kjører nå null brudd på WCAG 2.2 AA over
+tretten adresser i to bredder, innlogging inkludert.
+
+### Fasestien
+
+Fasesiden sa «Fase 2 av 4» med bokstaver. Nå står det fire segmenter der ett
+er fylt, og alle fire er lenker. Den gjør tre ting setningen ikke gjorde: den
+viser hvilke fire det er, den er navigasjon fra toppen i stedet for bare
+forrige/neste nederst, og den sier at rekkefølgen er en rekkefølge.
+
+To ting ble rettet etter at den var sett på i nettleseren:
+
+- **De passerte segmentene var nesten svarte** (`kant-sterk`) og veide tyngre
+  enn det oransje gjeldende. Blikket gikk til feil fase. Nå: oransje i 30 %.
+- **På 390 px rant navnene sammen.** Fire navn får ikke plass på én linje på
+  en telefon. Der står bare tallet; navnet ligger som `sr-only`, og
+  overskriften rett under sier hva fasen heter.
+
+### Bevegelse: tre ting lagt til, én tatt bort igjen
+
+Lagt til, og alle tre svarer på noe:
+
+- **Kvittering på kopiknappen.** En hake som skaleres inn. NN/g bruker
+  nøyaktig dette som eksempel: en handling hvis eneste kvittering er en liten
+  tekstendring, er en kvittering man går glipp av. Knappen hadde dessuten en
+  feiltilstand som ikke sa noe — nektet nettleseren utklippstavlen, skjedde
+  det ingenting. Nå står det «Marker og kopier selv».
+- **Innzooming på faseradens bilde** (4 %, samme som kortene på `/oppslag`).
+  Metaforen for å gå dypere inn i et hierarki, som er nøyaktig hva raden gjør.
+- **Blaknapper på arbeidsveggen.** Raden hadde skjult rullefelt. Touch,
+  styreflate og tastatur kunne bla; **mus med hjul kunne ikke i det hele
+  tatt** — hjulet ruller siden. Masken sa at raden fortsatte, uten å si
+  hvordan. En affordanse uten handling.
+
+Tatt bort igjen: **`.rad-inn`**, som tonet inn et element ved rulling. Den ble
+satt på de fire faseradene og fjernet samme runde. Regelen bruker
+`animation-fill-mode: both`, så raden er usynlig til tidslinjen når området —
+og de fire radene ER navigasjonen. I et fullsides skjermbilde sto det et tomt
+felt der fasene skulle vært. Gevinsten var dekorativ, nedsiden var at sidens
+viktigste element kan være borte. Regelen er slettet, ikke kommentert ut.
+
+Husets egne tidsverdier er dessuten koblet inn: Tailwinds standard på 150 ms
+er byttet mot `--duration-fast` og `--ease-standard` fra `tokens/motion.css`.
+Den filen nullstiller varighetene under `prefers-reduced-motion: reduce`, så
+hver eneste overgang på siden står stille av seg selv. Verifisert i nettleser:
+`--duration-fast` måler 0s, lesestripen er `display: none`, og ingenting er
+usynlig.
+
+### Støyen som ble fjernet: én etikett i stedet for tjueni
+
+Oppskriften på versaletiketten — `font-sans`, liten grad, versaler, sporing —
+sto skrevet ut **29 ganger i 17 filer**. Fem ganger i fasesiden alene. Og de
+hadde allerede drevet fra hverandre: ni i én grad, tre i en annen, to med feil
+vekt, fire med håndplukkede hex-verdier.
+
+Nå finnes den i `Merkelapp.tsx`, i to navngitte familier med en skrevet regel
+for når hver brukes:
+
+- `ramme` (0,12em, semifet) navngir en **seksjon** — hvor du er i dokumentet
+- `tekst` (0,08em, halvfet) navngir noe **inne i løpende tekst** —
+  oppsummeringen, et eksempel, kildelisten
+
+Fire filer får bruke oppskriften direkte, og hver har en grunn i filen:
+`Merkelapp.tsx` (den ER oppskriften), `Fasesti.tsx` (etiketten skifter farge
+med `group-hover`), `Ark.tsx` (utskrift måler i punkter) og `Logo.tsx`
+(ordmerket). `tests/merkelapp.test.ts` leser kildekoden og feiler hvis
+oppskriften dukker opp et femte sted. Testen er verifisert i begge retninger.
+
+Samme runde: **ukesnotatet brukte en annen mørk flate enn kundeblokken** —
+blekksvart `--surface-inverse` mot kundeblokkens varme brune — pluss fire
+håndplukkede hex-verdier som var omtrentlige utgaver av tokens som allerede
+fantes. Det er nå husets ene mørke flate med husets parregler. To ulike mørke
+språk på én side er det ingen regel som tillater.
+
+### Hva som fortsatt mangler, og hvem som eier det
+
+Ingen av disse kan fylles uten Magne eller Pål. De er ikke tekniske hull.
+
+| Hull | Eier |
+|---|---|
+| Første ukesnotat (`UKESNOTAT` er `null`) | Magne |
+| Første oppskrift (`OPPSKRIFTER` er `[]`) | Magne |
+| Standarden for alle fem fasene er tom | Magne, i månedstimene |
+| 4 prompter er utkast | Magne |
+| 17 av 19 oppslag er fagutkast | Magne |

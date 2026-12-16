@@ -6,10 +6,16 @@ import { Container } from "@/components/Container";
 import { Godkjentbanner } from "@/components/Godkjenning";
 import { Innhold, Kildeliste } from "@/components/Innhold";
 import { Lesesporing } from "@/components/Lesesporing";
+import { Merkelapp } from "@/components/Merkelapp";
 import { Oppsummering } from "@/components/Oppsummering";
 import { Rubrikkort } from "@/components/Rubrikkort";
 import { finnKategori } from "@/content/kategorier";
-import { RUBRIKKER, finnRubrikk, rubrikkerIKategori } from "@/content/rubrikker";
+import {
+  RUBRIKKER,
+  finnRubrikk,
+  rubrikkerIKategori,
+} from "@/content/rubrikker";
+import { fasenTil } from "@/lib/fase";
 import { lesetilstander } from "@/lib/lesing";
 import { lestAvBrukeren } from "@/lib/lesing-server";
 import { krevBruker } from "@/lib/tilgang";
@@ -46,6 +52,7 @@ export default async function Rubrikkside({ params }: Props) {
 
   const lest = await lestAvBrukeren();
   const kategori = finnKategori(rubrikk.kategori);
+  const fase = fasenTil(rubrikk.kategori);
   const beslektede = rubrikkerIKategori(rubrikk.kategori)
     .filter((r) => r.slug !== rubrikk.slug)
     .slice(0, 4);
@@ -72,12 +79,24 @@ export default async function Rubrikkside({ params }: Props) {
           TILBAKELENKE OG IKKE BRØDSMULER. Hierarkiet er to nivåer dypt. En
           brødsmulesti for to nivåer er en komponent som sier «denne siden
           er komplisert» om en side som ikke er det.
+
+          ── LENKEN HOLDT IKKE DET DEN LOVTE (rettet 16.12.2026) ────────────
+
+          Den sa «Alle rubrikker» og gikk til «/», altså forsiden. Forsiden
+          er fasene — den er ikke alle oppslagene. Lista ligger på /oppslag.
+
+          To feil i én lenke, og begge er av den typen Nielsen Norman kaller
+          brutt informasjonslukt: en etikett som lover noe den ikke leverer,
+          koster tillit hos den som trykket. Og «rubrikk» var husets interne
+          ord. Alt annet på siden — katalogen, fasesidene, søket — sier
+          «oppslag». Ett sted som sier noe annet, er ett sted leseren må
+          regne ut at det betyr det samme.
         */}
         <Link
-          href="/"
+          href="/oppslag"
           className="inline-flex items-center gap-2 rounded-interaktiv text-[0.9375rem] text-blekk-dempet transition-colors hover:text-blekk motion-reduce:transition-none"
         >
-          <span aria-hidden>←</span> Alle rubrikker
+          <span aria-hidden>←</span> Alle oppslag
         </Link>
 
         {/*
@@ -106,7 +125,29 @@ export default async function Rubrikkside({ params }: Props) {
         */}
         <article className="mt-7 lg:grid lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-start lg:gap-10">
           <header className="min-w-0 lg:col-start-1">
-            <p className="flex flex-wrap items-center gap-x-3 gap-y-2 font-sans text-xs font-medium tracking-[0.08em] text-blekk-dempet uppercase">
+            {/*
+              ── FASEN STÅR IKKE HER, OG DET ER PRØVD ───────────────────────
+
+              Fasen ble lagt inn i denne linjen 16.12.2026 som
+              «02 Planleggingsfasen / Planlegging». Den ble tatt ut igjen i
+              samme runde, så snart linjen ble sett på i nettleseren.
+
+              Kategorinavnene ER fasenavnene med «-fasen» bak: tre av åtte
+              kategorier ga «Planleggingsfasen / Planlegging»,
+              «Opptaksfasen / Opptak», «Publiseringsfasen / Publisering».
+              To nesten like ord med en skråstrek mellom leses ikke som en
+              sti. Det leses som en feil.
+
+              Behovet var ekte — den som kommer fra søket har ingen fase å
+              huske, og sto uten vei inn til den. Det er løst der det gjør
+              mest nytte uansett: nederst, etter teksten, der spørsmålet
+              ikke er «hvor er jeg» men «hvor går jeg nå».
+            */}
+            <Merkelapp
+              familie="tekst"
+              tone="dempet"
+              className="flex flex-wrap items-center gap-x-3 gap-y-2"
+            >
               {kategori.nr ? (
                 <span aria-hidden className="tabular-nums text-aksent-tekst">
                   {String(kategori.nr).padStart(2, "0")}
@@ -115,7 +156,7 @@ export default async function Rubrikkside({ params }: Props) {
                 <span aria-hidden className="size-1.5 rounded-full bg-aksent" />
               )}
               {kategori.navn}
-            </p>
+            </Merkelapp>
 
             <h1 className="display mt-4 text-[2.25rem] leading-[1.02] tracking-[-0.03em] text-pretty text-blekk sm:text-[3rem]">
               {rubrikk.tittel}
@@ -185,17 +226,46 @@ export default async function Rubrikkside({ params }: Props) {
           </div>
         </article>
 
+        {/*
+          ── VEIEN VIDERE ───────────────────────────────────────────────────
+
+          Lagt til 16.12.2026. Her sluttet siden med beslektede kort, eller
+          med ingenting hvis kategorien bare hadde ett oppslag. Den som kom
+          fra søket — og det er den vanligste veien hit, fordi søket går på
+          tvers av alt — hadde da bare toppfeltet og nettleserens tilbakepil.
+
+          Fasen er det riktige neste steget, ikke forsiden: har du lest om
+          shotlisten, er det resten av planleggingen du trenger, ikke hele
+          huset. Lenken står ETTER teksten, fordi det er der spørsmålet
+          oppstår.
+
+          Den står utenfor <article> med vilje. Dette er navigasjon ut av
+          teksten, ikke en del av den.
+        */}
+        {fase && (
+          <nav aria-label="Videre" className="mt-14 border-t border-kant pt-6">
+            <Link
+              href={`/fase/${fase.id}`}
+              className="group inline-flex max-w-full flex-wrap items-baseline gap-x-3 gap-y-1 rounded-interaktiv focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-aksent"
+            >
+              <Merkelapp som="span" grad="liten" tone="svak">
+                Videre
+              </Merkelapp>
+              <span className="text-[1.125rem] text-blekk transition-colors group-hover:text-aksent-tekst motion-reduce:transition-none">
+                Alt om {fase.navn.toLowerCase()} <span aria-hidden>&rarr;</span>
+              </span>
+            </Link>
+          </nav>
+        )}
+
         {beslektede.length > 0 && (
           <section
             aria-labelledby="beslektet"
             className="mt-20 border-t border-kant-regel pt-10"
           >
-            <h2
-              id="beslektet"
-              className="font-sans text-xs font-medium tracking-[0.08em] text-blekk-dempet uppercase"
-            >
+            <Merkelapp som="h2" id="beslektet" familie="tekst" tone="dempet">
               Mer fra {kategori.navn.toLowerCase()}
-            </h2>
+            </Merkelapp>
             <div className="mt-6 grid gap-4 [grid-template-columns:repeat(auto-fill,minmax(17rem,1fr))]">
               {beslektede.map((r) => (
                 <Rubrikkort

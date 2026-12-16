@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+
+import { Merkelapp } from "@/components/Merkelapp";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import type { Fase } from "@/content/maltype";
@@ -226,12 +228,12 @@ export function Malvelger({
 
           return (
             <section key={fase}>
-              <h2 className="font-sans text-xs font-medium tracking-[0.12em] text-blekk-dempet uppercase">
+              <Merkelapp som="h2" tone="dempet">
                 {fase}
                 <span className="ml-2 tabular-nums text-blekk-svak">
                   {iFasen.length}
                 </span>
-              </h2>
+              </Merkelapp>
 
               {/*
                 Fasen er et panel, og radene ligger inni med hårstrek

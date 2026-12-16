@@ -1,4 +1,6 @@
 import { norskDato } from "@/lib/datoformat";
+
+import { Merkelapp } from "@/components/Merkelapp";
 import type { Standard } from "@/content/standarder";
 
 /**
@@ -32,9 +34,7 @@ export function Standarden({
   return (
     <section className="mt-12">
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-        <h2 className="font-sans text-[0.75rem] font-semibold tracking-[0.12em] text-blekk uppercase">
-          Standarden
-        </h2>
+        <Merkelapp som="h2">Standarden</Merkelapp>
         {skrevet && standard.vedtatt && standard.eier && (
           <p className="font-sans text-[0.75rem] text-blekk-svak">
             Vedtatt {norskDato(standard.vedtatt)} · {standard.eier}
@@ -64,9 +64,9 @@ export function Standarden({
           </p>
 
           <div className="mt-6 border-t border-kant pt-5">
-            <p className="font-sans text-[0.6875rem] font-semibold tracking-[0.12em] text-blekk-svak uppercase">
+            <Merkelapp grad="liten" tone="svak">
               Utkast — eksempler, ikke vedtak
-            </p>
+            </Merkelapp>
 
             <ul className="mt-4 flex flex-col gap-4">
               {standard.utkast.map((u) => (

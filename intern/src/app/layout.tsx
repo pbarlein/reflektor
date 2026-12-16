@@ -68,8 +68,25 @@ export default function RotLayout({
      * riktigere stemme på `nb`.
      */
     <html lang="nb">
+      {/*
+        ── BUNNTEKSTEN SKAL LIGGE I BUNNEN, OGSÅ PÅ EN KORT SIDE ─────────────
+
+        Lagt til 16.12.2026. På 404-siden og innloggingssiden sto
+        bunnteksten midt på skjermen med en tom beigeflate under seg, fordi
+        innholdet ikke var høyt nok til å dytte den ned. Det ser ut som at
+        siden ikke er ferdig lastet.
+
+        `min-h-dvh` og ikke `min-h-screen`: på mobil endrer `100vh` seg ikke
+        når adresselinjen skjules, så en side satt i `vh` blir høyere enn
+        skjermen og får en rullestripe det ikke er noe innhold i.
+
+        `flex-1` på <main> og ikke `justify-between`: med det siste ville
+        avstanden mellom topp og bunn blitt fordelt, og innholdet hadde
+        flyttet seg nedover på korte sider. Nå vokser hovedfeltet, og
+        innholdet begynner der det alltid gjør.
+      */}
       <body
-        className={`${poppins.variable} ${displaySerif.variable} font-sans`}
+        className={`${poppins.variable} ${displaySerif.variable} flex min-h-dvh flex-col font-sans`}
       >
         {/*
           HOPPELENKEN ER FØRSTE ELEMENT. WCAG 2.4.1 Bypass Blocks (nivå A)
@@ -89,7 +106,7 @@ export default function RotLayout({
         <Toppfelt />
         {/* tabIndex=-1 slik at hoppelenken faktisk FLYTTER fokus hit og ikke
             bare ruller. Uten den blir neste Tab stående i toppfeltet. */}
-        <main id="hovedinnhold" tabIndex={-1}>
+        <main id="hovedinnhold" tabIndex={-1} className="flex-1">
           {children}
         </main>
         <Bunnfelt />

@@ -1,4 +1,5 @@
 import { Eksempelrad } from "@/components/Eksempel";
+import { Merkelapp } from "@/components/Merkelapp";
 import { Figur } from "@/components/Figur";
 import type { Blokk, Eksempeldata, Kilde } from "@/content/rubrikktype";
 
@@ -112,9 +113,9 @@ function Enkeltblokk({ blokk }: { blokk: Blokk }) {
     case "sjekkliste":
       return (
         <div className="max-w-[52rem] rounded-flate border border-kant bg-kort px-5 py-5 sm:px-6">
-          <p className="font-sans text-xs font-medium tracking-[0.08em] text-blekk-dempet uppercase">
+          <Merkelapp familie="tekst" tone="dempet">
             {blokk.tittel ?? "Sjekkliste"}
-          </p>
+          </Merkelapp>
           {/*
             EKTE AVKRYSSINGSBOKSER, uten at tilstanden lagres.
 
@@ -267,12 +268,9 @@ export function Kildeliste({ kilder }: { kilder: readonly Kilde[] }) {
       aria-labelledby="kilder"
       className="mt-14 border-t border-kant pt-8"
     >
-      <h2
-        id="kilder"
-        className="font-sans text-xs font-medium tracking-[0.08em] text-blekk-dempet uppercase"
-      >
+      <Merkelapp som="h2" id="kilder" familie="tekst" tone="dempet">
         Kilder
-      </h2>
+      </Merkelapp>
       <ul className="mt-4 flex max-w-[52rem] flex-col gap-3">
         {kilder.map((k) => (
           <li key={k.url} className="text-[0.9375rem] leading-relaxed">

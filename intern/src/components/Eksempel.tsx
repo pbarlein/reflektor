@@ -1,4 +1,5 @@
 import type { Eksempeldata } from "@/content/rubrikktype";
+import { Merkelapp } from "@/components/Merkelapp";
 
 /**
  * Eksempler fra virkeligheten, innebygd fra Instagram.
@@ -119,9 +120,9 @@ function Eksempel({
 
   const hvem = (
     <div className="border-b border-kant bg-dempet px-4 py-3">
-      <p className="font-sans text-[0.6875rem] font-medium tracking-[0.08em] text-blekk-dempet uppercase">
+      <Merkelapp familie="tekst" grad="liten" tone="dempet">
         Fra en av verdens beste
-      </p>
+      </Merkelapp>
       <p className="mt-1.5 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
         <a
           href={`https://www.instagram.com/${data.konto}/`}
@@ -151,9 +152,9 @@ function Eksempel({
   }
   const seEtter = (
     <div className="flex-1 border-b border-kant px-4 py-3.5">
-      <p className="font-sans text-[0.6875rem] font-medium tracking-[0.08em] text-blekk-dempet uppercase">
+      <Merkelapp familie="tekst" grad="liten" tone="dempet">
         Se etter
-      </p>
+      </Merkelapp>
       <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-pretty text-blekk">
         {data.seEtter}
       </p>

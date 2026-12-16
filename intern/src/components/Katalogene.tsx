@@ -1,5 +1,7 @@
 import Link from "next/link";
 
+import { Merkelapp } from "@/components/Merkelapp";
+
 import { OPPSKRIFTER } from "@/content/oppskrifter";
 import { PROMPTER } from "@/content/prompter";
 import { RUBRIKKER } from "@/content/rubrikker";
@@ -54,9 +56,7 @@ export function Katalogene() {
 
   return (
     <section>
-      <h2 className="font-sans text-[0.75rem] font-semibold tracking-[0.12em] text-blekk uppercase">
-        Hele listene
-      </h2>
+      <Merkelapp som="h2">Hele listene</Merkelapp>
       <ul className="mt-4 grid gap-3 sm:grid-cols-3">
         {KATALOGER.map((k) => (
           <li key={k.navn}>

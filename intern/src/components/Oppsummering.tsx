@@ -1,4 +1,5 @@
 import type { Punkt } from "@/content/rubrikktype";
+import { Merkelapp } from "@/components/Merkelapp";
 
 /**
  * Punktoppsummeringen øverst i hver tekst.
@@ -34,9 +35,9 @@ export function Oppsummering({ punkter }: { punkter: readonly Punkt[] }) {
       aria-label="Innhold i denne teksten"
       className="rounded-flate border border-kant bg-kort px-5 py-5 sm:px-6"
     >
-      <p className="font-sans text-xs font-medium tracking-[0.08em] text-blekk-dempet uppercase">
+      <Merkelapp familie="tekst" tone="dempet">
         Kort fortalt
-      </p>
+      </Merkelapp>
       <ol className="mt-4 flex flex-col">
         {punkter.map((p, i) => (
           <li key={p.anker} className="border-b border-kant last:border-b-0">

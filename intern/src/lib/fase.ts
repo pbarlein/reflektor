@@ -1,4 +1,5 @@
-import type { Fase } from "@/content/faser";
+import { ALLE_SPOR, type Fase } from "@/content/faser";
+import type { KategoriId } from "@/content/kategorier";
 import { MALER } from "@/content/maler";
 import { OPPSKRIFTER } from "@/content/oppskrifter";
 import { PROMPTER } from "@/content/prompter";
@@ -50,4 +51,29 @@ export function faseinnhold(fase: Fase): Faseinnhold {
     oppskrifter: OPPSKRIFTER.filter((o) => o.spor === fase.id),
     oppslag: rubrikker.toSorted((a, b) => b.prioritet - a.prioritet),
   };
+}
+
+/**
+ * Hvilken fase en kategori hører til.
+ *
+ * ── HVORFOR DEN TRENGS ────────────────────────────────────────────────────
+ *
+ * Et oppslag visste hvilken KATEGORI det lå i, men ikke hvilken FASE
+ * kategorien hører til. På en side som er bygget rundt fire faser var det
+ * et hull: man kunne komme fra «Opptak» til et oppslag, lese det, og så
+ * ikke ha noen vei tilbake til fasen man kom fra — bare til forsiden.
+ *
+ * Oppslaget er dessuten det stedet man oftest lander fra søket, og da har
+ * man ingen fase å huske. «Dette hører til Opptak» er svaret på et
+ * spørsmål leseren faktisk har.
+ *
+ * ── TOTALITETEN ER ALLEREDE TESTET ────────────────────────────────────────
+ *
+ * `tests/faser.test.ts` krever at hver kategori hører til nøyaktig én fase.
+ * Funksjonen kan derfor returnere `undefined` uten at det i praksis skjer —
+ * typen sier det likevel, fordi en `!` her ville vært en påstand som bare
+ * holder så lenge den testen står.
+ */
+export function fasenTil(kategori: KategoriId): Fase | undefined {
+  return ALLE_SPOR.find((f) => f.kategorier.includes(kategori));
 }

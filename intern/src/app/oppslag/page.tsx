@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { Container } from "@/components/Container";
 import { Medieflate } from "@/components/Medieflate";
+import { Merkelapp } from "@/components/Merkelapp";
 import { BOLKER, type Bolk } from "@/content/kategorier";
 import { kategorierMedInnhold } from "@/content/rubrikker";
 import { lesetid } from "@/lib/lesetid";
@@ -60,9 +61,7 @@ export default async function Oppslag() {
             return (
               <div key={bolk}>
                 <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
-                  <h2 className="font-sans text-[0.75rem] font-semibold tracking-[0.12em] text-blekk uppercase">
-                    {b.navn}
-                  </h2>
+                  <Merkelapp som="h2">{b.navn}</Merkelapp>
                   <p className="text-[0.875rem] text-blekk-dempet">
                     {b.ingress}
                   </p>

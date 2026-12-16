@@ -149,7 +149,16 @@ export function Sok({
             `type="search"`. Den tegnes ulikt i hver nettleser, den er
             omtrent 10 px stor, og vi har vår egen rett ved siden av.
           */
-          className="w-full appearance-none rounded-flate border border-kant bg-kort py-4 pr-24 pl-13 text-[1.0625rem] text-blekk shadow-[0_1px_2px_rgba(20,20,20,0.04)] transition-[border-color,box-shadow] placeholder:text-blekk-svak hover:border-kant-sterk focus:border-kant-sterk focus:ring-2 focus:ring-aksent/35 focus:outline-none motion-reduce:transition-none [&::-webkit-search-cancel-button]:hidden"
+          /*
+            SKYGGEN ER FJERNET (16.12.2026). Den var 0 1px 2px på 4 %
+            alfa — altså knapt synlig — men huset har en uttrykkelig regel
+            om at skiller lages med hårstrek og flatebytte, ikke med
+            skygge. Se tokens/elevation.css: gjennomgangen av ni
+            produksjonsstilark som satte regelen. Feltet har allerede både
+            hårstreken og flatebyttet (bg-kort mot bone), og de gjorde hele
+            jobben alene.
+          */
+          className="w-full appearance-none rounded-flate border border-kant bg-kort py-4 pr-24 pl-13 text-[1.0625rem] text-blekk transition-[border-color] placeholder:text-blekk-svak hover:border-kant-sterk focus:border-kant-sterk focus:ring-2 focus:ring-aksent/35 focus:outline-none motion-reduce:transition-none [&::-webkit-search-cancel-button]:hidden"
         />
 
         {/*

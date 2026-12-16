@@ -3,7 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { Container } from "@/components/Container";
+import { Fasesti } from "@/components/Fasesti";
 import { Medieflate } from "@/components/Medieflate";
+import { Merkelapp } from "@/components/Merkelapp";
 import { Standarden } from "@/components/Standarden";
 import { Promptkort } from "@/components/Promptkort";
 import { ALLE_SPOR, FASER, finnFase } from "@/content/faser";
@@ -118,14 +120,25 @@ export default async function Faseside({ params }: Props) {
           `lg:max-w-[22rem]` av samme grunn som på forsiden: containeren er
           88 rem bred, og uten tak blir mediet absurd stort på en 1440-skjerm.
         */}
-        <header className="mt-7 grid gap-7 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:items-center lg:gap-14">
+        {/*
+          ── FASESTIEN STÅR FØRST, OG ETIKETTEN ER BORTE ─────────────────────
+
+          Her sto «Fase 2 av 4» som en versaletikett over overskriften.
+          Stien sier det samme og mer: hvilke fire det er, hvilken vei man
+          går, og den er klikkbar. To ting som sier det samme på samme skjerm
+          er støy, og da er det setningen som skal vike for figuren — ikke
+          omvendt.
+
+          Den står OVER hodet og ikke under, fordi orientering kommer før
+          innhold. På telefon er hodet høyt (bilde pluss tre avsnitt), og en
+          sti under det ville ligget under folden på den siden som trenger
+          den mest.
+        */}
+        <Fasesti naavaerende={f} />
+
+        <header className="mt-8 grid gap-7 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:items-center lg:gap-14">
           <div>
-            <p className="font-sans text-[0.6875rem] font-semibold tracking-[0.12em] text-blekk-svak uppercase">
-              {f.nr
-                ? `Fase ${f.nr} av ${FASER.length}`
-                : "På tvers av alle fire"}
-            </p>
-            <h1 className="mt-2 display text-[clamp(1.875rem,4vw,2.75rem)] tracking-[-0.02em] text-blekk">
+            <h1 className="display text-[clamp(1.875rem,4vw,2.75rem)] tracking-[-0.02em] text-blekk">
               {f.navn}
             </h1>
             <p className="mt-3 max-w-[54ch] text-[1.125rem] leading-snug text-pretty text-blekk">
@@ -164,11 +177,11 @@ export default async function Faseside({ params }: Props) {
         */}
         {maler.length > 0 && (
           <section className="mt-12">
-            <h2 className="font-sans text-[0.75rem] font-semibold tracking-[0.12em] text-blekk uppercase">
+            <Merkelapp som="h2">
               {maler.length === 1
                 ? "Dokumentet du lager her"
                 : "Dokumentene du lager her"}
-            </h2>
+            </Merkelapp>
             <ul className="mt-4">
               {maler.map((m) => (
                 <li key={m.slug} className="border-t border-kant">
@@ -202,9 +215,7 @@ export default async function Faseside({ params }: Props) {
           en fase der ingenting kan automatiseres.
         */}
         <section className="mt-12">
-          <h2 className="font-sans text-[0.75rem] font-semibold tracking-[0.12em] text-blekk uppercase">
-            Det maskinen gjør
-          </h2>
+          <Merkelapp som="h2">Det maskinen gjør</Merkelapp>
           {oppskrifter.length === 0 ? (
             <div className="mt-4 rounded-flate border border-dashed border-kant px-5 py-5">
               <p className="max-w-[62ch] text-[0.9375rem] leading-relaxed text-pretty text-blekk-dempet">
@@ -245,9 +256,7 @@ export default async function Faseside({ params }: Props) {
 
         {prompter.length > 0 && (
           <section className="mt-12">
-            <h2 className="font-sans text-[0.75rem] font-semibold tracking-[0.12em] text-blekk uppercase">
-              Promptene du bruker her
-            </h2>
+            <Merkelapp som="h2">Promptene du bruker her</Merkelapp>
             <ul className="mt-4 flex flex-col gap-5">
               {prompter.map((p) => (
                 <Promptkort key={p.slug} prompt={p} />
@@ -265,9 +274,9 @@ export default async function Faseside({ params }: Props) {
         */}
         {oppslag.length > 0 && (
           <section className="mt-12">
-            <h2 className="font-sans text-[0.75rem] font-semibold tracking-[0.12em] text-blekk uppercase">
+            <Merkelapp som="h2">
               {f.nr ? "Oppslag om fasen" : "Oppslag om kundearbeidet"}
-            </h2>
+            </Merkelapp>
             <ul className="mt-4">
               {oppslag.map((r) => (
                 <li key={r.slug} className="border-t border-kant">

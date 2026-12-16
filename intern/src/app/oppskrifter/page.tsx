@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { Container } from "@/components/Container";
+import { Merkelapp } from "@/components/Merkelapp";
 import { NIVANAVN, OPPSKRIFTER } from "@/content/oppskrifter";
 import { krevBruker } from "@/lib/tilgang";
 
@@ -46,9 +47,9 @@ export default async function Oppskrifter() {
             hva som står for tur, og hvem som bestemmer det.
           */
           <div className="mt-10 rounded-flate border border-dashed border-kant px-6 py-9 sm:px-9">
-            <p className="font-sans text-[0.6875rem] font-semibold tracking-[0.12em] text-aksent-tekst uppercase">
+            <Merkelapp grad="liten" tone="aksent">
               Ingen bygget ennå
-            </p>
+            </Merkelapp>
             <h2 className="mt-3 max-w-[30ch] text-[1.375rem] leading-snug font-medium text-pretty text-blekk">
               Først ut: eksport av flere formater fra Resolve
             </h2>
@@ -80,9 +81,9 @@ export default async function Oppskrifter() {
                       </p>
                     </div>
                     <div className="self-center">
-                      <span className="font-sans text-[0.6875rem] tracking-[0.08em] text-blekk-svak uppercase">
+                      <Merkelapp som="span" grad="liten" tone="svak">
                         {o.verktoy}
-                      </span>
+                      </Merkelapp>
                       <span
                         className={`mt-1.5 block font-sans text-[0.75rem] ${
                           o.niva === "selv"

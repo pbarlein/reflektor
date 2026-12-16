@@ -1,4 +1,6 @@
+import { Blarad } from "@/components/Blarad";
 import { Medieflate } from "@/components/Medieflate";
+import { Merkelapp } from "@/components/Merkelapp";
 import { VEGGEN } from "@/content/vegg";
 
 /**
@@ -23,27 +25,23 @@ import { VEGGEN } from "@/content/vegg";
  * dette: skjult rullefelt med rullingen i behold, scroll-snap per element,
  * og en maske i høyre kant som viser at raden fortsetter.
  *
- * ── TASTATUR: `tabIndex` PÅ SPORET ────────────────────────────────────────
+ * ── SELVE SPORET LIGGER I `Blarad.tsx` ────────────────────────────────────
  *
- * En rulleboks uten synlig rullefelt er uten dette umulig å flytte med
- * piltastene — containeren må kunne få fokus før nettleseren ruller den.
- * Kommentaren i globals.css forutsetter at komponenten gjør det; her er
- * den forutsetningen innfridd.
+ * Flyttet dit 16.12.2026, da raden fikk blaknapper. Grunnen står der: med
+ * skjult rullefelt kunne en musbruker ikke bla i det hele tatt — hjulet
+ * ruller siden, ikke raden. Tastatur, touch og styreflate virket.
  *
- * Den har `role="group"` og et navn, så det er tydelig hva man har havnet
- * i. Hvert enkelt bilde er IKKE i tabrekkefølgen — de er dekorative, og
- * tolv stopp uten handling er en felle, ikke tilgjengelighet.
+ * `Blarad` eier `tabIndex`, `role="group"` og navnet. Hvert enkelt bilde er
+ * IKKE i tabrekkefølgen — de er dekorative, og tolv stopp uten handling er
+ * en felle, ikke tilgjengelighet.
  */
 export function Veggen() {
   return (
     <section aria-labelledby="veggen-tittel">
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-b border-kant-regel pb-3">
-        <h2
-          id="veggen-tittel"
-          className="font-sans text-[0.75rem] font-semibold tracking-[0.12em] text-blekk uppercase"
-        >
+        <Merkelapp som="h2" id="veggen-tittel">
           Spennvidden
-        </h2>
+        </Merkelapp>
         <p className="max-w-[62ch] text-[0.875rem] text-pretty text-blekk-dempet">
           Fabrikkgang, restaurant, spa, butikk, båt, scene. Det finnes ikke ett
           oppsett som dekker alt — derfor står det en fase og et oppslag bak
@@ -51,12 +49,7 @@ export function Veggen() {
         </p>
       </div>
 
-      <div
-        className="rad-spor rad-maske mt-5 flex gap-3 overflow-x-auto pb-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-aksent sm:gap-4"
-        tabIndex={0}
-        role="group"
-        aria-label="Bilder og klipp fra produksjonsdager"
-      >
+      <Blarad className="mt-5" etikett="Bilder og klipp fra produksjonsdager">
         {VEGGEN.map((celle) => (
           <div
             key={celle.fil}
@@ -73,10 +66,13 @@ export function Veggen() {
               feilen å gjøre. Motsatt vei ville gitt synlig uskarphet på de
               brede.
             */}
-            <Medieflate medie={celle} sizes="(min-width: 1024px) 30rem, 20rem" />
+            <Medieflate
+              medie={celle}
+              sizes="(min-width: 1024px) 30rem, 20rem"
+            />
           </div>
         ))}
-      </div>
+      </Blarad>
     </section>
   );
 }

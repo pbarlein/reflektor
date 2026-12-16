@@ -115,6 +115,28 @@
   --radius-interaktiv: var(--radius-interaktiv);
   --radius-flate: var(--radius-flate);
   --radius-medie: var(--radius-medie);
+
+  /*
+   * ── TIDEN OG KURVEN KOMMER FRA MERKEVAREN, IKKE FRA TAILWIND ───────────
+   *
+   * Satt 16.12.2026. `transition-colors` uten varighet bruker Tailwinds
+   * egne standarder: 150 ms og cubic-bezier(.4,0,.2,1). Huset har sine egne
+   * i `tokens/motion.css` — 140 ms og cubic-bezier(.2,.6,.2,1) — og de sto
+   * ubrukt mens hver eneste hover på intranettet kjørte Tailwinds.
+   *
+   * Forskjellen på 150 og 140 ms ser ingen. Forskjellen på kurvene gjør man:
+   * husets starter raskere og lander mykere. Men det avgjørende er at
+   * verdiene nå står ETT sted for begge prosjektene. Skal bevegelsen
+   * justeres, justeres den i tokenfilen.
+   *
+   * OG DEN FØLGER MED PÅ REDUSERT BEVEGELSE. `motion.css` setter
+   * --duration-fast til 0 ms under `prefers-reduced-motion: reduce`. Hver
+   * `transition-colors` på siden blir dermed stillestående av seg selv, uten
+   * at noen husker å skrive `motion-reduce:transition-none`. De som allerede
+   * står, er ikke feil — de er bare ikke lenger det eneste som virker.
+   */
+  --default-transition-duration: var(--duration-fast);
+  --default-transition-timing-function: var(--ease-standard);
 }
 
 @layer base {
@@ -202,38 +224,24 @@ html {
 }
 
 /*
- * Kortene hentes inn når de kommer i synsfeltet — ren CSS, ingen
- * IntersectionObserver.
+ * ── HER LÅ `.rad-inn`, OG DEN ER FJERNET 16.12.2026 ───────────────────────
  *
- * HELE REGELEN LIGGER I @supports, og det er det som gjør `both` trygt.
- * Fyllmodusen holder kortet usynlig til tidslinjen når området. Uten
- * gjerdet ville hvert kort ligget usynlig for alltid i Firefox, som har
- * `animation-timeline` bak flagg.
+ * En regel som tonet inn et kort når det kom i synsfeltet, med
+ * `animation-timeline: view()`. Den sto ubrukt fra de vannrette
+ * oppslagsradene ble erstattet av fasene i desember.
  *
- * MERK at et kort under folden derfor er `opacity: 0` til man ruller til
- * det. Det er synlig i et fullside-skjermbilde, som fanger hele dokumentet
- * uten å rulle. Det er en egenskap ved skjermbildet, ikke en feil.
+ * Den ble prøvd på fasradene samme dag som dette ble skrevet, og tatt av
+ * igjen med en gang siden ble sett på. Begrunnelsen står i Fasiten.tsx:
+ * `animation-fill-mode: both` holder elementet usynlig til tidslinjen når
+ * området, og fasradene ER navigasjonen.
+ *
+ * Den er borte og ikke kommentert ut. En utkommentert regel er en regel
+ * noen setter inn igjen uten å lese hvorfor den ble tatt ut. Skal noe
+ * tones inn ved rulling senere, er det kort som IKKE er veien videre —
+ * og da skrives regelen for det, med det gjerdet Chrome anbefaler:
+ * `@supports ((animation-timeline: view()) and (animation-range: 0% 100%))`,
+ * der den andre testen luker ut delvise implementasjoner.
  */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    @keyframes rad-inn {
-      from {
-        opacity: 0;
-        transform: translateY(0.75rem);
-      }
-      to {
-        opacity: 1;
-        transform: none;
-      }
-    }
-
-    .rad-inn {
-      animation: rad-inn linear both;
-      animation-timeline: view();
-      animation-range: entry 4% cover 22%;
-    }
-  }
-}
 
 /*
  * Fokusmarkeringen står ULAGET MED VILJE. Den skal vinne over alt annet —
@@ -306,8 +314,6 @@ html {
     }
   }
 }
-
-
 
 /* ─── UTSKRIFT ──────────────────────────────────────────────────────────────
  *

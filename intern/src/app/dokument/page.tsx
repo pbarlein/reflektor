@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { Container } from "@/components/Container";
+import { Merkelapp } from "@/components/Merkelapp";
 import { Malvelger, type Malrad } from "@/components/Malvelger";
 import { MALER } from "@/content/maler";
 import { FASER } from "@/content/maltype";
@@ -73,9 +74,7 @@ export default async function Dokumenter() {
         */}
         <div className="max-w-[58rem]">
           <Malvelger maler={rader} faser={FASER}>
-            <p className="font-sans text-xs font-medium tracking-[0.12em] text-aksent-tekst uppercase">
-              Lag dokument
-            </p>
+            <Merkelapp tone="aksent">Lag dokument</Merkelapp>
             <h1 className="mt-2.5 text-[clamp(1.75rem,3.4vw,2.5rem)] tracking-[-0.02em]">
               Velg mal
             </h1>

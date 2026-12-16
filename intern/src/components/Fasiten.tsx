@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { Medieflate } from "@/components/Medieflate";
+import { Merkelapp } from "@/components/Merkelapp";
 import { FASER, type Fase } from "@/content/faser";
 import { faseinnhold } from "@/lib/fase";
 
@@ -60,12 +61,9 @@ export function Fasiten() {
   return (
     <section aria-labelledby="fasiten-tittel">
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-b border-kant-regel pb-3">
-        <h2
-          id="fasiten-tittel"
-          className="font-sans text-[0.75rem] font-semibold tracking-[0.12em] text-blekk uppercase"
-        >
+        <Merkelapp som="h2" id="fasiten-tittel">
           Slik jobber vi
-        </h2>
+        </Merkelapp>
         <p className="text-[0.875rem] text-blekk-dempet">
           Fire faser, i den rekkefølgen de skjer.
         </p>
@@ -120,6 +118,29 @@ export function Faserad({
   ].filter(Boolean) as string[];
 
   return (
+    /*
+      INGEN AVDEKKING PÅ DISSE RADENE — PRØVD OG FORKASTET 16.12.2026.
+
+      `.rad-inn` lå i globals.css og tonet inn et element når det kom i
+      synsfeltet. Den ble satt på her, fordi fire rader som kommer inn én
+      etter én sier det samme som nummeret gjør: at dette skjer i en orden.
+
+      Den ble tatt av igjen så snart siden ble sett på. Regelen bruker
+      `animation-fill-mode: both`, så raden er `opacity: 0` HELT TIL
+      tidslinjen når området sitt — og disse fire radene er hele
+      navigasjonen på siden. I et fullsides skjermbilde sto det et tomt felt
+      der de fire fasene skulle vært.
+
+      Det kan forsvares som en egenskap ved skjermbildet. Det som ikke kan
+      forsvares, er innsatsen: gevinsten er dekorativ, og nedsiden er at
+      sidens viktigste element kan være usynlig. Et oppslagsverk man åpner
+      midt i en arbeidsdag, skal vise innholdet sitt uten å måtte rulles
+      først.
+
+      Bevegelsen på denne siden er derfor bare den som svarer på noe:
+      flatebyttet og innzoomingen under, kvitteringen på kopiknappen, og
+      lesestripen på en lang tekst.
+    */
     <li className="border-b border-kant">
       <Link
         href={`/fase/${fase.id}`}
@@ -148,11 +169,26 @@ export function Faserad({
           teksten i stedet for under nummeret.
         */}
         <div className="relative col-start-2 aspect-[16/7] w-full overflow-hidden rounded-interaktiv bg-dempet sm:col-start-auto sm:aspect-[4/3] lg:rounded-flate">
-          <Medieflate
-            medie={fase.medie}
-            prioritert={prioritert}
-            sizes="(min-width: 1024px) 13rem, (min-width: 640px) 9rem, 92vw"
-          />
+          {/*
+            BILDET SKALERES SVAKT PÅ HOVER — 4 %, samme verdi som kortene
+            på /oppslag, så raden og kortet oppfører seg likt.
+
+            Det er ikke pynt: Nielsen Norman beskriver innzooming som
+            metaforen for å gå DYPERE inn i et hierarki, og det er presis
+            hva raden gjør. Sammen med flatebyttet sier den at raden er en
+            dør og ikke en overskrift.
+
+            `transform` alene, og laget skalerer INNI rammen — rammen selv
+            står stille. Skalerte vi rammen, ville radens høyde endret seg
+            og dratt hele siden med seg.
+          */}
+          <div className="absolute inset-0 transition-transform duration-[var(--duration-slow)] group-hover:scale-[1.04] motion-reduce:transform-none motion-reduce:transition-none">
+            <Medieflate
+              medie={fase.medie}
+              prioritert={prioritert}
+              sizes="(min-width: 1024px) 13rem, (min-width: 640px) 9rem, 92vw"
+            />
+          </div>
         </div>
 
         <div className="col-start-2 sm:col-start-auto">

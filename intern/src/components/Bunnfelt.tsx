@@ -39,7 +39,7 @@ export async function Bunnfelt() {
           ) : (
             <>
               <span className="font-medium text-varsel">{utkast}</span> av{" "}
-              {RUBRIKKER.length} rubrikker er fagutkast som må kvalitetssikres.
+              {RUBRIKKER.length} oppslag er fagutkast som må kvalitetssikres.
             </>
           )}
         </p>

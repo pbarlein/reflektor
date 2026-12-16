@@ -174,7 +174,14 @@ export function Arkramme({
   return (
     <div
       ref={boksRef}
-      className="overflow-hidden rounded-flate border border-kant bg-white shadow-[0_1px_3px_rgba(28,19,16,0.08)]"
+      /*
+        SKYGGEN STÅR HER, OG BARE HER. Resten av siden lager skiller med
+        hårstrek og flatebytte — se tokens/elevation.css. Dette er unntaket
+        fordi skyggen ikke er grensesnittshierarki: den sier at flaten er et
+        ARK. Verdien er husets egen `--shadow-sm` og ikke en håndplukket
+        hex, så den følger tokenfilen hvis den endres.
+      */
+      className="overflow-hidden rounded-flate border border-kant bg-white shadow-[var(--shadow-sm)]"
       style={{ height: HOYDE * skala }}
     >
       <iframe

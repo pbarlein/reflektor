@@ -1,4 +1,5 @@
 import { Klipp } from "@/components/Klipp";
+import { Merkelapp } from "@/components/Merkelapp";
 import { MALER } from "@/content/maler";
 import { OPPSKRIFTER } from "@/content/oppskrifter";
 import { PROMPTER } from "@/content/prompter";
@@ -82,10 +83,9 @@ export function Forsidehode() {
       className="grid items-center gap-8 py-10 sm:py-12 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-16 lg:py-14"
     >
       <div>
-        <p className="flex items-center gap-2.5 font-sans text-[0.75rem] font-semibold tracking-[0.12em] text-blekk-dempet uppercase">
-          <span aria-hidden className="block size-1.5 rounded-full bg-aksent" />
+        <Merkelapp tone="dempet" prikk>
           Internt oppslagsverk
-        </p>
+        </Merkelapp>
 
         {/*
           KURSIVEN PÅ ETT ORD er salgssidens egen figur — «nesten på

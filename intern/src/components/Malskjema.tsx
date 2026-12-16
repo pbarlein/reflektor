@@ -4,6 +4,7 @@ import { useMemo, useRef, useState } from "react";
 
 import { Arbeid } from "@/components/Arbeid";
 import { Beskjed } from "@/components/Beskjed";
+import { Merkelapp } from "@/components/Merkelapp";
 import { Grunnlag } from "@/components/Grunnlag";
 import { Arkramme, type Arkhandtak } from "@/components/Arkramme";
 import { deleneI, type Ark as ArkData, type Svar } from "@/content/arktype";
@@ -54,7 +55,20 @@ function standardverdier(mal: Mal): Verdier {
 
 const ETIKETT =
   "block font-sans text-[0.8125rem] font-medium tracking-[0.02em] text-blekk";
-const HJELP = "mt-1 block text-[0.8125rem] leading-snug text-blekk-svak";
+/*
+  HJELPETEKSTEN ER `blekk-dempet` OG IKKE `blekk-svak`, og det er en
+  tilgjengelighetsregel og ikke smak.
+
+  Den sto i `blekk-svak` (#7A6A60). Flere av feltene den hører til ligger i
+  grunnlagsboksen, som har `bg-dempet` (#EFE9E0), og den kombinasjonen gir
+  4,28 — under AA. Regelen står skrevet i globals.css: «svak» skal ALDRI
+  stå på den dempede flaten. Den ble brutt her, og axe fant det.
+
+  Å gjøre boksen lysere ville løst symptomet på ett sted og latt regelen stå
+  brutt neste gang noen legger et felt i en dempet boks. `blekk-dempet`
+  (#6A5A50) virker overalt: 5,99 på bone, 5,45 på dempet, 6,58 på hvitt.
+*/
+const HJELP = "mt-1 block text-[0.8125rem] leading-snug text-blekk-dempet";
 const INPUT =
   "mt-2.5 block w-full rounded-interaktiv border border-kant bg-kort px-3.5 py-2.5 text-[0.9375rem] text-blekk transition-colors placeholder:text-blekk-svak focus:border-kant-sterk focus:outline-2 focus:outline-offset-1 focus:outline-aksent motion-reduce:transition-none";
 
@@ -688,9 +702,10 @@ export function Malskjema({ mal }: { mal: Mal }) {
         {viserFelter && grunnlagsfelt.length > 0 && (
           <div className="flex flex-col gap-4 rounded-flate border border-kant bg-dempet px-4 py-4">
             <div>
-              <h3 className="font-sans text-[0.75rem] font-medium tracking-[0.1em] text-blekk-svak uppercase">
+              {/* Samme regel som HJELP over: dette står på `bg-dempet`. */}
+              <Merkelapp som="h3" familie="tekst" tone="dempet">
                 Hva Claude skal undersøke
-              </h3>
+              </Merkelapp>
               <p className="mt-1.5 max-w-[60ch] text-[0.875rem] leading-relaxed text-pretty text-blekk-dempet">
                 Frivillig, og det er her dokumentet blir godt. Med
                 Instagram-kontoene henter Claude hva kunden og konkurrentene
