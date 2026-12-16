@@ -83,6 +83,32 @@
   --color-kant-regel: var(--border-rule);
   --color-kant-sterk: var(--border-strong);
 
+  /*
+   * DEN MØRKE FLATEN — kapittelskille, ikke dekor.
+   *
+   * Verdiene bor i overstyringer.css og er målt der. De løftes inn som
+   * Tailwind-tokens her av én grunn: uten dem skrives de som løse
+   * `bg-[var(--surface-dyp)]` på hvert brukssted, og da følger ikke
+   * parreglene med. Og parreglene er det som betyr noe:
+   *
+   *   bg-dyp  skal ha  text-pa-dyp (#F5F0E8), ikke ren hvit — ren hvit på
+   *           varm brun leser kaldt og bryter paletten
+   *   dempet tekst der er text-pa-dyp-dempet (#C9BDB5)
+   *   AKSENT DER ER aksent-pa-dyp (#F0704F). Merkevareoransjen #DE4826 gir
+   *           3,92 mot #2E1C14 og STRYKER. Dette er den vanligste feilen
+   *           å gjøre på en mørk flate: å bruke merkefargen fordi den er
+   *           merkefargen.
+   *   streker er kant-pa-dyp (#573C31)
+   *
+   * KADENSEN: én til to ganger på en lang side, aldri annenhver seksjon.
+   * En side som veksler hele veien mister virkningen av bruddet.
+   */
+  --color-dyp: var(--surface-dyp);
+  --color-pa-dyp: var(--text-on-dyp);
+  --color-pa-dyp-dempet: var(--text-on-dyp-muted);
+  --color-aksent-pa-dyp: var(--aksent-pa-dyp);
+  --color-kant-pa-dyp: var(--kant-pa-dyp);
+
   --font-sans: var(--font-poppins), "Helvetica Neue", Arial, sans-serif;
   --font-display: var(--font-display-serif), Georgia, "Times New Roman", serif;
 

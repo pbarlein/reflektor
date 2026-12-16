@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { Container } from "@/components/Container";
+import { Medieflate } from "@/components/Medieflate";
 import { Standarden } from "@/components/Standarden";
 import { Promptkort } from "@/components/Promptkort";
 import { ALLE_SPOR, FASER, finnFase } from "@/content/faser";
@@ -102,19 +103,46 @@ export default async function Faseside({ params }: Props) {
           <span aria-hidden>←</span> Tilbake
         </Link>
 
-        <header className="mt-7 max-w-[52rem]">
-          <p className="font-sans text-[0.6875rem] font-semibold tracking-[0.12em] text-blekk-svak uppercase">
-            {f.nr ? `Fase ${f.nr} av ${FASER.length}` : "På tvers av alle fire"}
-          </p>
-          <h1 className="mt-2 display text-[clamp(1.875rem,4vw,2.75rem)] tracking-[-0.02em] text-blekk">
-            {f.navn}
-          </h1>
-          <p className="mt-3 max-w-[54ch] text-[1.125rem] leading-snug text-pretty text-blekk">
-            {f.svarer}
-          </p>
-          <p className="mt-3 max-w-[62ch] text-[1rem] leading-relaxed text-pretty text-blekk-dempet">
-            {f.hva}
-          </p>
+        {/*
+          ── HODET ER TO SPALTER, SOM PÅ FORSIDEN OG PÅ SALGSSIDEN ───────────
+
+          Lagt om 16.12.2026, sammen med resten av bildearbeidet. Hodet var
+          ren tekst i full bredde; nå står teksten til venstre og fasens
+          eget bilde til høyre, i samme komposisjon som forsidehodet.
+
+          Det er ikke bare pynt. Bildet er det SAMME som står på fasens rad
+          på forsiden, og det er hele poenget: man klikker på en rad med et
+          bilde, og lander på en side med samme bilde. Da vet man at man kom
+          dit man trykket. Et annet bilde her ville brutt den kvitteringen.
+
+          `lg:max-w-[22rem]` av samme grunn som på forsiden: containeren er
+          88 rem bred, og uten tak blir mediet absurd stort på en 1440-skjerm.
+        */}
+        <header className="mt-7 grid gap-7 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:items-center lg:gap-14">
+          <div>
+            <p className="font-sans text-[0.6875rem] font-semibold tracking-[0.12em] text-blekk-svak uppercase">
+              {f.nr
+                ? `Fase ${f.nr} av ${FASER.length}`
+                : "På tvers av alle fire"}
+            </p>
+            <h1 className="mt-2 display text-[clamp(1.875rem,4vw,2.75rem)] tracking-[-0.02em] text-blekk">
+              {f.navn}
+            </h1>
+            <p className="mt-3 max-w-[54ch] text-[1.125rem] leading-snug text-pretty text-blekk">
+              {f.svarer}
+            </p>
+            <p className="mt-3 max-w-[62ch] text-[1rem] leading-relaxed text-pretty text-blekk-dempet">
+              {f.hva}
+            </p>
+          </div>
+
+          <div className="relative aspect-[16/9] w-full overflow-hidden rounded-flate bg-dempet sm:aspect-[21/9] lg:aspect-[4/3] lg:max-w-[22rem] lg:justify-self-end">
+            <Medieflate
+              medie={f.medie}
+              prioritert
+              sizes="(min-width: 1024px) 22rem, 92vw"
+            />
+          </div>
         </header>
 
         {/*

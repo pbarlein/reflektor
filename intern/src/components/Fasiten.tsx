@@ -1,6 +1,7 @@
 import Link from "next/link";
 
-import { FASER, KUNDEN, type Fase } from "@/content/faser";
+import { Medieflate } from "@/components/Medieflate";
+import { FASER, type Fase } from "@/content/faser";
 import { faseinnhold } from "@/lib/fase";
 
 /**
@@ -36,12 +37,33 @@ import { faseinnhold } from "@/lib/fase";
  * Fasene har en rekkefølge — det er hele poenget med dem. Fire kort i et
  * rutenett kan leses i hvilken som helst retning; fire rader under
  * hverandre, med nummer, kan bare leses én vei.
+ *
+ * ── BILDENE KOM 16.12.2026, OG RADEN BESTO ────────────────────────────────
+ *
+ * Bestillingen var en side med bilder og video. Den nærliggende løsningen
+ * var fire store kort i et rutenett, og den ville ha brutt avsnittet over:
+ * et rutenett har ingen retning å lese i.
+ *
+ * Bildet ligger derfor I raden, ikke i stedet for den. Nummeret bærer
+ * fortsatt rekkefølgen, og bildet gjør at man kjenner igjen fasen sin uten
+ * å lese — det er raskere enn å lese fire titler, og det er hele grunnen
+ * til at bildet er der.
+ *
+ * ── «KUNDEN» FLYTTET UT AV DENNE KOMPONENTEN ──────────────────────────────
+ *
+ * Den sto før under en egen overskrift nederst her. Nå er den sin egen
+ * mørke blokk på forsiden — se Kundeblokken.tsx. Grunnen er den samme som
+ * før, bare tydeligere uttrykt: den er ikke fase fem. Et flatebytte sier
+ * det på en måte en overskrift ikke klarer.
  */
 export function Fasiten() {
   return (
-    <section>
-      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-        <h2 className="font-sans text-[0.75rem] font-semibold tracking-[0.12em] text-blekk uppercase">
+    <section aria-labelledby="fasiten-tittel">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-b border-kant-regel pb-3">
+        <h2
+          id="fasiten-tittel"
+          className="font-sans text-[0.75rem] font-semibold tracking-[0.12em] text-blekk uppercase"
+        >
           Slik jobber vi
         </h2>
         <p className="text-[0.875rem] text-blekk-dempet">
@@ -49,32 +71,36 @@ export function Fasiten() {
         </p>
       </div>
 
-      <ol className="mt-4">
-        {FASER.map((f) => (
-          <Faserad key={f.id} fase={f} />
+      <ol>
+        {FASER.map((f, i) => (
+          <Faserad key={f.id} fase={f} prioritert={i === 0} />
         ))}
       </ol>
-
-      {/*
-        KUNDEN STÅR UNDER STREKEN, IKKE SOM FASE FEM.
-
-        Den har egen overskrift og litt luft over, slik at det er tydelig
-        at den ikke er et steg etter publisering. Kundearbeidet er det
-        fasene frigjør tid TIL — se src/content/faser.ts.
-      */}
-      <div className="mt-10">
-        <h2 className="font-sans text-[0.75rem] font-semibold tracking-[0.12em] text-blekk uppercase">
-          På tvers av alle fire
-        </h2>
-        <ol className="mt-4">
-          <Faserad fase={KUNDEN} />
-        </ol>
-      </div>
     </section>
   );
 }
 
-function Faserad({ fase }: { fase: Fase }) {
+/**
+ * Én fase som en rad.
+ *
+ * ── MÅLENE PÅ BILDET ──────────────────────────────────────────────────────
+ *
+ * Fire bilder under hverandre blir en lang side på telefon. Rammen er
+ * derfor liggende og lav på smal skjerm, og vokser til en miniatyr i selve
+ * raden fra sm. Den er aldri så stor at den tar oppmerksomheten fra
+ * tittelen — den skal gjøre raden gjenkjennelig, ikke bli innholdet.
+ *
+ * `sizes` følger de faktiske målene. Se Medieflate.tsx: arver den
+ * kortverdien, henter Next et bilde dobbelt så bredt som rammen.
+ */
+export function Faserad({
+  fase,
+  prioritert = false,
+}: {
+  fase: Fase;
+  /** Kun øverste rad. Resten ligger under folden. */
+  prioritert?: boolean;
+}) {
   const { maler, prompter, oppskrifter, oppslag } = faseinnhold(fase);
 
   /*
@@ -94,40 +120,60 @@ function Faserad({ fase }: { fase: Fase }) {
   ].filter(Boolean) as string[];
 
   return (
-    <li className="border-t border-kant last:border-b">
+    <li className="border-b border-kant">
       <Link
         href={`/fase/${fase.id}`}
-        className="group grid gap-x-8 gap-y-2 py-5 transition-colors hover:bg-dempet focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aksent motion-reduce:transition-none sm:py-6 lg:grid-cols-[3.5rem_minmax(0,1fr)_18rem]"
+        className="group grid grid-cols-[2.5rem_minmax(0,1fr)] items-center gap-x-4 gap-y-3 py-4 transition-colors hover:bg-dempet focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aksent motion-reduce:transition-none sm:grid-cols-[3rem_9rem_minmax(0,1fr)] sm:gap-x-6 sm:py-5 lg:grid-cols-[3.5rem_13rem_minmax(0,1fr)_16rem] lg:gap-x-8 lg:py-6"
       >
         {/*
           NUMMERET ER DISPLAY-SERIF OG STORT. Det er den eneste måten en
           rekkefølge leses uten at noen skriver «først» og «deretter».
-
-          «KUNDEN» FÅR INGENTING HER, IKKE EN STREK. Første utkast satte en
-          tankestrek i stedet for tallet. På bred skjerm leses den som «ingen
-          plass i rekkefølgen», men på telefon faller kolonnen bort og
-          streken ble stående alene over tittelen som et tegn uten mening.
-          Spalten står igjen tom, og det er med vilje: `empty:hidden` ville
-          fjernet grid-cellen, og da hadde hele Kunden-raden skjøvet seg en
-          kolonne til venstre i forhold til de fire over.
         */}
         <span
           aria-hidden
-          className="display text-[1.5rem] leading-none text-blekk-svak tabular-nums"
+          className="display text-[1.5rem] leading-none text-blekk-svak tabular-nums lg:text-[1.75rem]"
         >
-          {fase.nr ? String(fase.nr).padStart(2, "0") : ""}
+          {String(fase.nr).padStart(2, "0")}
         </span>
 
-        <div>
-          <h3 className="text-[1.25rem] font-medium text-blekk group-hover:text-aksent-tekst">
+        {/*
+          BILDET.
+
+          `relative` og et fast format er påkrevd: Medieflate bruker `fill`,
+          og et klipp uten ramme med egen høyde tar sin egen naturlige
+          størrelse. Se Klipp.tsx.
+
+          På telefon ligger det under nummeret og over tittelen, i full
+          bredde av tekstkolonnen. `col-start-2` holder det i flukt med
+          teksten i stedet for under nummeret.
+        */}
+        <div className="relative col-start-2 aspect-[16/7] w-full overflow-hidden rounded-interaktiv bg-dempet sm:col-start-auto sm:aspect-[4/3] lg:rounded-flate">
+          <Medieflate
+            medie={fase.medie}
+            prioritert={prioritert}
+            sizes="(min-width: 1024px) 13rem, (min-width: 640px) 9rem, 92vw"
+          />
+        </div>
+
+        <div className="col-start-2 sm:col-start-auto">
+          <h3 className="text-[1.25rem] font-medium text-blekk group-hover:text-aksent-tekst lg:text-[1.375rem]">
             {fase.navn}
           </h3>
           <p className="mt-1 max-w-[56ch] text-[1rem] leading-snug text-pretty text-blekk-dempet">
             {fase.svarer}
           </p>
+
+          {/*
+            TELLINGEN FØLGER TEKSTEN UNDER lg, og har egen spalte over.
+            Den er sekundær informasjon: på smal skjerm skal den ikke ha en
+            egen rad som konkurrerer med spørsmålet fasen svarer på.
+          */}
+          <p className="mt-2 font-sans text-[0.8125rem] leading-relaxed text-blekk-svak lg:hidden">
+            {deler.join(" · ")}
+          </p>
         </div>
 
-        <p className="self-center font-sans text-[0.8125rem] leading-relaxed text-pretty text-blekk-svak">
+        <p className="hidden self-center font-sans text-[0.8125rem] leading-relaxed text-pretty text-blekk-svak lg:block">
           {deler.join(" · ")}
         </p>
       </Link>
