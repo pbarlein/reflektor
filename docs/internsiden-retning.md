@@ -478,7 +478,7 @@ september.
 Koden ble slettet 10.12.2026. Tre ting lever videre utenfor repoet, og de
 blir ikke borte av en commit.
 
-### 1. Den planlagte oppgaven kjører fortsatt — 45 ganger i uka
+### 1. Den planlagte oppgaven — slått av 16.12.2026
 
 `Ukerapport: gjennomfør ja-beslutninger`, cron `37 8-17 * * 1-5`, altså ni
 ganger hver virkedag. Steg 1 henter
@@ -494,9 +494,15 @@ SUCCEEDED. Den har gjort dette siden 10.12.
 og nei-svarene på annonsebeslutninger. Den er død, ikke bare støyete. Det
 finnes heller ingen side å svare på lenger.
 
-Valget er Påls: slå den av, eller skriv den om til å lese beslutningen et
-annet sted. Den skal ikke slettes uten at det er bestemt — den rører
-annonsekontoer, og prompten er verdt å ta vare på.
+**Status:** slått av 16.12.2026, etter Påls beslutning. Den er PAUSET, ikke
+slettet: prompten, kjørehistorikken og cron-uttrykket står urørt, og den
+starter igjen med ett klikk.
+
+Grunnen til at den ikke ble slettet, er at sletting også fjerner alle
+sesjonene oppgaven har startet — og prompten er lang, gjennomarbeidet og
+rører annonsekontoer. Skal loopen gjenopplives, er jobben å endre steg 1 til
+å lese beslutningen et annet sted enn `/api/rapport`. Resten av prompten
+gjelder fortsatt.
 
 ### 2. Tre døde miljøvariabler på `reflektor-intern`
 
