@@ -4,7 +4,7 @@ import { Container } from "@/components/Container";
 import { Eyebrow } from "@/components/Eyebrow";
 import { Knappelenke } from "@/components/Knapp";
 import { site, tilbud, kr } from "@/content/site";
-import { reflektorRef } from "@/lib/artikkelmarkering";
+import { nettstedRef, reflektorRef } from "@/lib/artikkelmarkering";
 import { basisUrl } from "@/lib/miljo";
 
 /**
@@ -92,7 +92,7 @@ export default function English() {
     description:
       "Reflektor films at your company one day a month and publishes 8–10 videos on Instagram and Facebook.",
     about: reflektorRef(),
-    isPartOf: reflektorRef(),
+    isPartOf: nettstedRef(),
   };
 
   return (

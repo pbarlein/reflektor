@@ -3,6 +3,7 @@ import { basisUrl } from "@/lib/miljo";
 import {
   artikkelMarkering,
   forfatterMarkering,
+  nettstedRef,
   reflektorRef,
   type Artikkelmarkering,
 } from "@/lib/artikkelmarkering";
@@ -28,6 +29,7 @@ const ORG_ID = `${basisUrl()}/#organisasjon`;
 
 /** Referansen til Reflektor. Én kilde, i lib/artikkelmarkering.ts. */
 const REFLEKTOR = reflektorRef();
+const NETTSTED = nettstedRef();
 
 /**
  * Forfatteren. Lagt til 02.10.2026.
@@ -229,6 +231,44 @@ export function OrganisasjonSchema() {
 }
 
 /**
+ * Nettstedet som entitet. Lagt til 16.12.2026.
+ *
+ * HVORFOR DEN TRENGS. Sidene peker på nettstedet med `isPartOf`, og en
+ * `@id` uten en node å peke på er en tom Thing — nøyaktig den feilen
+ * Search Console meldte 08.10.2026 for Organization, og som
+ * `scripts/markeringssjekk.ts` nå vokter mot. Pekerne står på egne bein
+ * med `@type` og `name`, men den fulle noden skal finnes ett sted, og det
+ * stedet er forsiden. Samme regel som for Organization.
+ *
+ * `publisher` BINDER DE TO SAMMEN: nettstedet er utgitt av selskapet. Det
+ * er den koblingen som gjør at en språkmodell kan svare «reflektor.no er
+ * nettstedet til Reflektor AS i Oslo» i stedet for å behandle domenet og
+ * selskapet som to ting.
+ *
+ * INGEN `potentialAction` / SearchAction. Den markerer et søkefelt på
+ * nettstedet, og vi har ikke noe søk. Å si at vi har det ville vært en
+ * påstand for maskiner vi ikke kunne innfridd for mennesker.
+ */
+export function NettstedSchema() {
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": NETTSTED["@id"],
+    name: NETTSTED.name,
+    url: NETTSTED.url,
+    inLanguage: "nb-NO",
+    publisher: REFLEKTOR,
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+    />
+  );
+}
+
+/**
  * Én Service per landingsside, koblet til Organization.
  *
  * `abonnementspris` ER VALGFRI, OG STANDARD ER AV — endret 21.09.2026.
@@ -413,7 +453,7 @@ export function FaqSchema({
           "@id": `${base}${sti}`,
           url: `${base}${sti}`,
           inLanguage: "nb-NO",
-          isPartOf: REFLEKTOR,
+          isPartOf: NETTSTED,
           publisher: REFLEKTOR,
           ...(navn ? { name: navn } : {}),
           ...(beskrivelse ? { description: beskrivelse } : {}),
@@ -794,7 +834,7 @@ export function OversiktSchema({
     name: navn,
     description: beskrivelse,
     inLanguage: "nb-NO",
-    isPartOf: REFLEKTOR,
+    isPartOf: NETTSTED,
     mainEntity: {
       "@type": "ItemList",
       numberOfItems: ledd.length,
@@ -853,7 +893,7 @@ export function SideSchema({
     name: navn,
     description: beskrivelse,
     inLanguage: "nb-NO",
-    isPartOf: REFLEKTOR,
+    isPartOf: NETTSTED,
     publisher: REFLEKTOR,
     ...(handlerOm && handlerOm.length > 0
       ? {
@@ -923,7 +963,15 @@ export function JobbSchema({
     employmentType: "FULL_TIME",
     directApply: true,
     url: `${base}${sti}`,
-    inLanguage: "nb-NO",
+    /*
+      INGEN `inLanguage` HER. Fjernet 16.12.2026 etter at Ahrefs meldte
+      schema.org-feil på /jobb.
+
+      JobPosting er en Intangible, ikke et CreativeWork, og `inLanguage`
+      hører til CreativeWork. Egenskapen var altså ikke gyldig på dette
+      objektet, og en validator som forkaster den, forkaster objektet den
+      sto i. Språket står uansett i `html lang` og i `description`.
+    */
     hiringOrganization: {
       "@type": "Organization",
       "@id": `${base}/#organisasjon`,

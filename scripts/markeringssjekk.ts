@@ -42,6 +42,24 @@ const PAAKREVD = [
 
 type Node = Record<string, unknown>;
 
+/**
+ * Typer som sikkert ikke er CreativeWork, og som derfor ikke kan stå i
+ * `isPartOf`. Lista er kort med vilje — se bruken lenger ned.
+ */
+const IKKE_CREATIVEWORK = new Set([
+  "Organization",
+  "LocalBusiness",
+  "ProfessionalService",
+  "Person",
+  "Place",
+  "PostalAddress",
+]);
+
+/** Egenskaper som ikke finnes på typen de ble skrevet på. */
+const FEIL_EGENSKAP: Record<string, string[]> = {
+  JobPosting: ["inLanguage", "isPartOf", "headline"],
+};
+
 function htmlFiler(katalog: string): string[] {
   const ut: string[] = [];
   for (const navn of readdirSync(katalog)) {
@@ -130,6 +148,50 @@ for (const fil of filer) {
         feil.push(
           `${fil}: VideoObject «${String(n.name ?? "uten navn")}» mangler ${mangler.join(", ")}`,
         );
+      }
+    }
+
+    /*
+      ──────────── FEIL TYPE I `isPartOf` (lagt til 16.12.2026) ───────────
+
+      Ahrefs Site Audit meldte «Structured data has schema.org validation
+      error» på sju sider. Seks av dem pekte `isPartOf` på Organization.
+
+      `isPartOf` FORVENTER ET CreativeWork. En side er en del av et
+      nettsted, ikke av et aksjeselskap — selskapet er `publisher`. En
+      validator som møter feil type, forkaster hele objektet, og da
+      ryker `name`, `description` og `inLanguage` med i fallet. Feilen er
+      altså ikke kosmetisk: den tar med seg markeringen rundt seg.
+
+      Sjekken er på en kort liste over typer som sikkert IKKE er
+      CreativeWork, ikke på hele schema.org-treet. Den fanger feilen som
+      faktisk ble gjort, og lar være å mene noe om resten.
+    */
+    const del = n.isPartOf;
+    if (del && typeof del === "object" && !Array.isArray(del)) {
+      const t = (del as Record<string, unknown>)["@type"];
+      if (typeof t === "string" && IKKE_CREATIVEWORK.has(t)) {
+        feil.push(
+          `${fil}: ${String(n["@type"] ?? "noden")} har isPartOf av typen ${t}. ` +
+            "`isPartOf` forventer et CreativeWork — pek på nettstedet (nettstedRef) " +
+            "og la selskapet stå som `publisher`.",
+        );
+      }
+    }
+
+    /*
+      EGENSKAPER SOM IKKE HØRER TIL TYPEN. Den sjuende siden var /jobb:
+      JobPosting hadde `inLanguage`, som er en CreativeWork-egenskap.
+      JobPosting er en Intangible og arver den ikke.
+    */
+    const type = n["@type"];
+    if (typeof type === "string") {
+      for (const egenskap of FEIL_EGENSKAP[type] ?? []) {
+        if (egenskap in n) {
+          feil.push(
+            `${fil}: ${type} har «${egenskap}», som ikke hører til den typen.`,
+          );
+        }
       }
     }
 

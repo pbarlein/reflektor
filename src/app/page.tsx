@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import {
   FaqSchema,
   FilmSchema,
+  NettstedSchema,
   OrganisasjonSchema,
   TjenesteSchema,
 } from "@/components/Schema";
@@ -93,6 +94,7 @@ export default function Forside() {
         sluttet å vise FAQ rich results 7. mai 2026.
       */}
       <OrganisasjonSchema />
+      <NettstedSchema />
       {/*
         OMTALEVIDEOEN SOM VideoObject, også her. Den står på to sider, og en
         språkmodell som leser forsiden alene skal ikke måtte følge lenken til

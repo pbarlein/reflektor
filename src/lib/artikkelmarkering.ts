@@ -45,6 +45,34 @@ export const reflektorRef = () =>
     name: "Reflektor",
     url: basisUrl(),
   }) as const;
+
+/**
+ * NETTSTEDET SOM EGEN ENTITET, lagt til 16.12.2026.
+ *
+ * BAKGRUNNEN ER EN FEIL AHREFS FANT. Site Audit meldte «Structured data
+ * has schema.org validation error» på sju sider. Seks av dem hadde samme
+ * årsak: `isPartOf` pekte på Organization.
+ *
+ * `isPartOf` FORVENTER ET CreativeWork. En WebPage er en del av et
+ * NETTSTED, ikke av et aksjeselskap — selskapet er `publisher`, og den
+ * pekeren var og blir riktig. Forskjellen er ikke pedanteri: en validator
+ * som møter Organization der den venter CreativeWork, forkaster hele
+ * objektet, og da falt også `name`, `description` og `inLanguage` bort.
+ *
+ * Samme selvstendige form som `reflektorRef()` over, og av samme grunn:
+ * `@id` alene er en tom peker på alle sider som ikke rendrer noden selv.
+ * Den fulle noden ligger på forsiden — se NettstedSchema i Schema.tsx.
+ */
+export const nettstedId = () => `${basisUrl()}/#nettsted`;
+
+export const nettstedRef = () =>
+  ({
+    "@type": "WebSite",
+    "@id": nettstedId(),
+    name: "Reflektor",
+    url: basisUrl(),
+  }) as const;
+
 export const forfatterId = () => `${basisUrl()}/om-oss#pal-barlein`;
 
 /**
