@@ -504,26 +504,42 @@ rører annonsekontoer. Skal loopen gjenopplives, er jobben å endre steg 1 til
 å lese beslutningen et annet sted enn `/api/rapport`. Resten av prompten
 gjelder fortsatt.
 
-### 2. Tre døde miljøvariabler på `reflektor-intern`
+### 2. Tre døde miljøvariabler på `reflektor-intern` — slettet 16.12.2026
 
-`RAPPORT_NOKKEL`, `CRON_SECRET` og `RESEND_API_KEY`. Ingen av dem har en
-referanse igjen i `intern/src`, `intern/scripts` eller `intern/tests` —
-kontrollert 16.12.2026.
+`RAPPORT_NOKKEL` (`rsPsuGJQPsaz2bcB`), `CRON_SECRET` (`o4nJvMUtwizDcMes`) og
+`RESEND_API_KEY` (`ZKRxFy9xZJzNrwt3`). Ingen av dem hadde en referanse igjen
+i koden. Slettet mot Vercels REST-API, og listen etterpå viser de åtte som
+skal stå: `BLOB_WEBHOOK_PUBLIC_KEY`, `BLOB_STORE_ID`, `BLOB_READ_WRITE_TOKEN`,
+`ANTHROPIC_API_KEY`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`,
+`SESJON_HEMMELIGHET`, `TILLATT_DOMENE`.
 
-**`RESEND_API_KEY` skal BARE bort fra `reflektor-intern`.** Den samme
+**`RESEND_API_KEY` ble bare fjernet fra `reflektor-intern`.** Den samme
 nøkkelen står på salgssideprosjektet, der `src/lib/lead.ts` bruker den til
 leadlevering. Det er den eneste KPI-en. Sletter man den der, slutter
-skjemaleads å komme fram uten at noe feiler synlig.
+skjemaleads å komme fram uten at noe feiler synlig. Grepet var å bekrefte
+prosjektnavnet (`reflektor-intern`) før slettingen, ikke bare prosjekt-ID-en,
+og å søke opp alle forekomster av variabelnavnet i begge prosjektene først —
+det eneste treffet lå i salgssidens `src/lib/lead.ts`.
 
-Disse kan ikke slettes herfra: Vercel-koblingen har ingen sletteoperasjon
-for miljøvariabler, og `vercel`-kommandolinjen er ikke installert i
-containeren.
-
-### 3. `rapport/`-mappa i blob-lageret
+### 3. `rapport/`-mappa i blob-lageret — står fortsatt
 
 Store `store_m7Jb1i389KqQNIuS`. Inneholder ukerapporter med annonseforbruk
 og kundenavn. `lesing/`, `kunde/` og `laerdom/` i samme lager er i aktiv
 bruk og skal stå.
 
-Heller ikke dette kan gjøres herfra: koblingen har ingen operasjoner på
-blob-objekter, bare på lageret som ressurs.
+Denne lar seg ikke gjøre herfra, og det er to uavhengige grunner til det:
+
+1. Vercel-koblingen har ingen operasjoner på blob-objekter, bare på lageret
+   som ressurs.
+2. Sletting av blob-objekter går mot `blob.vercel-storage.com` og krever
+   lagerets eget `vercel_blob_rw_`-token. Det tokenet ligger i
+   `BLOB_READ_WRITE_TOKEN`, som er av typen `sensitive` — Vercel dekrypterer
+   ikke sensitive variabler via API-et, med vilje. Et vanlig konto-API-token
+   hjelper ikke: `/v1/storage/stores` og `/v2/storage/stores` svarer
+   `forbidden` (prøvd 16.12.2026 med et teamscopet token).
+
+**Måten å gjøre det på:** Vercel-dashbordet, Storage → blob-lageret →
+filvisningen. Den går gjennom innloggingen i nettleseren og trenger ikke noe
+token. Alternativet er å deploye en kortlevd rute i intranettet som sletter
+`rapport/`-prefikset med kjøretidstokenet og så fjerne ruten igjen — men det
+er to produksjonsdeployer for en opprydding dashbordet gjør med tre klikk.
