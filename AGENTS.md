@@ -159,6 +159,27 @@ Dette er det som er lett å ta feil av, og det er verdt å lese før første pus
 - Internsiden er `noindex` ubetinget, og `robots.txt` ligger bevisst utenfor
   innloggingsporten — se kommentaren i `intern/src/proxy.ts`.
 
+### Pål reviderer ikke før det går live
+
+Bestilt 30.11.2026 for salgssiden, ordrett: «jeg synes det er greit at ting går
+live herfra uten at jeg reviderer før det er live. sparer mye tid».
+**Utvidet til internsiden 17.12.2026**, på spørsmål, ordrett: «Ja, gjelder
+begge».
+
+Det flytter ansvaret, det fjerner det ikke:
+
+- Hele sjekkrunden kjøres FØR push, ikke etter.
+- Det som er sendt, verifiseres på den levende siden etterpå — ikke bare i
+  byggeloggen.
+- Rapporten sier hva som ble endret underveis og hva som ble vurdert
+  annerledes enn bestilt.
+- **Det som ikke lar seg reversere, spørs det fortsatt om.** DNS, måling,
+  sletting av data, og alt som sender noe ut til kunder eller søkere.
+
+For internsiden er det siste punktet verdt å lese en gang til: leserne er
+kolleger. En rubrikk som sier noe feil om hvordan en kunde skal håndteres,
+rekker å bli fulgt før noen oppdager det.
+
 ### DNS: den ene bryteren som står igjen
 
 Squarespace-abonnementet er sagt opp 30.11.2026. Det er kontrollert på
