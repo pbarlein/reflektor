@@ -31,16 +31,27 @@ mot om den gir flere utfylte skjemaer.
 
    **Unntak, bestilt 15.09.2026:** `/sosiale-medier-byra` skal 301-es til `/`
    — men først på cutover, og først etter at Google Ads har byttet endelig
-   URL. Ikke utført. Se `docs/cutover.md`, som også forklarer hvorfor unntaket
-   ikke opphever regelen for de tre andre.
+   URL. **Utført 02.10.2026** (cutover). Se `docs/cutover.md`, som også
+   forklarer hvorfor unntaket ikke opphever regelen for de tre andre.
 2. **`/takk` er hellig.** URL-en og GA4-hendelsen bærer 107+ historiske
    konverteringer. Endrer du dem, mister Reflektor målingen av sin eneste KPI.
-3. **Bloggslugs i `src/content/site.ts` må ikke endres.** Bloggen beholdes for
-   lenkeverdien – ~481 refererende domener. Men innholdet er ordbok- og
-   skoleoppgavestoff som ikke konverterer: det skal ikke styre arkitekturen, og
-   det skal ikke lages mer av den typen.
-4. **Bloggtekstene er ikke migrert fra Squarespace.** Siden kan ikke lanseres
-   før de er det.
+3. **Bloggslugs i `src/content/site.ts` må ikke endres.** Regelen står, men
+   **begrunnelsen var feil og er rettet 02.10.2026.** Her sto at bloggen
+   beholdes for lenkeverdien, «~481 refererende domener». Målt i Ahrefs:
+   hele `/blogg`-stien har **3** levende refererende domener. De 589 domenet
+   faktisk har, peker nesten alle på forsiden. Tallet 481 var domenets, ikke
+   bloggens — nøyaktig den sammenblandingen punktet om `next.config.ts`
+   lenger nede advarer mot, gjort en tredje gang.
+
+   **Grunnen til å beholde URL-ene er søkesynlighet, ikke lenker.** Artiklene
+   rangerer på ord folk søker på, og aliaset `/blogg/hvordan-markedsfore-bedrift`
+   har alene 41 279 visninger. Det er reelt, og det er nok. Innholdet er
+   fortsatt ordbok- og skoleoppgavestoff som ikke konverterer: det skal ikke
+   styre arkitekturen, og det skal ikke lages mer av den typen.
+4. ~~**Bloggtekstene er ikke migrert fra Squarespace.** Siden kan ikke lanseres
+   før de er det.~~ **Utført.** De ni artiklene ble migrert ordrett 21.09.2026,
+   og bloggen har i tillegg fem artikler skrevet for den nye siden. Punktet
+   står igjen som historikk — det er ikke lenger en stopper for lansering.
 
 ## Ahrefs-data må leses med forbehold
 
@@ -60,18 +71,68 @@ verdi. Bruk Ahrefs til å finne URL-er med lenker som må redirigeres – ikke t
   Nivået leses ved sesjonsstart; endres det tilbake til Trusted, faller begge
   deler bort igjen.
 
-## Ingenting skal gå live
+## Hva som faktisk går live herfra
 
-Den nye siden bygges parallelt med at reflektor.no kjører videre på
-Squarespace. Se `docs/forhandsvisning.md`.
+Her sto «Ingenting skal gå live», og tre punkter under som alle var utdaterte.
+**Rettet 17.12.2026** etter en kontroll mot DNS, Vercel og produksjonsbranchen.
+Teksten hadde overlevd cutover med over to måneder, og den fikk minst én
+sesjon til å melde den levende siden som et regelbrudd.
 
-- **Rør aldri DNS eller Squarespace.** Det er den eneste bryteren som faktisk
-  flytter reflektor.no.
-- **Indeksering er avslått som standard** (`src/lib/miljo.ts`). Alle sider
-  serverer `Disallow: /` og `noindex`. Sperren åpnes kun ved å sette
-  `NEXT_PUBLIC_TILLAT_INDEKSERING=true`, og først når DNS peker hit. Ikke fjern
-  sperren for å «teste at SEO virker».
-- **Arbeid på branch**, ikke `main`. Push til `main` utløser produksjonsdeploy.
+**reflektor.no er live på Vercel, og har vært det siden 02.10.2026.** DNS
+peker på Vercel for både apex og `www`, `NEXT_PUBLIC_TILLAT_INDEKSERING=true`
+er satt, og 301-en fra `/sosiale-medier-byra` er inne. Loggen fra dagen står i
+`docs/cutover.md`.
+
+### To brancher, to prosjekter, ingen `main`
+
+Dette er det som er lett å ta feil av, og det er verdt å lese før første push:
+
+| Branch | Vercel-prosjekt | Hva den serverer |
+|---|---|---|
+| `claude/reflektor-new-website-10fmt0` | `reflektor-ny` | reflektor.no og www |
+| `claude/beautiful-lovelace-dy56f2` (denne) | `reflektor-intern` | `reflektor-intern.vercel.app` |
+
+- **Det finnes ingen `main` på remoten.** Standardbranchen er
+  `claude/reflektor-new-website-10fmt0`, og den er samtidig produksjonsbranch
+  for salgssiden. En eldre formulering her ba om «arbeid på branch, ikke
+  `main`» — den navnga en branch som ikke eksisterer, og ga falsk trygghet.
+- **De to branchene deler ingen historikk.** Ikke «ligger bak» — de har ingen
+  felles stamfar. `intern/` finnes bare her, og `src/` i denne branchen er en
+  kopi av salgssiden fra før cutover. **Mål aldri den levende siden ved å lese
+  `src/` herfra**, og ikke merge branchene uten at Pål har bestemt hvordan.
+- **Hver push på denne branchen går rett på lufta for internsiden.** Vercel
+  bygger et deploy med `target: production` mot
+  `reflektor-intern.vercel.app` på minuttet. Prosjektet har verken passord-
+  eller SSO-sperre i Vercel: porten er sidens egen innlogging. Hele
+  sjekkrunden hører derfor hjemme FØR push, ikke etter.
+- Internsiden er `noindex` ubetinget, og `robots.txt` ligger bevisst utenfor
+  innloggingsporten — se kommentaren i `intern/src/proxy.ts`.
+
+### DNS: den ene bryteren som står igjen
+
+Squarespace-abonnementet er sagt opp 30.11.2026. Det er kontrollert på
+salgssidens branch samme dag — ingenting der er avhengig av det — og den
+kontrollen er ikke gjentatt her.
+
+I `src/` på DENNE branchen står det derimot sju treff på «squarespace», og
+ett av dem er ikke en kommentar: `src/app/blogg/[slug]/page.tsx` viser
+«Innholdet er ikke migrert fra Squarespace ennå.» som tekst på siden.
+Migreringen skjedde 21.09.2026. Teksten når ingen: salgssiden bygges fra den
+andre branchen, og `reflektor-intern` bygger `intern/` (rotmappen er satt i
+Vercel, ikke i repoet — det ligger ingen `vercel.json` her). Men den er nok et
+eksempel på hvorfor `src/` her ikke skal leses som fasit.
+
+**DNS-halvdelen står, og er viktigere enn før.** Navnetjenerne er
+`ns01/ns02.one.com`, `www` er CNAME til Vercel, og MX-ene er Google Workspace.
+DNS er nå den ene bryteren som kan ta ned både siden og e-posten, og den
+ligger hos one.com. **Rør den aldri.**
+
+### Indekseringssperren (historikk)
+
+`src/lib/miljo.ts` holdt alle sider på `Disallow: /` og `noindex` fram til
+cutover. Sperren er åpnet og skal bli stående åpen. Bryteren finnes fortsatt,
+og den styrer også om GTM lastes — se `tillatSporing`. Ikke skru den av for å
+«teste noe».
 
 ## Omstart 15.09.2026 — design bygges fritt
 

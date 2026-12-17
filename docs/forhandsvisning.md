@@ -1,5 +1,16 @@
 # Forhåndsvisning
 
+> **UTDATERT 17.12.2026. Beskriver tiden før cutover.** Denne filen sier at
+> «reflektor.no peker fortsatt på Squarespace». Det stemte da den ble
+> skrevet, og ikke etter 02.10.2026: DNS peker på Vercel, og
+> `reflektor-ny.vercel.app` 308-er nå videre til `www.reflektor.no`.
+> Resonnementene om Deployment Protection og produksjonsbranch er fortsatt
+> riktige som mekanikk. Gjeldende status står i `docs/cutover.md` og i
+> AGENTS.md under «Hva som faktisk går live herfra».
+>
+> Merk: filen er ordrett lik på salgssidens produksjonsbranch, og er like
+> utdatert der. Denne merknaden er lagt til her alene.
+
 **Previewen er live:** https://reflektor-ny.vercel.app
 
 Verifisert 15.09.2026 mot commit `4d611dc`. Åpnes i hvilken som helst
