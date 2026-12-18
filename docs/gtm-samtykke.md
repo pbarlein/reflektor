@@ -1,5 +1,59 @@
 # GTM-N4KGSS93: samtykke for de tre ikke-Google-taggene
 
+## MÅLT PÅ NYTT 18.12.2026: CONTAINEREN ER IKKE DEN SAMME
+
+Containeren styres i GTM-grensesnittet, ikke fra repoet, og den er endret
+siden den ble lest 27.09.2026. Målt på den levende siden (`/`, `/pris`,
+`/vart-arbeid`), uten å svare på cookie-banneret, med initiator-kjede lest ut
+av nettleseren så det er sikkert hvem som laster hva.
+
+**1. Meta-pikselen er tilbake — og den lastes nå AV GTM.**
+
+`connect.facebook.net/en_US/fbevents.js` lastes direkte av
+`gtm.js?id=GTM-N4KGSS93`, og `connect.facebook.net/signals/config/572759520853896`
+følger etter. Samme pixel-ID som før. Cookien `_fbp` settes på reflektor.no
+med 15 måneders levetid, **før** noen har svart på banneret.
+
+Dette står i direkte strid med to ting lenger nede i denne fila:
+
+- Avsnittet «Meta-pikselen lastes ikke av GTM» (27.09.2026). Det stemte da —
+  pikselen lå i Squarespace. Nå ligger den i containeren.
+- Beslutningen 29.09.2026 i `docs/cutover.md` punkt 5: **la den gå.**
+  Grunnlaget var tall, ikke smak — én konvertering på nettsiden i hele 2026,
+  34 av 36 Meta-leads var Instant Forms som aldri sender noen til
+  reflektor.no, og 46 landingssidevisninger på ni måneder er for lite til å
+  bygge en remarketing-målgruppe.
+
+Personvernerklæringens punkt om sporing ble skrevet uten Meta i tabellen,
+nettopp fordi pikselen skulle være borte. Den dekker Meta Lead Ads — skjemaer
+fylt ut inne i Facebook — ikke en piksel som setter cookie på reflektor.no.
+
+Hvem som la den inn i containeren og når, er ikke mulig å lese ut fra
+utsiden. Taggen må fjernes i GTM-grensesnittet; det kan ikke gjøres herfra.
+
+**2. Apollo fyrer ikke lenger.** Ingen forespørsel til noen apollo-vert på
+noen av de tre sidene. Apollo var den ene av de tre taggene som ikke hadde
+noen annen bryter enn GTM. Hvorfor den er borte er ikke verifisert — bare at
+den ikke lastes.
+
+**3. Clarity kjører under et annet prosjekt enn det som står dokumentert.**
+Containeren laster `clarity.ms/tag/yrmrsjlgmg`. Repoet og alle docs sier
+`rkgf0frfdt`. Det er to forskjellige prosjekter. Samtykkekallet i
+`src/lib/samtykke.ts` virker uansett prosjekt — kontrollert: `_clck` og
+`_clsk` settes først etter samtykke — men ID-en i dokumentasjonen er feil.
+
+**4. Clarity-dempingen virker bare delvis.** Førstepartscookiene er dempet
+som over, men Microsofts egne tredjepartscookier settes uansett: `CLID` på
+www.clarity.ms, `MUID` på clarity.ms og bing.com. Teksten andre steder sier
+«uten cookies»; det er for sterkt.
+
+**5. HubSpot** setter `__hstc` og `hubspotutk` på reflektor.no uten samtykke,
+som før. Leadet er ikke avhengig av det — `src/lib/hubspot.ts` sender rett
+fra serveren.
+
+Alt under denne overskriften er fra 27.09–02.10.2026 og står urørt.
+
+
 **RETTET 27.09.2026.** Denne fila sa «fem tagger» og listet Meta-piksel og
 Microsoft Ads blant dem. Det var feil. Jeg har nå lest den **publiserte**
 containeren (`googletagmanager.com/gtm.js?id=GTM-N4KGSS93`) og kildekoden til

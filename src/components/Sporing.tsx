@@ -71,11 +71,24 @@ import { standardSkript } from "@/lib/samtykke";
  *   annen bryter enn GTM. Det er ikke verifisert HVORFOR den er borte —
  *   bare at den ikke lastes.
  *
- *   META PIXEL ER KOMMET TIL, og sto ikke i denne listen. `fbevents.js`
- *   lastes og `_fbp` settes på reflektor.no med 15 måneders levetid, uten
- *   samtykke. Pixel-ID 572759520853896. Den er ikke dekket av avklaringen
- *   02.10.2026, som bare gjaldt Apollo, Clarity og HubSpot. Lagt fram for
- *   Pål 18.12.2026.
+ *   META PIXEL ER KOMMET TIL, og den SKULLE VÆRT BORTE. `fbevents.js`
+ *   lastes nå direkte av gtm.js — kontrollert med initiator-kjede, så det
+ *   er ikke HubSpot eller noe annet som drar den inn — og `_fbp` settes på
+ *   reflektor.no med 15 måneders levetid, uten samtykke. Pixel-ID
+ *   572759520853896, samme som før.
+ *
+ *   Det bryter med en beslutning som alt er tatt: 29.09.2026 avgjorde Pål
+ *   at pikselen ikke skulle følge med til den nye siden (docs/cutover.md
+ *   punkt 5). Grunnlaget var tall — én konvertering på nettsiden i hele
+ *   2026. Den lå den gang i Squarespace og skulle forsvinne av seg selv
+ *   ved cutover. Nå ligger den i containeren. Personvernerklæringen ble
+ *   skrevet uten Meta i sporingstabellen, nettopp fordi den skulle være
+ *   borte. Taggen må fjernes i GTM; det kan ikke gjøres herfra.
+ *
+ *   CLARITY KJØRER UNDER ET ANNET PROSJEKT enn dokumentert. Containeren
+ *   laster `clarity.ms/tag/yrmrsjlgmg`; repoet og alle docs sier
+ *   `rkgf0frfdt`. Samtykkekallet virker uansett prosjekt, men ID-en i
+ *   dokumentasjonen er feil.
  *
  *   CLARITY-DEMPINGEN VIRKER DELVIS. Førstepartscookiene `_clck` og
  *   `_clsk` settes først etter samtykke, altså gjør `consentv2`-kallet
