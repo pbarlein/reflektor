@@ -57,10 +57,34 @@ import { standardSkript } from "@/lib/samtykke";
  * gang gjøres om.
  *
  * FORBEHOLDET OVER ER DERMED EN VARIG TILSTAND, ikke et mellomstadium:
- * Apollo kjører før samtykke, og det er i strid med ekomlovens krav om
- * aktivt samtykke fra 01.01.2025. Clarity og HubSpot er dempet av de to
- * grepene over — Apollo har ingen annen bryter enn GTM. Valget er Påls, og
- * det er tatt med dette kjent.
+ * taggene som ikke leser Consent Mode kjører før samtykke, og det er i
+ * strid med ekomlovens krav om aktivt samtykke fra 01.01.2025. Valget er
+ * Påls, og det er tatt med dette kjent.
+ *
+ * INNHOLDET I CONTAINEREN ER MÅLT PÅ NYTT 18.12.2026, og listen over tre
+ * tredjeparter stemte ikke lenger. Containeren styres i GTM-grensesnittet,
+ * ikke herfra, så den kan endres uten at noe i dette repoet merker det.
+ * Målt på /, /pris og /vart-arbeid, uten å svare på banneret:
+ *
+ *   APOLLO FYRER IKKE LENGER. Ingen forespørsel til noen apollo-vert på
+ *   noen av de tre sidene. Det var den ene av de tre som ikke hadde noen
+ *   annen bryter enn GTM. Det er ikke verifisert HVORFOR den er borte —
+ *   bare at den ikke lastes.
+ *
+ *   META PIXEL ER KOMMET TIL, og sto ikke i denne listen. `fbevents.js`
+ *   lastes og `_fbp` settes på reflektor.no med 15 måneders levetid, uten
+ *   samtykke. Pixel-ID 572759520853896. Den er ikke dekket av avklaringen
+ *   02.10.2026, som bare gjaldt Apollo, Clarity og HubSpot. Lagt fram for
+ *   Pål 18.12.2026.
+ *
+ *   CLARITY-DEMPINGEN VIRKER DELVIS. Førstepartscookiene `_clck` og
+ *   `_clsk` settes først etter samtykke, altså gjør `consentv2`-kallet
+ *   jobben sin. Men Microsofts egne tredjepartscookier `CLID`
+ *   (www.clarity.ms) og `MUID` (clarity.ms, bing.com) settes uansett.
+ *   Teksten over sa «uten cookies»; det er for sterkt.
+ *
+ *   HUBSPOT setter `__hstc` og `hubspotutk` på reflektor.no uten samtykke,
+ *   som før. Leadet er ikke avhengig av det — se punkt 1 over.
  */
 export const GTM_ID = "GTM-N4KGSS93";
 
