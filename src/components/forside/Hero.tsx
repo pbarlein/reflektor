@@ -107,9 +107,10 @@ export function Hero() {
             Fortsatt dekorativt — informasjonen ligger i teksten ved siden
             av, og klippet er uten lyd.
 
-            SKARPHET — TRE RUNDER SAMME DAG, 16.12.2026, etter tre
-            tilbakemeldinger fra Pål: «noe blurry», «ganske grainy», og
-            til slutt «blurry på desktop» igjen. Tre ulike feil.
+            SKARPHET — FIRE RUNDER, 16.–18.12.2026. Pål meldte «noe
+            blurry», «ganske grainy», «blurry på desktop», og til slutt
+            «noen raske frames før den fryser». Fire ulike feil, og den
+            siste var min, forårsaket av fiksen på den tredje.
 
             RUNDE 1 — OPPLØSNING. Klippet lå i 720 px og ble forstørret.
             Flaten det faktisk vises i, i device-piksler:
@@ -142,7 +143,8 @@ export function Hero() {
               900 CRF30   1 937 kB        0,976         0,976
               1440 CRF34  2 716 kB        0,978         0,977
               1440 CRF33  2 993 kB        0,980         0,979
-              1440 CRF32  3 297 kB        0,982         0,982   ← valgt
+              1440 CRF32  3 297 kB        0,982         0,982   ← frøs
+              1080 CRF28  3 208 kB        0,985         0,984   ← valgt
               1440 CRF30  4 044 kB        0,986         0,985
 
             SSIM undervurderer gevinsten her: 1 440 CRF 34 scorer så vidt
@@ -154,8 +156,30 @@ export function Hero() {
             (sparte 7 kB) og sterkere deblokkfilter (mykere kanter, ikke
             færre blokker).
 
-            Koding: -preset veryslow -crf 32 -x264-params
-            aq-mode=3:aq-strength=1.0.
+            RUNDE 4 — H.264-NIVÅ. DETTE ER DEN VIKTIGSTE LÆRDOMMEN HER.
+            1 440x2560 er 14 400 makroblokker per bilde. «-preset
+            veryslow» bruker 16 referansebilder, og 16 bilder à 14 400
+            blokker får ikke plass i dekoderbufferet før på NIVÅ 6.0.
+            x264 hevet nivået i stillhet. Nivå 6.0 er laget for 8K og
+            dekodes ikke i maskinvare av Safari, iOS eller de fleste
+            nettlesere — filmen viste noen bilder og frøs.
+
+            INGEN AV MÅLINGENE FANGET DET. SSIM, lastetid, spillestart,
+            hakk-telling og skjermbilde var alle grønne, fordi headless
+            Chromium falt tilbake til programvaredekoding uten å si fra.
+            Lærdommen: mål nivået i fila, ikke bare hvordan den ser ut.
+            `tests/videoniva.test.ts` leser nå nivået rett ut av
+            avcC-boksen i hvert eneste klipp i public/ og feiler over 5.1.
+
+            LØSNINGEN GJORDE BILDET BEDRE, ikke dårligere: 1 080x1920 er
+            8 100 blokker og får plass på nivå 4.0, og 1 080 px CRF 28
+            scorer HØYERE enn 1 440 px CRF 32 på begge visningsstørrelser
+            — på 89 kB mindre. Den opprinnelige avveiningen i runde 3 var
+            altså også feil, bare ikke synlig feil.
+
+            Koding: -preset veryslow -crf 28 -profile:v high -level 4.0
+            -x264-params aq-mode=3:aq-strength=1.0. `-level` er IKKE
+            valgfri her: uten den velger x264 nivå selv.
 
             KOSTNADEN, MÅLT, MEDIAN AV TRE, 22 s observasjon:
 
