@@ -18,6 +18,19 @@ export type Slot = {
   maksOrd?: number;
   /** Hvilket spørsmål slotten besvarer. Følger med i copy-forespørselen. */
   jobb?: string;
+  /**
+   * Fraser i `verdi` som skal stå uthevet i aksentfargen. Bestilt av Pål
+   * 22.12.2026: «highlight ordene/setningene som har mest salgsutløsende
+   * effekt permanent i reflektor sin burnt orange».
+   *
+   * Listen ligger HER og ikke i komponenten, fordi hvilke ord som selger er
+   * en innholdsavgjørelse. Komponenten vet bare hvordan uthevingen ser ut.
+   *
+   * Hver frase må forekomme NØYAKTIG ÉN gang i `verdi`. Ellers ville en
+   * senere omskriving av copyen kunne fjerne uthevingen i stillhet.
+   * `tests/utheving.test.ts` feiler hvis en frase mangler eller går igjen.
+   */
+  uthev?: string[];
 };
 
 export type Seksjon = {
@@ -80,4 +93,41 @@ export function slotsISeksjon(side: Side, nr: number) {
   const seksjon = side.seksjoner.find((s) => s.nr === nr);
   if (!seksjon) return [];
   return Object.entries(seksjon.slots).map(([id, slot]) => ({ id, ...slot }));
+}
+
+/**
+ * DELER EN TEKST I BITER FOR UTHEVING.
+ *
+ * Ren funksjon uten JSX, slik at den kan testes med `node --test`. JSX-en
+ * ligger i `components/Slot.tsx`.
+ *
+ * Fraser som overlapper hverandre er en feil i innholdet, ikke noe denne
+ * funksjonen skal gjette seg rundt: den første frasen i listen vinner, og
+ * testen fanger tilfellet.
+ */
+export function delMedUtheving(
+  verdi: string,
+  fraser?: string[],
+): { tekst: string; uthevet: boolean }[] {
+  if (!fraser || fraser.length === 0) return [{ tekst: verdi, uthevet: false }];
+
+  const treff: { fra: number; til: number }[] = [];
+  for (const frase of fraser) {
+    const fra = verdi.indexOf(frase);
+    if (fra === -1) continue;
+    const til = fra + frase.length;
+    if (treff.some((t) => fra < t.til && til > t.fra)) continue;
+    treff.push({ fra, til });
+  }
+  treff.sort((a, b) => a.fra - b.fra);
+
+  const biter: { tekst: string; uthevet: boolean }[] = [];
+  let i = 0;
+  for (const t of treff) {
+    if (t.fra > i) biter.push({ tekst: verdi.slice(i, t.fra), uthevet: false });
+    biter.push({ tekst: verdi.slice(t.fra, t.til), uthevet: true });
+    i = t.til;
+  }
+  if (i < verdi.length) biter.push({ tekst: verdi.slice(i), uthevet: false });
+  return biter;
 }

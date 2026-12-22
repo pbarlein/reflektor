@@ -11,6 +11,9 @@
  */
 export { finnSlot, hentTekst, slotsISeksjon } from "@/content/sider/_slot";
 
+import { delMedUtheving, finnSlot } from "@/content/sider/_slot";
+import type { Side } from "@/content/sider/_slot";
+
 /**
  * Rendrer en copy-slot.
  *
@@ -58,3 +61,44 @@ export function TbdMarkor({ id }: { id: string }) {
  * Den var også den eneste grunnen til at denne fila importerte `hentTekst` og
  * typen `Side`. Begge importene er borte med den.
  */
+
+/**
+ * UTHEVET COPY.
+ *
+ * Rendrer en slot der frasene i `uthev` står i aksentfargen og halvfet.
+ * Bestilt av Pål 22.12.2026, etter at to runder med rulledrevne effekter ble
+ * forkastet: utheving som bare STÅR der, hele tiden, uten bevegelse.
+ *
+ * FARGEN ER IKKE VALGT, DEN ER MÅLT. Se `src/styles/tokens/overstyringer.css`:
+ *
+ *   på beige  #DE4826 gir 3,658 — kun ≥24px, eller ≥19px halvfet
+ *             #C03A1C gir 4,792 — holder i alle størrelser  ← brukes
+ *   på brun   #DE4826 gir 3,92  — stryker
+ *             #F0704F gir 5,52  — holder                    ← brukes
+ *
+ * Derfor leser `.uthevet` en variabel, og de mørke blokkene setter den selv
+ * (globals.css). Uthevingen følger altså flaten automatisk, og en ny mørk
+ * seksjon får riktig farge uten at noen må huske det.
+ *
+ * Teksten står som vanlig tekst i innholdslaget. Google og KI-tjenestene
+ * leser den uendret — `<strong>` legger bare vekt til, det fjerner ingenting.
+ */
+export function Uthev({ side, id }: { side: Side; id: string }) {
+  const slot = finnSlot(side, id);
+  if (!slot?.verdi) return <TbdMarkor id={id} />;
+
+  const biter = delMedUtheving(slot.verdi, slot.uthev);
+  return (
+    <>
+      {biter.map((bit, i) =>
+        bit.uthevet ? (
+          <strong key={i} className="uthevet">
+            {bit.tekst}
+          </strong>
+        ) : (
+          <span key={i}>{bit.tekst}</span>
+        ),
+      )}
+    </>
+  );
+}

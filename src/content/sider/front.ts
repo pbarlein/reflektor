@@ -143,6 +143,21 @@ export const front: Side = {
           {
             maksTegn: 260,
             jobb: "Arbeidsmengden for kunden. Den er innvendingen, ikke prisen.",
+            /*
+             * TRE UTHEVINGER, IKKE FIRE. Avsnittet har fem setninger, og de
+             * tre som er valgt svarer på jobben over: hvor lite arbeid det
+             * er for kunden, at ingenting kommer i tillegg, og at de kan gå.
+             *
+             * «8–10 ferdige videoer» ble vurdert og utelatt. Den er sann og
+             * sterk, men den svarer på volum, ikke på innvendingen, og en
+             * fjerde utheving i samme avsnitt gjør at ingen av dem stikker
+             * seg ut. Vil Pål ha den inn, er det én linje her.
+             */
+            uthev: [
+              "Én produksjonsdag hos dere i måneden",
+              "alt er inkludert",
+              "ingen binding",
+            ],
           },
         ),
         "front.hero.cta": tekst("Få et strategiforslag", { maksTegn: 24 }),
@@ -254,6 +269,14 @@ export const front: Side = {
           {
             maksTegn: 220,
             jobb: "Hva som gjør fastprisen mulig. Innvendingen bak innvendingen.",
+            /*
+             * ÉN utheving. Merknaden står på den mørke flaten i 14 px, og
+             * der er oransje tekst allerede et sterkt signal. «Fungerer det
+             * ikke, sier dere opp» er den andre kandidaten, men to oransje
+             * fraser i tre setninger leser som en reklame, ikke som en
+             * opplysning.
+             */
+            uthev: ["ingen bindingstid"],
           },
         ),
       },

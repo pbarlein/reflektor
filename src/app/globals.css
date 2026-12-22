@@ -564,3 +564,34 @@ html {
     margin-top: 1rem;
   }
 }
+
+/*
+ * UTHEVET COPY — permanent, ikke i bevegelse.
+ *
+ * Bestilt av Pål 22.12.2026: ordene som utløser salg skal stå uthevet i
+ * merkevareoransjen, hele tiden. To runder med rulledrevne effekter ble
+ * forkastet først; dette er det som ble igjen, og det er det eneste av de
+ * tre som faktisk peker på innholdet i stedet for på seg selv.
+ *
+ * FARGEN ER MÅLT, IKKE VALGT. Tallene står i tokens/overstyringer.css:
+ *
+ *   på beige   #DE4826 = 3,658   kun ≥24px eller ≥19px halvfet
+ *              #C03A1C = 4,792   holder i alle størrelser     ← brukes
+ *   på brun    #DE4826 = 3,92    stryker
+ *              #F0704F = 5,52    holder                       ← brukes
+ *
+ * Hvorfor en variabel og ikke to klasser: en ny mørk seksjon skal få riktig
+ * farge uten at noen husker å sette den. `text-pa-dyp` er klassen hver mørk
+ * blokk allerede bruker for tekstfargen sin, så den er stedet å henge det
+ * på. Lages en mørk flate uten den klassen, blir uthevingen for mørk — og
+ * det ser man med en gang, i motsetning til et kontrastbrudd som bare
+ * måleverktøy finner.
+ */
+.uthevet {
+  font-weight: 600;
+  color: var(--uthev-farge, var(--color-aksent-tekst));
+}
+
+.text-pa-dyp {
+  --uthev-farge: var(--color-aksent-pa-dyp);
+}

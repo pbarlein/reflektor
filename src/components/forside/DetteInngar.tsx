@@ -2,7 +2,7 @@ import { Container } from "@/components/Container";
 import { Eyebrow, Merkelapp } from "@/components/Eyebrow";
 import { knappeklasser } from "@/components/Knapp";
 import { Omtalevideo } from "@/components/Omtalevideo";
-import { TbdMarkor, hentTekst, slotsISeksjon } from "@/components/Slot";
+import { TbdMarkor, Uthev, hentTekst, slotsISeksjon } from "@/components/Slot";
 import { front } from "@/content/sider/front";
 import { tilbud } from "@/content/site";
 import { SEKSJONSLUFT } from "./rytme";
@@ -293,9 +293,7 @@ export function DetteInngar() {
               <p>{tilbud.stillbilder}</p>
               <p>{tilbud.bruksrett}</p>
               <p>
-                {hentTekst(front, "front.price.note") ?? (
-                  <TbdMarkor id="front.price.note" />
-                )}
+                <Uthev side={front} id="front.price.note" />
               </p>
             </div>
 

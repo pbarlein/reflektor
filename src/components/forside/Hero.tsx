@@ -1,7 +1,7 @@
 import { Container } from "@/components/Container";
 import { knappeklasser } from "@/components/Knapp";
 import { Klipp } from "@/components/Klipp";
-import { TbdMarkor, hentTekst } from "@/components/Slot";
+import { TbdMarkor, Uthev, hentTekst } from "@/components/Slot";
 
 import { front } from "@/content/sider/front";
 import { tilbud } from "@/content/site";
@@ -48,9 +48,7 @@ export function Hero() {
               </h1>
 
               <p className="hero-ingress mt-7 max-w-xl text-lg text-blekk-dempet">
-                {hentTekst(front, "front.hero.sub") ?? (
-                  <TbdMarkor id="front.hero.sub" />
-                )}
+                <Uthev side={front} id="front.hero.sub" />
               </p>
 
               <div className="hero-handling mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
