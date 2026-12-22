@@ -285,11 +285,11 @@ export const front: Side = {
             maksTegn: 220,
             jobb: "Hva som gjør fastprisen mulig. Innvendingen bak innvendingen.",
             /*
-             * ÉN utheving. Merknaden står på den mørke flaten i 14 px, og
-             * der er oransje tekst allerede et sterkt signal. «Fungerer det
-             * ikke, sier dere opp» er den andre kandidaten, men to oransje
-             * fraser i tre setninger leser som en reklame, ikke som en
-             * opplysning.
+             * ÉN utheving. Merknaden er tre setninger i 14 px på den
+             * mørke flaten, og to uthevinger der ville gjort hele
+             * merknaden til en uthevet blokk. «Fungerer det ikke, sier
+             * dere opp» er den andre kandidaten, og den som ville stått
+             * for tur hvis én til skal inn.
              */
             uthev: ["ingen bindingstid"],
           },

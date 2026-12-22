@@ -568,30 +568,39 @@ html {
 /*
  * UTHEVET COPY — permanent, ikke i bevegelse.
  *
- * Bestilt av Pål 22.12.2026: ordene som utløser salg skal stå uthevet i
- * merkevareoransjen, hele tiden. To runder med rulledrevne effekter ble
- * forkastet først; dette er det som ble igjen, og det er det eneste av de
- * tre som faktisk peker på innholdet i stedet for på seg selv.
+ * Bestilt av Pål 22.12.2026: ordene som utløser salg skal stå uthevet, hele
+ * tiden. To runder med rulledrevne effekter ble forkastet først; dette er
+ * det eneste av de tre som peker på innholdet i stedet for på seg selv.
  *
- * FARGEN ER MÅLT, IKKE VALGT. Tallene står i tokens/overstyringer.css:
+ * FARGEN ER TATT BORT IGJEN SAMME DAG, og det er en bevisst retrett.
+ * Bestillingen sa «i reflektor sin burnt orange», og slik sto det først.
+ * Sammenlignet side om side på den levende siden tapte den:
  *
- *   på beige   #DE4826 = 3,658   kun ≥24px eller ≥19px halvfet
- *              #C03A1C = 4,792   holder i alle størrelser     ← brukes
- *   på brun    #DE4826 = 3,92    stryker
- *              #F0704F = 5,52    holder                       ← brukes
+ *   ORANSJE BETYR «TRYKK HER» PÅ DENNE SIDEN. Knappen, menyknappen,
+ *   lenkene. Tre oransje fraser rett over «Få et strategiforslag» gir tre
+ *   ting som ser trykkbare ut og ikke er det, og svekker det ene signalet
+ *   som faktisk driver skjemautfyllinger. Pål så sammenligningen og valgte
+ *   bort fargen.
  *
- * Hvorfor en variabel og ikke to klasser: en ny mørk seksjon skal få riktig
- * farge uten at noen husker å sette den. `text-pa-dyp` er klassen hver mørk
- * blokk allerede bruker for tekstfargen sin, så den er stedet å henge det
- * på. Lages en mørk flate uten den klassen, blir uthevingen for mørk — og
- * det ser man med en gang, i motsetning til et kontrastbrudd som bare
- * måleverktøy finner.
+ * Uthevingen bæres nå av to signaler i stedet, begge nøytrale: halvfet, og
+ * full tekstfarge der resten av avsnittet er dempet. Det er mer kontrast,
+ * ikke mindre — #141414 mot #6B6B6B på beige, #F5F0E8 mot #C9BDB5 på brun.
+ *
+ * Variabelen er beholdt av samme grunn som før: en ny mørk seksjon skal få
+ * riktig farge uten at noen husker det. `text-pa-dyp` er klassen hver mørk
+ * blokk allerede bruker for tekstfargen sin, så den er stedet å henge det på.
+ *
+ * SKAL FARGEN INN IGJEN en gang: tallene er målt og står i
+ * tokens/overstyringer.css. På beige holder #C03A1C i alle størrelser
+ * (4,792) mens #DE4826 kun holder ≥24px eller ≥19px halvfet (3,658). På
+ * brun stryker #DE4826 (3,92) og #F0704F holder (5,52). Merkevareoransjen
+ * kan altså ikke brukes rett fram noen av stedene.
  */
 .uthevet {
   font-weight: 600;
-  color: var(--uthev-farge, var(--color-aksent-tekst));
+  color: var(--uthev-farge, var(--color-blekk));
 }
 
 .text-pa-dyp {
-  --uthev-farge: var(--color-aksent-pa-dyp);
+  --uthev-farge: var(--color-pa-dyp);
 }

@@ -19,9 +19,11 @@ export type Slot = {
   /** Hvilket spørsmål slotten besvarer. Følger med i copy-forespørselen. */
   jobb?: string;
   /**
-   * Fraser i `verdi` som skal stå uthevet i aksentfargen. Bestilt av Pål
-   * 22.12.2026: «highlight ordene/setningene som har mest salgsutløsende
-   * effekt permanent i reflektor sin burnt orange».
+   * Fraser i `verdi` som skal stå uthevet. Bestilt av Pål 22.12.2026:
+   * «highlight ordene/setningene som har mest salgsutløsende effekt
+   * permanent». Han ba om merkevareoransjen; den ble prøvd og tatt bort
+   * igjen samme dag — se `.uthevet` i globals.css. Uthevingen er nå
+   * halvfet skrift i full tekstfarge.
    *
    * Listen ligger HER og ikke i komponenten, fordi hvilke ord som selger er
    * en innholdsavgjørelse. Komponenten vet bare hvordan uthevingen ser ut.
