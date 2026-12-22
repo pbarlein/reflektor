@@ -584,7 +584,13 @@ html {
  *
  * Uthevingen bæres nå av to signaler i stedet, begge nøytrale: halvfet, og
  * full tekstfarge der resten av avsnittet er dempet. Det er mer kontrast,
- * ikke mindre — #141414 mot #6B6B6B på beige, #F5F0E8 mot #C9BDB5 på brun.
+ * ikke mindre. Målt på den levende siden:
+ *
+ *   beige   #1C1310 på #F6F4F1 = 16,63   mot #6A5A50 for resten
+ *   brun    #F5F0E8 på #2E1C14 = 14,32   mot #C9BDB5 for resten
+ *
+ * Merk at nøytralene er VARME her (--text-body er #1C1310, ikke #141414):
+ * tokens/overstyringer.css overstyrer vendorpaletten lenger ned i fila.
  *
  * Variabelen er beholdt av samme grunn som før: en ny mørk seksjon skal få
  * riktig farge uten at noen husker det. `text-pa-dyp` er klassen hver mørk
