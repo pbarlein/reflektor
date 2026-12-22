@@ -63,7 +63,7 @@ export const front: Side = {
           maksTegn: 48,
         }),
         "front.meta.description": tekst(
-          "Reflektor filmer hos dere én dag i måneden og publiserer 8–10 videoer på Instagram og Facebook. 30 000 kr/mnd. Tre måneders oppsigelse, ingen binding.",
+          "Reflektor filmer hos dere én dag i måneden og publiserer 8–10 videoer på Instagram og Facebook. 30 000 kr/mnd. Tre måneders oppsigelse, ingen bindingstid.",
           {
             maksTegn: 155,
             jobb: "Prisen bør stå. AEO vekter pristransparens tungt.",
@@ -139,7 +139,7 @@ export const front: Side = {
          * siterer de første linjene får ikke med hva Reflektor er.
          */
         "front.hero.sub": tekst(
-          "Reflektor er et SoMe-byrå i Oslo. Én produksjonsdag hos dere i måneden. Produksjonsmålet er 8–10 ferdige videoer, publisert to ganger i uken til Instagram og Facebook. Idé, opptak, klipp og publisering – alt er inkludert. Fast pris, ingen binding.",
+          "Reflektor er et SoMe-byrå i Oslo. Én produksjonsdag hos dere i måneden. Produksjonsmålet er 8–10 ferdige videoer, publisert to ganger i uken til Instagram og Facebook. Idé, opptak, klipp og publisering – alt er inkludert. Fast pris, ingen bindingstid.",
           {
             maksTegn: 260,
             jobb: "Arbeidsmengden for kunden. Den er innvendingen, ikke prisen.",
@@ -156,7 +156,7 @@ export const front: Side = {
             uthev: [
               "Én produksjonsdag hos dere i måneden",
               "alt er inkludert",
-              "ingen binding",
+              "ingen bindingstid",
             ],
           },
         ),
@@ -252,8 +252,23 @@ export const front: Side = {
       navn: "Pris",
       jobb: "Åpen pris. Selvkvalifisering, og AEO vekter det tungt.",
       slots: {
+        /*
+         * «INGEN BINDING» → «INGEN BINDINGSTID» 22.12.2026, bestilt av Pål,
+         * med hans egen begrunnelse: «selvom oppsigelsesfrist på 3 måneder
+         * er en form for binding, er det ikke bindingstid».
+         *
+         * Rettet tre steder samtidig, ikke bare det ene han pekte på:
+         * metabeskrivelsen (som sa «Tre måneders oppsigelse, ingen binding»
+         * i SAMME setning, og som er det Google viser i søkeresultatet),
+         * heroingressen, og overskriften her. Påstanden var den samme alle
+         * tre stedene, og den var like unøyaktig alle tre stedene.
+         *
+         * Formuleringen «tre måneders oppsigelse, ingen bindingstid» er
+         * dessuten den låste rammen fra kapittel 0.3 — den som allerede
+         * står eksplisitt på abonnementssiden.
+         */
         "front.price.eyebrow": tekst("Pris", { maksTegn: 30 }),
-        "front.price.h2": tekst("Én pris. Alt inkludert. Ingen binding.", {
+        "front.price.h2": tekst("Én pris. Alt inkludert. Ingen bindingstid.", {
           maksTegn: 60,
         }),
         /*
