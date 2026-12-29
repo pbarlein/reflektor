@@ -144,20 +144,22 @@ export const front: Side = {
             maksTegn: 260,
             jobb: "Arbeidsmengden for kunden. Den er innvendingen, ikke prisen.",
             /*
-             * TRE UTHEVINGER, IKKE FIRE. Avsnittet har fem setninger, og de
-             * tre som er valgt svarer på jobben over: hvor lite arbeid det
-             * er for kunden, at ingenting kommer i tillegg, og at de kan gå.
+             * ÉN utheving, kuttet fra tre 29.12.2026. Pål: «blir for rotete
+             * når det er det første man ser».
              *
-             * «8–10 ferdige videoer» ble vurdert og utelatt. Den er sann og
-             * sterk, men den svarer på volum, ikke på innvendingen, og en
-             * fjerde utheving i samme avsnitt gjør at ingen av dem stikker
-             * seg ut. Vil Pål ha den inn, er det én linje her.
+             * Han har rett, og grunnen er plassering, ikke antall: dette er
+             * det FØRSTE avsnittet på siden. Tre uthevinger i fem setninger
+             * leser som en markert tekst før leseren har fått tak i hva vi
+             * selger. Lenger ned på siden ville tre vært greit.
+             *
+             * Valget falt på arbeidsmengden fordi det er jobben slotten har
+             * (se `jobb` over): innvendingen er hvor mye jobb det blir for
+             * kunden, ikke prisen. «alt er inkludert» og «ingen bindingstid»
+             * står fortsatt i teksten — de er bare ikke uthevet, og «ingen
+             * bindingstid» gjentas uansett rett under knappen og i
+             * prismerknaden.
              */
-            uthev: [
-              "Én produksjonsdag hos dere i måneden",
-              "alt er inkludert",
-              "ingen bindingstid",
-            ],
+            uthev: ["Én produksjonsdag hos dere i måneden"],
           },
         ),
         "front.hero.cta": tekst("Få et strategiforslag", { maksTegn: 24 }),

@@ -77,6 +77,12 @@ export function Klipp({
         : { "data-plakat": poster ?? `${sti}.jpg` })}
       preload={ivrig ? "metadata" : "none"}
       autoPlay={ivrig || undefined}
+      /*
+        `data-ivrig` er kroken `Autospillvern` finner klippet på. Den
+        starter avspillingen ved første berøring når telefonen har nektet
+        autospill — lavstrøm- og lavdatamodus gjør det uten varsel.
+      */
+      data-ivrig={ivrig || undefined}
       muted
       loop
       playsInline

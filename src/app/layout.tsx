@@ -4,6 +4,7 @@ import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Samtykkebanner } from "@/components/Samtykke";
+import { Autospillvern } from "@/components/Autospillvern";
 import { Samtykkestandard, Sporing } from "@/components/Sporing";
 import { Ankerhopp } from "@/components/Ankerhopp";
 import { Kildefanger } from "@/components/Kildefanger";
@@ -177,6 +178,12 @@ export default function RootLayout({
         <Sporing />
         <Kildefanger />
         <Ankerhopp />
+        {/*
+          Starter klippet over folden ved første berøring når telefonen har
+          nektet autospill. Ligger her og ikke i heroen fordi fire sider har
+          et slikt klipp. Rendrer ingenting. Se Autospillvern.tsx.
+        */}
+        <Autospillvern />
         {/*
           Hoppelenke. WCAG 2.4.1 Bypass Blocks (nivå A) krever en mekanisme
           for å hoppe over gjentatt innhold.
