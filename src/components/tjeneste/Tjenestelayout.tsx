@@ -102,6 +102,22 @@ function Kundeord({ slug }: { slug: string }) {
  * personskifte midt på siden leser som to forfattere. Avgrensningsblokken
  * er omformulert til «Er dette riktig side?», som slipper unna valget helt.
  */
+/*
+ * OVERSKRIFTER SOM KRYMPET. Rettet 01.01.2027.
+ *
+ * De tre h3-ene under sto som `text-2xl sm:text-[1.75rem]`, altså 30 px på
+ * mobil og 28 px fra 640 px og oppover. En overskrift som blir MINDRE når
+ * skjermen blir større er ikke en avgjørelse noen tar; det er en verdi som
+ * har glidd. Alle andre overskrifter på siden vokser med bredden.
+ *
+ * 1,75 rem står heller ikke på typeskalaen — den har 24 og 30, ikke 28.
+ * Samme avvik som i DetteInngar, funnet i samme gjennomgang.
+ *
+ * Rettet ved å fjerne sm-verdien, ikke ved å heve den: 30 px er det
+ * størrelsen faktisk er på mobil, og å løfte den til skalaens neste trinn
+ * (38 px) ville gjort kortoverskriftene like store som seksjons-H2-ene på
+ * /faq og /en. Sju tjenestesider bruker denne malen.
+ */
 export function Tjenestelayout({
   side,
   nav = false,
@@ -321,7 +337,7 @@ export function Tjenestelayout({
         <section className="pb-20">
           <Container>
             <Merkelapp som="h2">Fire typer prosjekter</Merkelapp>
-            <h3 className="display mt-4 max-w-2xl text-2xl text-balance sm:text-[1.75rem]">
+            <h3 className="display mt-4 max-w-2xl text-2xl text-balance">
               Skilt på hvor innholdet skal vises, ikke på hvordan det ser ut
             </h3>
             {/*
@@ -341,7 +357,7 @@ export function Tjenestelayout({
                     <p className="font-sans text-xs font-medium tracking-[0.08em] text-blekk-dempet uppercase">
                       {e.flate}
                     </p>
-                    <h3 className="display mt-4 text-2xl sm:text-[1.75rem]">
+                    <h3 className="display mt-4 text-2xl">
                       <span className="underline decoration-transparent decoration-1 underline-offset-[0.25em] transition-colors group-hover:decoration-aksent motion-reduce:transition-none">
                         {e.navn}
                       </span>
@@ -376,7 +392,7 @@ export function Tjenestelayout({
                     designsystemets egen utgang for akkurat det — se
                     overstyringer.css.
                   */}
-                  <h3 className="display text-2xl text-balance sm:text-[1.75rem]">
+                  <h3 className="display text-2xl text-balance">
                     {s.sporsmal}
                   </h3>
                   {/*
