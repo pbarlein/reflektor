@@ -2486,8 +2486,16 @@ export const eiker = [
  *      tilbudt det.
  *   3. Kunnskapen nevnes kort. Ingen detaljer om kanaloppsett, budsjetter,
  *      tidligere ansatte eller resultater.
- *   4. Den faste avtalen er det eneste tilbudet som markedsføres her.
- *      Ingen mindre pakker og ingen andre priser. (Ny i versjon 3.)
+ *   4. Den faste avtalen er hovedtilbudet, og den eneste prisen i
+ *      markeringen. (Ny i versjon 3.)
+ *
+ *      MYKET OPP 02.01.2027, bestilt av Pål: prisseksjonen nevner nå også
+ *      enkeltprosjekter fra 40 000 kr, som et avsnitt til sist. Versjon 3
+ *      sa «ingen mindre pakker eller andre priser»; den setningen gjelder
+ *      altså ikke lenger bokstavelig. Resten av regelen står: ingen andre
+ *      pakker, og OfferCatalog sier fortsatt bare månedsprisen — schema,
+ *      tittel, meta, ingress, knapper, FAQ og llms.txt ble uttrykkelig
+ *      holdt utenfor endringen.
  *   5. Ingen bestemte annonsebyråer nevnes eller anbefales. (Ny i
  *      versjon 3.)
  *
@@ -2557,7 +2565,7 @@ export const annonsevideo: Tjenesteside = {
     },
     {
       sporsmal: "Pris",
-      svar: `Den faste avtalen koster ${kr(tilbud.prisPerManed)} kr/mnd. Dere får én produksjonsdag i måneden og ${tilbud.videoerPerManed} ferdige videoer, som kan brukes fritt i annonser. Si fra i planleggingen, så lager vi dem for annonseformatene fra start.`,
+      svar: `Den faste avtalen koster ${kr(tilbud.prisPerManed)} kr/mnd. Dere får én produksjonsdag i måneden og ${tilbud.videoerPerManed} ferdige videoer, som kan brukes fritt i annonser. Si fra i planleggingen, så lager vi dem for annonseformatene fra start.\n\nTrenger dere bare én produksjon, tar vi også enkeltprosjekter fra ${kr(tilbud.fraPrisProsjekt)} kr.`,
       lenker: [{ sti: "/", tekst: "Den faste avtalen" }],
     },
   ],
@@ -2587,8 +2595,9 @@ export const annonsevideo: Tjenesteside = {
   pris: null,
   /*
    * ABONNEMENT, IKKE PROSJEKT. Versjon 3 av bestillingen (01.01.2027 kl.
-   * 23.30) fjernet prosjektprisen fra siden: den faste avtalen er det
-   * eneste tilbudet som markedsføres her. Da må schemaet si det samme —
+   * 23.30) gjorde den faste avtalen til sidens tilbud. Prisseksjonen nevner
+   * enkeltprosjekter fra 02.01.2027, men bare i prosa: markeringen skal si
+   * det siden selger, og det er månedsavtalen. Derfor —
    * `prismodell: "abonnement"` gir OfferCatalog månedsprisen og ikke
    * fra-prisen på enkeltprosjekter. Står det ulikt i tekst og markering,
    * er markeringen feil; se begrunnelsen i Schema.tsx.

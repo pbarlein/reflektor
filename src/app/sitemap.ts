@@ -61,7 +61,7 @@ const SIST_ENDRET: Record<string, string> = {
   "/": "2026-12-07",
   "/innholdsproduksjon": "2026-10-14",
   "/reklamefilm": "2027-01-01",
-  "/annonsevideo": "2027-01-01",
+  "/annonsevideo": "2027-01-02",
   "/videoproduksjon-i-oslo": "2026-10-14",
   "/employer-branding-video-oslo": "2026-10-14",
   "/eventfotograf-eventvideo": "2026-10-14",
