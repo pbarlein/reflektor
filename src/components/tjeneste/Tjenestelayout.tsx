@@ -134,7 +134,7 @@ export function Tjenestelayout({
         ikke som pris. Se TjenesteSchema for hvorfor forskjellen betyr noe.
       */}
       <TjenesteSchema
-        navn={side.h1}
+        navn={side.schemaNavn ?? side.h1}
         beskrivelse={side.beskrivelse}
         sti={side.sti}
         tjenestetype={side.tjenestetype}
@@ -421,6 +421,48 @@ export function Tjenestelayout({
                       </p>
                     ))}
 
+                  {/*
+                    TABELL: to kolonner som hører sammen rad for rad.
+                    Brukes av /annonsevideo til arbeidsdelingen mot kunden.
+                    `overflow-x-auto` fordi en tabell er det ene elementet
+                    som har lov til å være bredere enn spalten på mobil —
+                    se sidekravet om at selve siden aldri skal kunne rulle
+                    sideveis.
+                  */}
+                  {s.tabell && (
+                    <div className="mt-6 overflow-x-auto">
+                      <table className="w-full min-w-[20rem] border-collapse text-left">
+                        <thead>
+                          <tr>
+                            {s.tabell.kolonner.map((k) => (
+                              <th
+                                key={k}
+                                scope="col"
+                                className="border-b border-blekk py-3 pr-6 text-[0.8125rem] font-medium tracking-[0.04em] uppercase last:pr-0"
+                              >
+                                {k}
+                              </th>
+                            ))}
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {s.tabell.rader.map((rad) => (
+                            <tr key={rad[0]}>
+                              {rad.map((celle) => (
+                                <td
+                                  key={celle}
+                                  className="border-b border-kant py-3 pr-6 align-top leading-relaxed text-pretty text-blekk-dempet last:pr-0"
+                                >
+                                  {celle}
+                                </td>
+                              ))}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  )}
+
                   {s.punkter && (
                     <ul className="mt-6 grid gap-3">
                       {s.punkter.map((p) => (
@@ -429,7 +471,26 @@ export function Tjenestelayout({
                             aria-hidden
                             className="mt-2.5 size-1 shrink-0 rounded-full bg-aksent"
                           />
-                          <span className="leading-relaxed">{p}</span>
+                          {/*
+                            LEDD FØR LODDRETT STREK BLIR HALVFET, samme
+                            konvensjon som stegene på forsiden bruker
+                            («Vi planlegger.|Før opptak …»). Punktene på
+                            /annonsevideo er skrevet som ledesetning pluss
+                            forklaring, og uten dette leser de som fire
+                            lange setninger uten inngang.
+                          */}
+                          <span className="leading-relaxed">
+                            {p.includes("|") ? (
+                              <>
+                                <strong className="font-medium text-blekk">
+                                  {p.slice(0, p.indexOf("|"))}
+                                </strong>{" "}
+                                {p.slice(p.indexOf("|") + 1)}
+                              </>
+                            ) : (
+                              p
+                            )}
+                          </span>
                         </li>
                       ))}
                     </ul>

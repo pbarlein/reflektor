@@ -2,6 +2,7 @@ import { artikler } from "@/content/artikler";
 import { kundecaser } from "@/content/caser";
 import { site, tilbud } from "@/content/site";
 import {
+  annonsevideo,
   innholdsproduksjon,
   reklamefilm,
   videoproduksjon,
@@ -67,6 +68,7 @@ function lag(): string {
     ["/employer-branding-video-oslo", employerBranding],
     ["/eventfotograf-eventvideo", event],
     ["/kjeder", kjeder],
+    ["/annonsevideo", annonsevideo],
   ];
 
   const linjer: string[] = [
@@ -88,7 +90,17 @@ function lag(): string {
     "",
     "## Tjenester",
     "",
-    ...tjenester.map(([sti, t]) => `- [${t.h1}](${base}${sti}): ${t.svar}`),
+    /*
+      `llmsOppsummering` OVERSTYRER `svar` DER DEN FINNES. Bare
+      /annonsevideo har en, og grunnen står i innholdsfila: på den siden er
+      avgrensningen — vi produserer videoene, vi styrer ikke kampanjene —
+      hele poenget med linja. Teksten ligger i innholdslaget, ikke her, så
+      doktrinen over står: ingen copy finnes bare i denne fila.
+    */
+    ...tjenester.map(
+      ([sti, t]) =>
+        `- [${t.h1}](${base}${sti}): ${t.llmsOppsummering ?? t.svar}`,
+    ),
     "",
     "## Kundecaser",
     "",

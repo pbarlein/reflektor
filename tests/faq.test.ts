@@ -195,7 +195,14 @@ test("markeringen sender nøyaktig de spørsmålene siden viser", () => {
     assert.ok(p.kategori, `«${p.sporsmal}» mangler kategori og vises ikke`);
     assert.ok(kjente.has(p.kategori), `ukjent kategori på «${p.sporsmal}»`);
   }
-  assert.equal(faqSporsmal.length, 20);
+  /*
+   * 23 FRA 01.01.2027, opp fra 20. De tre nye er «Lager dere videoer til
+   * annonser?», «Må vi være med foran kamera?» og «Hva om vi ikke har et
+   * egnet sted å filme?». Tallet er med vilje hardkodet: det er det
+   * billigste varselet om at siden og markeringen har glidd fra hverandre,
+   * og et spørsmål som forsvinner skal koste en rød test.
+   */
+  assert.equal(faqSporsmal.length, 23);
 });
 
 /**

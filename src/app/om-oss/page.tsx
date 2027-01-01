@@ -132,7 +132,24 @@ export default function OmOss() {
                 >
                   <h3 className="text-lg font-medium">{p.tittel}</h3>
                   <p className="mt-3 leading-relaxed text-pretty text-pa-dyp-dempet">
-                    {p.tekst}
+                    {delAvsnitt(p.tekst, p.lenker).map((del) =>
+                      typeof del === "string" ? (
+                        del
+                      ) : (
+                        /*
+                          `aksent-pa-dyp` og ikke `aksent-tekst`: dette er
+                          den brune flaten, og merkevareoransjen stryker AA
+                          der. Se tokens/overstyringer.css.
+                        */
+                        <Link
+                          key={del.sti}
+                          href={del.sti}
+                          className="underline underline-offset-4 hover:text-aksent-pa-dyp"
+                        >
+                          {del.tekst}
+                        </Link>
+                      ),
+                    )}
                   </p>
                 </li>
               ))}

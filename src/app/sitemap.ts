@@ -60,16 +60,17 @@ const utelatt = new Set(["sosiale-medier-byra"]);
 const SIST_ENDRET: Record<string, string> = {
   "/": "2026-12-07",
   "/innholdsproduksjon": "2026-10-14",
-  "/reklamefilm": "2026-10-14",
+  "/reklamefilm": "2027-01-01",
+  "/annonsevideo": "2027-01-01",
   "/videoproduksjon-i-oslo": "2026-10-14",
   "/employer-branding-video-oslo": "2026-10-14",
   "/eventfotograf-eventvideo": "2026-10-14",
-  "/kjeder": "2026-10-08",
+  "/kjeder": "2027-01-01",
   "/reels-produksjon": "2026-10-14",
   "/kontaktoss": "2026-11-06",
   "/vart-arbeid": "2026-09-30",
-  "/om-oss": "2026-12-07",
-  "/faq": "2026-11-09",
+  "/om-oss": "2027-01-01",
+  "/faq": "2027-01-01",
   "/personvern": "2026-10-02",
   "/blogg": "2026-10-02",
   "/en": "2026-10-02",
@@ -128,6 +129,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: url("/reels-produksjon"),
       priority: 0.9,
       lastModified: sistEndret("/reels-produksjon"),
+    },
+    /*
+      /annonsevideo er ny 01.01.2027 og av samme type som de to over: en
+      kommersiell tjenesteside uten gammel Squarespace-URL, og derfor
+      utenfor `alleLandingssider`.
+    */
+    {
+      url: url("/annonsevideo"),
+      priority: 0.9,
+      lastModified: sistEndret("/annonsevideo"),
     },
     {
       url: url("/kontaktoss"),

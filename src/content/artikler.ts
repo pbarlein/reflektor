@@ -1310,12 +1310,13 @@ export const artikler: Artikkel[] = [
     beskrivelse:
       "Videomarkedsføring er å bruke video til å nå kunder: i sosiale medier, på nettsiden og i annonser. Formater, kanaler og hva som skal til for å lykkes.",
     publisert: "2024-06-25",
-    oppdatert: "2026-10-02",
+    oppdatert: "2027-01-01",
     blokker: [
       {
         type: "avsnitt",
         tekst:
           "Videomarkedsføring er å bruke video i markedsføringen: korte videoer i sosiale medier, film på nettsiden, reklamefilm og videoannonser. Video gir mer plass enn tekst og bilde til å vise produktet, menneskene og stemningen. For de fleste bedrifter er det korte, stående videoer i sosiale medier som gir mest igjen.",
+        lenker: [{ frase: "videoannonser", sti: "/annonsevideo" }],
       },
       { type: "overskrift", niva: 2, tekst: "Formatene" },
       {

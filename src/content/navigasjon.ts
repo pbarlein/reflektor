@@ -91,6 +91,7 @@ export const bunnmeny: { tittel: string; lenker: Lenke[] }[] = [
       { navn: "Reels-produksjon", sti: "/reels-produksjon" },
       { navn: "Innholdsproduksjon", sti: "/innholdsproduksjon" },
       { navn: "Reklamefilm", sti: "/reklamefilm" },
+      { navn: "Annonsevideo", sti: "/annonsevideo" },
       { navn: "Videoproduksjon i Oslo", sti: "/videoproduksjon-i-oslo" },
       { navn: "Employer branding-video", sti: "/employer-branding-video-oslo" },
       { navn: "Eventfotograf og -videograf", sti: "/eventfotograf-eventvideo" },

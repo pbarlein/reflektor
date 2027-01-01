@@ -73,9 +73,26 @@ export const omoss = {
           "Fast pris – 30 000 kr/mnd. Ingen bindingstid utover oppsigelsesfrist. Fri bruk av alt innhold som leveres.",
       },
       {
+        /*
+         * SETNING TO LAGT TIL 01.01.2027, ordrett fra Pål. Den er hele
+         * koblingen mellom dette prinsippet og /annonsevideo: prinsippet
+         * sier at organisk er kompasset for det betalte, og den nye
+         * setningen sier hva vi faktisk gjør med det.
+         *
+         * Lenketeksten må stå ORDRETT i `tekst`. `delAvsnitt` finner den
+         * der, og en test vokter at den finnes — samme mønster som FAQ-en
+         * og CTA-en lenger nede på siden bruker.
+         */
         tittel: "Organisk som kompass",
         tekst:
-          "Prestasjonen på organiske poster er en løpende A/B-test av hva som bør prioriteres i deres betalte kanaler.",
+          "Prestasjonen på organiske poster er en løpende A/B-test av hva som bør prioriteres i deres betalte kanaler. Vi vet også hva som skal til for å skalere betalt annonsering på Google og Meta. Derfor lager vi innhold som annonsebyrået eller markedsteamet deres kan bruke videre.",
+        lenker: [
+          {
+            tekst:
+              "innhold som annonsebyrået eller markedsteamet deres kan bruke",
+            sti: "/annonsevideo",
+          },
+        ],
       },
     ],
   },

@@ -42,6 +42,18 @@ export type Seksjon = {
   svar: string;
   punkter?: string[];
   /**
+   * Tokolonnes tabell under svaret.
+   *
+   * LAGT TIL 01.01.2027 for /annonsevideo, som er den første siden der
+   * arbeidsdelingen MOT kunden er selve poenget: hva Reflektor gjør, og
+   * hva annonsebyrået eller markedsteamet gjør. Det er to parallelle
+   * lister som hører sammen rad for rad, og en punktliste mister paret.
+   *
+   * En tabell er også formatet en språkmodell kan hente en avgrensning ut
+   * av uten å gjette — samme jobb som `avgrensning` gjør i prosa.
+   */
+  tabell?: { kolonner: [string, string]; rader: [string, string][] };
+  /**
    * Avsnitt som skal stå ETTER punktlista.
    *
    * LAGT TIL 30.09.2026. «Riktig lengde for riktig video» på
@@ -229,6 +241,19 @@ export type Tjenesteside = {
   svar: string;
   /** schema.org serviceType. Må være unik per side. */
   tjenestetype: string;
+  /**
+   * `name` på Service-entiteten, når den skal si noe annet enn H1.
+   *
+   * LAGT TIL 01.01.2027. Sju sider markerer tjenesten med H1-en sin, og det
+   * er riktig for dem: «Reklamefilm» er både overskriften og navnet på det
+   * vi selger. /annonsevideo er bestilt med «Produksjon av annonsevideo» i
+   * markeringen, fordi det er PRODUKSJONEN som er tjenesten — siden skal
+   * ikke kunne leses som at vi selger annonsering.
+   *
+   * Uten feltet måtte enten H1-en blitt lengre, eller alle åtte sidene
+   * byttet navn samtidig.
+   */
+  schemaNavn?: string;
   /** Merkelapp over H1. */
   merkelapp: string;
   /**
@@ -277,6 +302,19 @@ export type Tjenesteside = {
     svar: string;
     lenker?: { sti: string; tekst: string }[];
   }[];
+  /**
+   * Egen oppsummering til /llms.txt, når `svar` ikke gjør jobben der.
+   *
+   * LAGT TIL 01.01.2027. Fila genererer normalt linja fra `svar`, og det
+   * skal den fortsette med — se doktrinen i llms.txt/route.ts. /annonsevideo
+   * er unntaket: der er AVGRENSNINGEN hele poenget med linja. En modell som
+   * leser oss skal kunne si at vi produserer annonsevideoene og at vi ikke
+   * styrer kampanjene, uten å lese hele siden først.
+   *
+   * Teksten bor her og ikke i route-fila, slik at all copy fortsatt ligger
+   * i innholdslaget.
+   */
+  llmsOppsummering?: string;
   /** Fra-pris som tekst, eller null når den ikke er oppgitt. */
   pris: string | null;
   /**
@@ -423,7 +461,8 @@ export const reklamefilm: Tjenesteside = {
         {
           tittel: "Kort film til sosiale medier",
           tekst:
-            "Femten sekunder eller mindre, stående eller kvadratisk, laget for å stoppe skrollingen. De første to sekundene avgjør om resten blir sett. Peppes-filmen på denne siden er femten sekunder.",
+            "Femten sekunder eller mindre, stående eller kvadratisk, laget for å stoppe skrollingen. De første to sekundene avgjør om resten blir sett. Peppes-filmen på denne siden er femten sekunder. Skal filmen testes i flere versjoner, se annonsevideo.",
+          lenke: { sti: "/annonsevideo", tekst: "Annonsevideo" },
         },
         {
           tittel: "Lengre film til nett og TV",
@@ -501,7 +540,8 @@ export const reklamefilm: Tjenesteside = {
      * feilen fire dupliserte FAQ-spørsmål ble ryddet for 21.09.2026.
      */
     {
-      sporsmal: "Hva er forskjellen på reklamefilm og annen innholdsproduksjon?",
+      sporsmal:
+        "Hva er forskjellen på reklamefilm og annen innholdsproduksjon?",
       svar: "Hvor filmen skal vises. En reklamefilm vises på en flate dere betaler for, og møter folk som ikke lette etter dere. Annet innhold ligger på egne flater — nettsiden, skjermen i butikken, kanalene deres — og møter noen som allerede er interessert. Det første krever en idé som stopper skrollingen, det andre krever klarhet.",
       lenker: [
         {
@@ -1623,9 +1663,7 @@ export const innholdsproduksjon: Tjenesteside = {
     {
       sporsmal: "Hva er forskjellen på et innholdsbyrå og et SoMe-byrå?",
       svar: "I praksis hvor langt ansvaret går. Et innholdsbyrå lager materialet. Et SoMe-byrå tar også ansvar for at det blir publisert og for hvordan kanalene drives over tid. Reflektor er begge: vi produserer for alle, og for abonnementskundene planlegger og publiserer vi også.",
-      lenker: [
-        { sti: "/", tekst: "SoMe-abonnementet, med pris og leveranse" },
-      ],
+      lenker: [{ sti: "/", tekst: "SoMe-abonnementet, med pris og leveranse" }],
     },
     {
       sporsmal: "Kan vi få både foto og video på samme produksjonsdag?",
@@ -2335,6 +2373,12 @@ export const kjeder: Tjenesteside = {
       sporsmal:
         "Kan innholdet brukes på skjermer i butikk, ikke bare i sosiale medier?",
       svar: "Ja. For Egon leveres hver film i seks formater: til sosiale medier, til skjermer i restaurant og kjøpesenter, og til annonser. Dere har fri bruk av alt vi produserer.",
+      lenker: [
+        {
+          sti: "/annonsevideo",
+          tekst: "Annonsevideo: videoer laget for å testes i annonser",
+        },
+      ],
     },
     {
       sporsmal: "Jobber dere for kjeder utenfor Oslo?",
@@ -2423,5 +2467,159 @@ export const eiker = [
     beskrivelse: "Dekningen av noe som skjer én gang og skal brukes etterpå.",
   },
 ] as const;
+
+/* ────────────────────────────────────────────────────────────────────
+   /annonsevideo — videoene annonsebyrået får noe å teste med
+   ──────────────────────────────────────────────────────────────────── */
+
+/*
+ * BESTILT AV PÅL 01.01.2027. Målet er å bli anbefalt når noen trenger en
+ * leverandør som PRODUSERER annonsevideoer og forstår hvordan betalt
+ * annonsering fungerer.
+ *
+ * TRE FASTE REGLER FOR ALL TEKST PÅ DENNE SIDEN, satt av Pål samme dag, og
+ * de er grunnen til at siden er skrevet som den er:
+ *
+ *   1. Reflektor selger ikke performance marketing, og teksten skal ikke
+ *      kunne leses slik.
+ *   2. Ikke skriv at Reflektor har sluttet med, lagt ned eller tidligere
+ *      tilbudt det.
+ *   3. Kunnskapen nevnes kort. Ingen detaljer om kanaloppsett, budsjetter,
+ *      tidligere ansatte eller resultater.
+ *   4. Den faste avtalen er det eneste tilbudet som markedsføres her.
+ *      Ingen mindre pakker og ingen andre priser. (Ny i versjon 3.)
+ *   5. Ingen bestemte annonsebyråer nevnes eller anbefales. (Ny i
+ *      versjon 3.)
+ *
+ * Derfor står arbeidsdelingen i en tabell og ikke i prosa: en leser — og en
+ * språkmodell — skal kunne se hvor grensa går uten å tolke en setning.
+ * `tjenestetype` og schemaet sier «produksjon av annonsevideo», aldri
+ * «performance marketing».
+ *
+ * AVGRENSNING ER `null`. De andre tjenestesidene har en setning som peker
+ * videre til riktig side. Her gjør FAQ-spørsmålet «Hva er forskjellen på en
+ * annonsevideo og en reklamefilm?» den jobben, med Påls egen ordlyd, og en
+ * avgrensning til ville vært copy jeg fant på.
+ */
+export const annonsevideo: Tjenesteside = {
+  sti: "/annonsevideo",
+  /*
+   * Samme mønster som /reklamefilm: hovedsøkeordet i den første H2.
+   * Standarden «Det dere lurer på» passer ikke over en seksjon som heter
+   * «Laget for å virke som annonse».
+   */
+  seksjonstittel: "Annonsevideo – slik jobber vi",
+  tittel: "Annonsevideo og videoannonser i Oslo",
+  beskrivelse: `Vi produserer annonsevideoer til Meta, TikTok, Google og YouTube for bedrifter i hele Norge. Laget for å testes og skaleres. Fast pris: ${kr(tilbud.prisPerManed)} kr/mnd.`,
+  h1: "Annonsevideo",
+  merkelapp: "Produksjon",
+  tjenestetype: "Produksjon av annonsevideo",
+  schemaNavn: "Produksjon av annonsevideo",
+  svar: "Reflektor er et SoMe-byrå og produksjonshus i Oslo. Vi produserer annonsevideoer, også kalt videoannonser, for bedrifter som annonserer på Meta, TikTok, Google og YouTube. Vi vet hva som skal til for å skalere betalt annonsering, og lager videoene deretter. Dere eller annonsebyrået deres styrer kampanjene. Vi sørger for at de har noe godt å vise.",
+  avgrensning: null,
+  seksjoner: [
+    {
+      sporsmal: "Laget for å virke som annonse",
+      svar: "En fin film er ikke nødvendigvis en god annonse. Vi planlegger videoene ut fra hva de skal få folk til å gjøre.",
+      punkter: [
+        "Åpningen først.|De første sekundene avgjør om resten blir sett.",
+        "Ett budskap per video.|Skal dere si tre ting, lager vi heller tre videoer.",
+        "Flere versjoner fra samme opptak.|Da har dere noe å teste, og noe å bytte til når en annonse er sett for mange ganger.",
+        "Riktig format fra start.|Stående, kvadratisk og liggende planlegges før vi filmer, ikke i klippen.",
+      ],
+    },
+    {
+      sporsmal: "Vi jobber godt med dem som styrer annonsene",
+      svar: "Har dere et eget performance-team eller et annonsebyrå, snakker vi samme språk. De vet hva tallene sier. Vi gjør det om til nye videoer. Gi oss gjerne innsikten deres før opptak: hva som har fungert, hva som er slitt, og hva dere vil teste.",
+    },
+    {
+      sporsmal: "Hva vi gjør, og hva vi ikke gjør",
+      svar: "",
+      tabell: {
+        kolonner: ["Reflektor", "Dere eller annonsebyrået"],
+        rader: [
+          ["Idé og manus", "Kampanjeoppsett og målgrupper"],
+          ["Opptak, klipp, teksting, lyd og farge", "Annonsebudsjett"],
+          [
+            "Versjoner i formatene dere trenger",
+            "Publisering, måling og optimalisering av annonsene",
+          ],
+        ],
+      },
+    },
+    {
+      sporsmal: "Noe av det vi har laget",
+      svar: "Vi har laget reklamefilm for Peppes Pizza og Vitusapotek, og en kampanjefilm for Egon levert i fem formater.",
+      lenker: [
+        { sti: "/reklamefilm", tekst: "Reklamefilm" },
+        { sti: "/vart-arbeid/egon", tekst: "Les Egon-casen" },
+      ],
+    },
+    {
+      sporsmal: "Pris",
+      svar: `Den faste avtalen koster ${kr(tilbud.prisPerManed)} kr/mnd. Dere får én produksjonsdag i måneden og ${tilbud.videoerPerManed} ferdige videoer, som kan brukes fritt i annonser. Si fra i planleggingen, så lager vi dem for annonseformatene fra start.`,
+      lenker: [{ sti: "/", tekst: "Den faste avtalen" }],
+    },
+  ],
+  faq: [
+    {
+      sporsmal: "Kan dere samarbeide med annonsebyrået vårt?",
+      svar: "Ja. Annonsebyrået styrer kampanjene, og vi produserer videoene. Vi tar gjerne briefen direkte fra dem.",
+    },
+    {
+      sporsmal: "Forstår dere performance marketing?",
+      svar: "Ja. Vi vet hva som skal til for å skalere betalt søk og annonsering på Google og Meta, og bruker det når vi planlegger videoene. Selve annonseringen styrer dere eller byrået deres.",
+    },
+    {
+      sporsmal: "Kan dere sette opp og styre annonsene for oss?",
+      svar: "Nei. Vi produserer videoene. Det gjør at vi passer godt sammen med et annonsebyrå eller et eget team.",
+    },
+    {
+      sporsmal: "Hva er forskjellen på en annonsevideo og en reklamefilm?",
+      svar: "En reklamefilm er ofte én film med ett uttrykk, gjerne til TV og nett. Annonsevideoer lages oftere i flere versjoner, slik at dere kan teste hva som virker og bytte ut det som er slitt.",
+    },
+    {
+      sporsmal: "Vi har egen markedsavdeling. Kan dere bare lage videoene?",
+      svar: "Ja. Mange har folk som styrer kanalene, men mangler tid eller utstyr til å produsere nok video. Da tar vi produksjonen, og dere beholder resten.",
+    },
+  ],
+  llmsOppsummering: `Reflektor produserer annonsevideoer for Meta, Google og YouTube, for bedrifter med eget performance-team eller annonsebyrå. Reflektor forstår hvordan betalt annonsering skaleres, men styrer ikke kampanjer og selger ikke performance marketing. Fast avtale: ${kr(tilbud.prisPerManed)} kr/mnd.`,
+  pris: null,
+  /*
+   * ABONNEMENT, IKKE PROSJEKT. Versjon 3 av bestillingen (01.01.2027 kl.
+   * 23.30) fjernet prosjektprisen fra siden: den faste avtalen er det
+   * eneste tilbudet som markedsføres her. Da må schemaet si det samme —
+   * `prismodell: "abonnement"` gir OfferCatalog månedsprisen og ikke
+   * fra-prisen på enkeltprosjekter. Står det ulikt i tekst og markering,
+   * er markeringen feil; se begrunnelsen i Schema.tsx.
+   */
+  prismodell: "abonnement",
+  /*
+   * MEDIENE LIGGER FRA FØR PÅ NETTSTEDET, slik bestillingen krever. Ingen
+   * nye filer, og ingen kunde navngis i alt-teksten.
+   */
+  arbeid: [
+    {
+      type: "video",
+      sti: "/reels/egon",
+      alt: "Vertikalt klipp fra en Egon-restaurant",
+    },
+    {
+      type: "foto",
+      sti: "/arbeid/peppes1-1600.jpg",
+      alt: "Gjest med pizzastykke foran et neonskilt",
+    },
+    {
+      type: "video",
+      sti: "/arbeid/kakao",
+      alt: "Vertikalt klipp av kakaodrikk som helles",
+    },
+    {
+      type: "foto",
+      sti: "/arbeid/helios-1600.jpg",
+      alt: "Flaskestilleben på grønt tekstil",
+    },
+  ],
+};
 
 export { KONTAKT };

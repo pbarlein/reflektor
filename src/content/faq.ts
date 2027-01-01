@@ -215,7 +215,7 @@ export const faqSporsmal: FaqPunkt[] = [
   },
   {
     sporsmal: "Er det bindingstid, og kan vi prøve først?",
-    svar: "Ingen bindingstid, kun ordinær oppsigelsesfrist på tre måneder. Vi mener dere skal bli fordi arbeidet virker, ikke fordi en kontrakt hindrer dere i å gå.\n\nAbonnementet selger vi ikke som prøvepakke eller én enkelt produksjonsdag. Samarbeidet er løpende, fordi det er konsistensen som gir resultater. Ett innhold gir sjelden effekt uansett hvor godt det er. I praksis fungerer de første månedene som en prøveperiode uansett: dere ser hvordan produksjonsdagen går, hvordan innholdet blir og hvordan det presterer, og dere kan si opp med tre måneders frist.\n\nTrenger dere én film og ikke en hel kalender, tar vi det som et enkeltprosjekt. Det står mer om det over.\n\nVil dere se hvordan vi tenker før dere bestemmer dere, lager vi et komplett strategiforslag gratis, med research på deres egne kanaler og konkrete innholdsserier, uten forpliktelser.",
+    svar: "Ingen bindingstid, kun ordinær oppsigelsesfrist på tre måneder. Vi mener dere skal bli fordi arbeidet virker, ikke fordi en kontrakt hindrer dere i å gå.\n\nAbonnementet selger vi ikke som prøvepakke eller én enkelt produksjonsdag. Samarbeidet er løpende, fordi det er konsistensen som gir resultater. Ett innhold gir sjelden effekt uansett hvor godt det er. I praksis fungerer de første månedene som en prøveperiode uansett: dere ser hvordan produksjonsdagen går, hvordan innholdet blir og hvordan det presterer, og dere kan si opp med tre måneders frist.\n\nTrenger dere én film og ikke en hel kalender, tar vi det som et enkeltprosjekt. Det står mer om det over.\n\nVil dere se hvordan vi tenker før dere bestemmer dere, lager vi et komplett strategiforslag gratis, med research på deres egne kanaler og konkrete innholdsserier, uten forpliktelser.\n\nEr en avtalt prøveperiode viktig for dere, kan dere spørre oss om det.",
     kategori: "pris",
   },
   {
@@ -239,6 +239,33 @@ export const faqSporsmal: FaqPunkt[] = [
     sporsmal: "Kan dere levere mer enn 8–10 videoer i måneden?",
     svar: "Ja. Leveransen skalerer med antall produksjonsdager. Én produksjonsdag i måneden gir 8–10 ferdige videoer til 30 000 kr/mnd. Trenger dere mer, legger vi til flere produksjonsdager til 30 000 kr per ekstra dag, og publiseringsfrekvensen økes tilsvarende. Har dere flere lokasjoner eller avdelinger, kan produksjonsdagene fordeles på ulike steder. Trenger dere flere varianter av åpningen på en video til testing i annonsering, lager vi det når det er et konkret behov.",
     kategori: "tjenesten",
+  },
+  /*
+   * TRE NYE SPØRSMÅL 01.01.2027, bestilt av Pål.
+   *
+   * Det første følger den nye siden /annonsevideo. Lenketeksten står
+   * ordrett i svaret, slik `delAvsnitt` krever, og markeringen får svaret
+   * uten lenke — se Faqlenke lenger oppe.
+   *
+   * De to siste kommer fra ekte kundehenvendelser høsten 2026. De hører
+   * under «Slik foregår det» fordi de besvares før et opptak, ikke før et
+   * kjøp.
+   */
+  {
+    sporsmal: "Lager dere videoer til annonser?",
+    svar: "Ja. Vi produserer annonsevideoer for Meta, Google og YouTube, i versjonene dere trenger for å teste. Dere eller annonsebyrået deres styrer annonsene.",
+    kategori: "tjenesten",
+    lenker: [{ tekst: "annonsevideoer", sti: "/annonsevideo" }],
+  },
+  {
+    sporsmal: "Må vi være med foran kamera?",
+    svar: "Nei. Vi kan filme produktet, arbeidet, kundene deres eller innleide profiler. Vil noen av dere være med, hjelper vi dem i gang.",
+    kategori: "praktisk",
+  },
+  {
+    sporsmal: "Hva om vi ikke har et egnet sted å filme?",
+    svar: "Da kan vi filme i studioet vårt i Oslo eller på en annen lokasjon. Det fungerer også for nettbutikker og bedrifter uten eget lokale.",
+    kategori: "praktisk",
   },
 ];
 
