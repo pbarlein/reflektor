@@ -107,7 +107,19 @@ export function DetteInngar() {
               <Eyebrow variant="dyp">
                 {hentTekst(front, "front.how.eyebrow")}
               </Eyebrow>
-              <h2 className="mt-4 max-w-xl text-[1.875rem] leading-[1.05] tracking-[-0.02em] text-balance sm:text-[2.5rem] lg:text-[2.75rem]">
+              {/*
+                STØRRELSEN ER TYPESKALAEN, ikke egne rem-verdier. Her sto
+                1,875 / 2,5 / 2,75 rem med egen leading og sporing — altså
+                30/40/44 px, mens forsidens fire andre seksjonsoverskrifter
+                står på skalaens 38/48. Avviket var ikke besluttet noe sted,
+                og det gjorde denne seksjonen til den eneste med en mindre
+                tittel enn de andre.
+
+                Leading og sporing er droppet med dem: `h2` i
+                tokens/overstyringer.css setter 1,12 og -0,015em for alle
+                overskrifter, og det er verdiene de fire andre bruker.
+              */}
+              <h2 className="mt-4 max-w-xl text-3xl sm:text-4xl">
                 {hentTekst(front, "front.how.h2") ?? (
                   <TbdMarkor id="front.how.h2" />
                 )}
