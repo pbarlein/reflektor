@@ -104,9 +104,16 @@ function lag(): string {
     "",
     "## Kundecaser",
     "",
-    ...kundecaser.map(
-      (c) => `- [${c.h1}](${base}/vart-arbeid/${c.slug}): ${c.kortingress}`,
-    ),
+    /*
+     * JULEKALENDEREN HENGES PÅ SOULCAKE-LINJA, 02.01.2027. Teksten er
+     * `kortversjon` fra caset og ikke skrevet på nytt her: forsiden bruker
+     * den samme setningen, og to utgaver av samme tall ville før eller
+     * siden sprikt.
+     */
+    ...kundecaser.map((c) => {
+      const kalender = c.julekalender ? ` ${c.julekalender.kortversjon}` : "";
+      return `- [${c.h1}](${base}/vart-arbeid/${c.slug}): ${c.kortingress}${kalender}`;
+    }),
     "",
     "## Om selskapet",
     "",

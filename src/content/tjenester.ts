@@ -578,7 +578,8 @@ export const reklamefilm: Tjenesteside = {
     },
     {
       sporsmal: "Jobber dere utenfor Oslo?",
-      svar: "Ja. Reflektor holder til i Oslo og produserer for bedrifter i hele Norge.",
+      svar:
+        "Ja. Vi holder til i Oslo og filmer mest der og innenfor rundt en times kjøring. Trenger filmen et annet sted, produserer vi i hele landet.",
     },
   ],
   pris: null,
@@ -878,7 +879,7 @@ export const videoproduksjon: Tjenesteside = {
         før eller siden står ulikt. Postnummeret kuttes fordi setningen
         allerede sier «i Oslo».
       */
-      svar: `Ja. Reflektor holder til i ${site.kontakt.adresse.split(",")[0]} i Oslo og produserer for bedrifter i hele Norge, blant annet for Retail24 i Sandefjord.`,
+      svar: `Ja. Vi holder til på ${site.kontakt.adresse.split(",")[0]} i Oslo og filmer mest i byen og innenfor rundt en times kjøring. Vi produserer også i hele landet når dere trenger det, blant annet for Retail24 i Sandefjord.`,
     },
   ],
   pris: null,
@@ -1658,7 +1659,8 @@ export const innholdsproduksjon: Tjenesteside = {
     },
     {
       sporsmal: "Leverer dere innholdsproduksjon utenfor Oslo?",
-      svar: `Ja. Reflektor holder til i ${site.kontakt.adresse} og produserer for bedrifter i hele Norge, blant annet for Retail24 i Sandefjord og for kjeder med avdelinger over hele landet.`,
+      svar:
+        "Ja. Vi holder til i Oslo og filmer mest der og innenfor rundt en times kjøring. Vi produserer også i hele landet når dere trenger det, blant annet for Retail24 i Sandefjord.",
     },
     {
       sporsmal: "Hva er forskjellen på et innholdsbyrå og et SoMe-byrå?",
@@ -1993,7 +1995,8 @@ export const reelsproduksjon: Tjenesteside = {
     },
     {
       sporsmal: "Lager dere reels for bedrifter utenfor Oslo?",
-      svar: "Ja. Reflektor holder til i Oslo og produserer for bedrifter i hele Norge, blant annet for kjeder med avdelinger over hele landet.",
+      svar:
+        "Ja. Produksjonsdagene våre er mest i Oslo og innenfor rundt en times kjøring, men vi kommer til dere i hele landet når dere trenger det.",
     },
     {
       sporsmal: "Hvor lang bør en Reel være?",
@@ -2082,7 +2085,7 @@ export const kjeder: Tjenesteside = {
   h1: "Foto, video og reklamefilm for kjeder",
   merkelapp: "Kjeder og retail",
   tjenestetype: "Løpende foto- og videoproduksjon for kjeder og retail",
-  svar: "Reflektor lager foto, video og reklamefilm for norske kjeder. Vi har produsert for Anton Sport i over tre år, laget innhold til Egons nærmere 50 restauranter over hele landet, og laget TV-reklame for Vitusapotek og Peppes Pizza. Arbeidet går på faste månedlige avtaler, og markedsteamet hos kunden styrer kanalene selv.",
+  svar: "Reflektor lager foto, video og reklamefilm for norske kjeder. Vi har produsert for Anton Sport i over tre år, laget innhold til Egons nærmere 50 restauranter over hele landet, og laget TV-reklame for Vitusapotek. For Peppes Pizza lager vi alt fra TV-reklame til menybilder. Arbeidet går på faste månedlige avtaler, og markedsteamet hos kunden styrer kanalene selv.",
   seksjonstittel: "Kjedene vi produserer for",
   avgrensning: [
     "Skal dere ha én film til én kampanje, er det ",
@@ -2162,10 +2165,18 @@ export const kjeder: Tjenesteside = {
     },
     {
       sporsmal: "Peppes Pizza",
-      svar: "Reflektor har laget reklamefilm for Peppes Pizza. TV-reklamen i forbindelse med Premier League er laget av oss.",
+      /*
+       * UTVIDET 02.01.2027. Svaret nevnte bare reklamefilmen. Peppes er den
+       * kunden som dekker hele spennet vi kan levere en kjede, og det er
+       * poenget med å vise dem her.
+       */
+      svar:
+        "Reflektor lager alt fra TV-reklame til menybilder for Peppes Pizza: reklamefilm, annonsevideoer, organisk innhold til sosiale medier og menybilder til alle restaurantene. TV-reklamen i forbindelse med Premier League er laget av oss.",
       punkter: [
         "Reklamefilm for TV og nett",
         "TV-reklame knyttet til Premier League",
+        "Annonsevideoer og organisk innhold til sosiale medier",
+        "Menybilder til alle restaurantene",
       ],
       /*
        * AUTOSPILL, IKKE AVSPILLER. Bestilt av Pål 29.09.2026: «endre på
@@ -2382,7 +2393,8 @@ export const kjeder: Tjenesteside = {
     },
     {
       sporsmal: "Jobber dere for kjeder utenfor Oslo?",
-      svar: "Ja. Reflektor holder til i Oslo og produserer for bedrifter i hele Norge. Egon-materialet dekker restauranter fra sør til nord.",
+      svar:
+        "Ja. Vi filmer mest i Oslo og innenfor rundt en times kjøring, og i hele landet når kjeden trenger materiale fra andre steder. Det vi lager, kan brukes i alle butikkene og restaurantene deres.",
     },
   ],
   pris: null,

@@ -65,6 +65,12 @@ export function Kontakt() {
                   </p>
                   <p className="mt-1">{site.kontakt.adresse}</p>
                   {/*
+                    HVOR VI FILMER, under gateadressen. Samme grad og
+                    farge som adressen: dette er en opplysning på linje
+                    med den, ikke et salgsargument.
+                  */}
+                  <p className="mt-1">{site.kontakt.dekning}</p>
+                  {/*
                     `inline-flex min-h-6` og ikke bare en lenke: WCAG 2.2
                     AA 2.5.8 krever 24x24 CSS-piksler for klikkmål. Unntaket
                     for «inline» gjelder lenker som står inne i en setning —

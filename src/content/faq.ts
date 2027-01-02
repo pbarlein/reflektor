@@ -88,7 +88,7 @@ export const faqKategorier: { id: Faqkategori; tittel: string }[] = [
 export const faqSporsmal: FaqPunkt[] = [
   {
     sporsmal: "Hva er et SoMe-byrå?",
-    svar: "Et SoMe-byrå tar ansvar for en bedrifts tilstedeværelse i sosiale medier: research, strategi, produksjon av innhold og publisering. Forskjellen fra et markedsføringsbyrå er at arbeidet er løpende og ikke kampanjebasert. Vi er til stede hver uke i stedet for å lage én film i året. Abonnementet er Reflektors eneste løpende tjeneste. Hver måned kommer vi til dere med kamera, lys og kjøreplan, produserer film og stillbilder og publiserer to ganger i uka på Instagram med krysspublisering til Facebook. Vi jobber med sosiale medier for bedrifter i hele Norge og holder til i Oslo. Prisen er fast: 30 000 kroner i måneden.",
+    svar: "Et SoMe-byrå tar ansvar for en bedrifts tilstedeværelse i sosiale medier: research, strategi, produksjon av innhold og publisering. Forskjellen fra et markedsføringsbyrå er at arbeidet er løpende og ikke kampanjebasert. Vi er til stede hver uke i stedet for å lage én film i året. Abonnementet er Reflektors eneste løpende tjeneste. Hver måned kommer vi til dere med kamera, lys og kjøreplan, produserer film og stillbilder og publiserer to ganger i uka på Instagram med krysspublisering til Facebook. Vi holder til i Oslo og filmer mest i byen og innenfor rundt en times kjøring, og i hele landet når kunden trenger det. Prisen er fast: 30 000 kroner i måneden.",
     kategori: "tjenesten",
   },
   {
@@ -183,8 +183,21 @@ export const faqSporsmal: FaqPunkt[] = [
     kategori: "pris",
   },
   {
+    /*
+     * TO ENDRINGER 02.01.2027, bestilt av Pål.
+     *
+     * «GARANTERER» ER UTE. Svaret sa at vi garanterer 8–10 filmer, mens
+     * resten av nettstedet sier at 8–10 er et produksjonsmål og ikke en
+     * garanti — Påls egen formulering, og den skal ikke mykes opp eller
+     * motsies. Nå står det «det vi kontrollerer».
+     *
+     * SETNINGEN OM PROSENTMÅL ER FJERNET. Poenget sto allerede i de to
+     * setningene foran.
+     *
+     * Hardt mellomrom i 62 000: tallet delte seg over to linjer.
+     */
     sporsmal: "Hvilke resultater kan vi forvente?",
-    svar: "Vi lover ikke tall, og vi anbefaler skepsis mot byråer som gjør det. Resultatene avhenger av bransje, utgangspunkt, hva dere selger og hvor kjent dere er fra før. Ingen kan garantere en prosentvis vekst uten å kjenne alt dette. Målet vårt er å øke engasjementet og bygge merkevare over tid. Det er bevisst ikke formulert som et tall. Setter man et prosentmål på merkevarebygging for en bedrift man ikke har jobbet med ennå, gjetter man. Et byrå som styrer etter et engasjementstall, ender dessuten med å lage innhold som jager tallet i stedet for å bygge merkevaren. Det vi garanterer er leveransen: 8–10 ferdige filmer i måneden som produksjonsmål, stillbilder og publisering to ganger i uka gjennom hele året. Det er den delen vi faktisk kontrollerer, og den holder vi. Merkevare bygges over år, ikke måneder. Er dere ute etter målbar effekt på kort sikt, er annonsering et riktigere verktøy enn oss.",
+    svar: "Vi lover ikke tall, og vi anbefaler skepsis mot byråer som gjør det. Resultatene avhenger av bransje, utgangspunkt, hva dere selger og hvor kjent dere er fra før. Ingen kan garantere en prosentvis vekst uten å kjenne alt dette. Målet vårt er å øke engasjementet og bygge merkevare over tid. Det er bevisst ikke formulert som et tall. Et byrå som styrer etter et engasjementstall, ender dessuten med å lage innhold som jager tallet i stedet for å bygge merkevaren. Det vi kan vise, er hva andre har fått: Reels på Soulcakes konto hadde 6,8 millioner visninger fra april 2022 til september 2026, og over 80 prosent av innholdet der kommer fra oss. Julekalenderen vi laget for dem i desember 2026, fikk nesten 62 000 kommentarer. Det vi kontrollerer hos dere, er leveransen: én produksjonsdag i måneden, 8–10 ferdige filmer som produksjonsmål og publisering to ganger i uka gjennom hele året. Merkevare bygges over år, ikke måneder. Er dere ute etter målbar effekt på kort sikt, er annonsering et riktigere verktøy enn oss.",
     kategori: "resultater",
   },
   {

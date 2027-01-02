@@ -58,7 +58,8 @@ export default function KontaktOss() {
           <p className="mt-8 max-w-2xl border-l-2 border-aksent pl-6 text-lg leading-relaxed text-pretty sm:pl-8 sm:text-xl">
             Innen {tilbud.strategiforslagVirkedager} virkedager får dere et
             forslag til hvordan en måned med Reflektor kan se ut hos dere. Vi
-            holder til i Oslo og jobber i hele Norge.
+            holder til i Oslo og filmer mest der og innenfor rundt en times
+            kjøring, og i hele landet når dere trenger det.
           </p>
 
           <div className="mt-14 grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">

@@ -65,12 +65,11 @@ import { SEKSJONSLUFT } from "./rytme";
  * Derfor `Omtalevideo` og ikke `Klipp` — se den komponenten for hvorfor
  * mellomløsningen er riktig for en film som har noe å si.
  *
- * KUNDEN ER NAVNGITT, OG DET ER NYTT. En tidligere utgave av denne fila
- * klippet bort den innbrente «REFLEKTOR X RUSSEMERCH»-plakaten, fordi en
- * navngitt kunde i abonnementets spesifikasjonsseksjon ville lest som at
- * kunden ER abonnent — forbudt i AGENTS.md for PRODUKSJONSKUNDER. Pål
- * bekreftet 02.10.2026 at Russemerch faktisk er abonnementskunde. Da er
- * påstanden sann, og hele filmen kan stå som den er levert.
+ * KUNDEN ER NAVNGITT, MEN IKKE SOM ABONNENT. Her sto at Pål bekreftet
+ * 02.10.2026 at Russemerch er abonnementskunde, og bildeteksten sa det
+ * ordrett. Begge deler er fjernet 02.01.2027 på Påls beskjed. Filmen står
+ * som den er levert, med den innbrente plakaten, og bildeteksten sier nå
+ * bare hvor den er fra.
  *
  * FLATEN ER `bg-dyp` OG IKKE `glassflate`. Priskortet har glassflaten med
  * de oransje radialene, og det skal være det ene stedet på forsiden som har
@@ -210,7 +209,7 @@ export function DetteInngar() {
                 flukter.
               */}
               <figcaption className="mt-3 text-sm leading-relaxed text-pretty text-pa-dyp-dempet">
-                Fra en produksjonsdag hos Russemerch, abonnementskunde.
+                Fra en produksjonsdag hos Russemerch.
               </figcaption>
             </figure>
           </div>

@@ -136,7 +136,7 @@ export const omoss = {
     tittel:
       "Vi lager komplett strategiforslag til SoMe i løpet av 3 virkedager",
     tekst:
-      "Lyst til å møte oss? Book en uforpliktende prat – vi holder til i Oslo og jobber med bedrifter i hele Norge. Fortell oss om bedriften din, og vi lager et komplett strategiforslag til SoMe i løpet av 3 virkedager. Sammen planlegger vi første shoot og kommer i gang på kort tid!",
+      "Lyst til å møte oss? Book en uforpliktende prat. Vi holder til i Oslo og filmer mest der og innenfor rundt en times kjøring, og i hele landet når dere trenger det. Fortell oss om bedriften din, og vi lager et komplett strategiforslag til SoMe i løpet av 3 virkedager. Sammen planlegger vi første shoot og kommer i gang på kort tid!",
 
     /**
      * «Book en uforpliktende prat» var ren tekst fram til 07.12.2026.

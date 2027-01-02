@@ -164,7 +164,14 @@ export const front: Side = {
         ),
         "front.hero.cta": tekst("Få et strategiforslag", { maksTegn: 24 }),
         "front.hero.proof": tekst(
-          "Produserer foto og video for Anton Sport, The Well, Peppes Pizza, Egon og Baker Brun.",
+          /*
+           * BYTTET 02.01.2027. Linja navnga fem kunder uten å si noe om
+           * hvor lenge. Kundeår er et sterkere bevis enn en lengre liste:
+           * «siden 2022» sier at noen har blitt, og det er innvendingen
+           * over folden. The Well og Baker Brun står fortsatt i logoraden
+           * rett under, så ingen av dem forsvinner fra siden.
+           */
+          "Foto og video for Egon og Soulcake siden 2022, Anton Sport siden 2023 og Peppes Pizza.",
           {
             maksTegn: 100,
             jobb: "Navngitt bevis over folden. Kun bekreftede produksjonskunder.",
@@ -350,7 +357,7 @@ export const front: Side = {
           },
         ),
         "front.faq.qa[4]": tekst(
-          "Hva er Reflektor? | Reflektor er et sosiale medier-byrå og produksjonshus i Oslo som planlegger, filmer, klipper og publiserer video for bedrifter i hele Norge, til fast månedspris. Vi har produsert foto og video for blant andre Anton Sport, The Well, Peppes Pizza og Egon. Abonnementet er kjernen: én produksjonsdag i måneden, 8–10 videoer, publisert to ganger i uken.",
+          "Hva er Reflektor? | Reflektor er et sosiale medier-byrå og produksjonshus i Oslo. Vi planlegger, filmer, klipper og publiserer video til fast månedspris: én produksjonsdag i måneden, 8–10 videoer, publisert to ganger i uken. Vi filmer mest i Oslo og innenfor rundt en times kjøring, og i hele landet når kunden trenger det. Vi har laget foto og video for Egon og Soulcake siden 2022 og Anton Sport siden 2023. For Peppes Pizza lager vi alt fra TV-reklame til menybilder.",
           {
             maksTegn: 500,
             jobb: "Spørsmål | svar.",

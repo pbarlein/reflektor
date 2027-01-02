@@ -33,6 +33,20 @@ export const site = {
     telefon: "+47 47605070",
     orgnr: "926 974 270",
     adresse: "Tvetenveien 162, 0671 Oslo",
+    /*
+     * HVOR VI FILMER. Lagt til 02.01.2027.
+     *
+     * Står i kontaktblokken på forsiden, under gateadressen. Formuleringen
+     * er Påls egen og gjentas med små variasjoner på ti andre steder —
+     * «dere» her, «kunden» i site.omOss, «kjeden» på /kjeder. Derfor er
+     * den ikke én delt konstant: ordene skal passe leseren på hvert sted.
+     *
+     * «Bedrifter i hele Norge» står fortsatt i metabeskrivelser og
+     * innledninger, og `areaServed: "NO"` i markeringen. Begge deler er
+     * sanne, og denne setningen sier hvor tyngdepunktet ligger.
+     */
+    dekning:
+      "Vi filmer mest i Oslo og innenfor rundt en times kjøring, og i hele landet når dere trenger det.",
     firma: "Reflektor AS",
     /*
      * ÅPNINGSTIDER, lagt til 01.12.2026 (bestilt av Pål: «fiks alt» etter
@@ -57,7 +71,9 @@ export const site = {
 
   // Brukes i Organization-schema. Gaselle-status er et konkret tillitssignal.
   omOss:
-    "Reflektor holder til i Oslo. Bakgrunnen vår er foto- og " +
+    "Reflektor holder til i Oslo og filmer mest der og innenfor rundt en " +
+    "times kjøring, og i hele landet når kunden trenger det. " +
+    "Bakgrunnen vår er foto- og " +
     "videoproduksjon, og produsentene som lager innholdet ditt har gjort " +
     "dette for noen av Norges mest kjente merkevarer. Reflektor ble kåret " +
     "til Gaselle-bedrift av Dagens Næringsliv i 2025.",
@@ -147,7 +163,13 @@ export const utenomAbonnementet = {
     },
   ],
   kjedelinje: {
-    foran: "Jobber dere i en kjede?",
+    /*
+     * UTVIDET 02.01.2027. Linja sa bare «Jobber dere i en kjede?». Nå
+     * navngir den hva vi faktisk gjør for en kjede, og Peppes er den
+     * kunden som dekker hele spennet — fra TV-reklame til menybilder.
+     */
+    foran:
+      "Jobber dere i en kjede? For Peppes Pizza lager vi også annonsevideoer, innhold til sosiale medier og menybilder til alle restaurantene.",
     sti: "/kjeder",
     tekst: "Foto, video og reklamefilm for kjeder",
   },

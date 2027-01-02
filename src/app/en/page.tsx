@@ -172,7 +172,8 @@ export default function English() {
           <p className="leading-relaxed text-pretty text-blekk-dempet">
             We have produced for Anton Sport for over three years, made content
             for Egon&rsquo;s nearly 50 restaurants across Norway, and produced TV
-            commercials for Vitusapotek and Peppes Pizza. Reflektor was named a
+            commercials for Vitusapotek. For Peppes Pizza we make everything from
+            TV commercials to menu photos. Reflektor was named a
             Gazelle company by Dagens Næringsliv in 2025.
           </p>
         </Seksjon>
@@ -182,8 +183,9 @@ export default function English() {
             <div className="max-w-2xl rounded-flate bg-dyp px-6 py-12 text-pa-dyp sm:px-14 sm:py-14">
               <h2 className="text-2xl text-balance sm:text-3xl">Talk to us</h2>
               <p className="mt-5 leading-relaxed text-pretty text-pa-dyp-dempet">
-                We work with companies across Norway and are happy to talk in
-                English.
+                We are based in Oslo and mostly film within about an hour’s drive,
+                and anywhere in Norway when you need us to. We are happy to
+                talk in English.
               </p>
               {/*
                 KNAPPEN GÅR TIL DET NORSKE SKJEMAET, og det er med vilje — se

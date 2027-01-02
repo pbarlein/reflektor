@@ -58,22 +58,29 @@ const utelatt = new Set(["sosiale-medier-byra"]);
  * henter den markeringen.
  */
 const SIST_ENDRET: Record<string, string> = {
-  "/": "2026-12-07",
-  "/innholdsproduksjon": "2026-10-14",
-  "/reklamefilm": "2027-01-01",
+  "/": "2027-01-02",
+  "/innholdsproduksjon": "2027-01-02",
+  "/reklamefilm": "2027-01-02",
   "/annonsevideo": "2027-01-02",
-  "/videoproduksjon-i-oslo": "2026-10-14",
+  "/videoproduksjon-i-oslo": "2027-01-02",
   "/employer-branding-video-oslo": "2026-10-14",
   "/eventfotograf-eventvideo": "2026-10-14",
-  "/kjeder": "2027-01-01",
-  "/reels-produksjon": "2026-10-14",
-  "/kontaktoss": "2026-11-06",
+  "/kjeder": "2027-01-02",
+  "/reels-produksjon": "2027-01-02",
+  "/kontaktoss": "2027-01-02",
   "/vart-arbeid": "2026-09-30",
-  "/om-oss": "2027-01-01",
-  "/faq": "2027-01-01",
+  /*
+    SOULCAKE-CASET FIKK JULEKALENDEREN 02.01.2027: en ny seksjon med egen
+    film, egne tall og egen kilde. Casene deler ellers cutover-datoen, og
+    den er fortsatt riktig for Egon — derfor en oppføring her og ikke en ny
+    dato for alle.
+  */
+  "/vart-arbeid/soulcake": "2027-01-02",
+  "/om-oss": "2027-01-02",
+  "/faq": "2027-01-02",
   "/personvern": "2026-10-02",
   "/blogg": "2026-10-02",
-  "/en": "2026-10-02",
+  "/en": "2027-01-02",
   "/jobb": "2026-12-10",
 };
 
@@ -158,7 +165,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...kundecaser.map((c) => ({
       url: url(`/vart-arbeid/${c.slug}`),
       priority: 0.6,
-      lastModified: CUTOVER,
+      lastModified: sistEndret(`/vart-arbeid/${c.slug}`),
     })),
     { url: url("/om-oss"), priority: 0.6, lastModified: sistEndret("/om-oss") },
     { url: url("/faq"), priority: 0.6, lastModified: sistEndret("/faq") },

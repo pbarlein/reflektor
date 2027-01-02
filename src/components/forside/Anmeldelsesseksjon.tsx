@@ -33,6 +33,15 @@ function soulcakeOrd() {
 }
 
 /**
+ * Julekalenderen, fra samme case. Samme regel som over: teksten står ett
+ * sted. Den er `kortversjon`, ikke hele delen — forsiden skal si nok til at
+ * noen klikker, ikke fortelle saken.
+ */
+function soulcakeJulekalender() {
+  return hentCase("soulcake")?.julekalender ?? null;
+}
+
+/**
  * Videoen, i venstre spalte.
  *
  * TILBAKE TIL 4:5, bestilt av Pål 02.10.2026 samme kveld som den ble satt
@@ -88,6 +97,7 @@ function Kundevideo() {
  */
 function Kundesitat() {
   const ord = soulcakeOrd();
+  const kalender = soulcakeJulekalender();
   if (!ord) return null;
 
   return (
@@ -97,8 +107,22 @@ function Kundesitat() {
         andre.»
       </blockquote>
       <p className="mt-3 pl-5 text-sm text-pa-dyp-dempet">– {ord.sagtAv}</p>
+      {/*
+        JULEKALENDEREN, lagt til 02.01.2027. Sitatet over er kundens ord og
+        kan ikke etterprøves; denne setningen er et målt arbeid med dato og
+        tall. De gjør hver sin jobb, og de gjør den best etter hverandre.
+
+        TEKSTEN ER HENTET FRA CASET, ikke skrevet her — samme setning som
+        llms.txt leser. Tallet har hardt mellomrom i caset, fordi «62 000»
+        ellers deler seg over to linjer på PC.
+      */}
+      {kalender && (
+        <p className="mt-5 max-w-lg leading-relaxed text-pretty text-pa-dyp-dempet">
+          {kalender.kortversjon}
+        </p>
+      )}
       <Link
-        href="/vart-arbeid/soulcake"
+        href={`/vart-arbeid/soulcake${kalender ? `#${kalender.id}` : ""}`}
         className="group mt-6 inline-flex items-center gap-2 text-sm tracking-[0.02em] text-pa-dyp underline decoration-aksent-pa-dyp decoration-1 underline-offset-[0.35em]"
       >
         Se hele Soulcake-casen

@@ -119,6 +119,42 @@ export type Kundecase = {
     transkripsjon: string[];
   };
 
+  /**
+   * En avgrenset produksjon inne i et løpende samarbeid.
+   *
+   * LAGT TIL 02.01.2027 for julekalenderen Soulcake fikk i desember 2026.
+   * Feltet er valgfritt, slik at Egon-casen står uendret.
+   *
+   * HVORFOR EN EGEN DEL OG IKKE ET PUNKT I «ARBEID». Tallene her er fra én
+   * kampanje i én måned, mens `tall` og `kilde` over gjelder hele
+   * samarbeidsperioden. Blandes de, vet ingen hvilken periode et tall
+   * gjelder. Delen har derfor sin egen kilde, og den står alltid synlig.
+   *
+   * `kortversjon` er den samme produksjonen i én setning. Den leses av
+   * forsiden og av llms.txt, slik at teksten finnes ett sted.
+   */
+  julekalender?: {
+    /** Ankeret seksjonen får, så forsiden kan lenke rett hit. */
+    id: string;
+    merkelapp: string;
+    overskrift: string;
+    avsnitt: string[];
+    tall: Tall[];
+    kilde: string;
+    kortversjon: string;
+    video: {
+      /** Sti uten filendelse. `.mp4`, `.webm` og `-poster.jpg` leses herfra. */
+      sti: string;
+      alt: string;
+      bildetekst: string;
+      /** Målt med ffmpeg på fila. Til VideoObject. */
+      sekunder: number;
+      navn: string;
+      beskrivelse: string;
+      publisert: string;
+    };
+  };
+
   behov: { tittel: string; avsnitt: string[] };
   arbeid: { tittel: string; steg: Steg[] };
 
@@ -269,6 +305,38 @@ export const kundecaser: Kundecase[] = [
         "– Hvor lenge har dere jobbet med Reflektor?",
         "«Fem år? Fem, ja. Vi prøver egentlig å booke dem opp, så det ikke er plass til dere andre, så jeg blir veldig dårlig reklame … Men vi er veldig, veldig, veldig fornøyde. Så lykke til med å booke dem inn. Førstemann til mølla!»",
       ],
+    },
+
+    julekalender: {
+      id: "julekalender",
+      merkelapp: "Julekalenderen 2026",
+      overskrift: "24 luker, filmet på to dager",
+      avsnitt: [
+        "Soulcake ønsket seg en serie til desember. Vi kom med hele ideen, filmet alle de 24 videoene på to opptaksdager, redigerte dem og publiserte én hver dag på @soulcake.oslo fram til julaften.",
+        "Følgerne svarte i kommentarfeltet for å være med i trekningen. Det ble nesten 62 000 kommentarer.",
+      ],
+      tall: [
+        { verdi: "61 953", forklaring: "kommentarer på 24 videoer" },
+        {
+          verdi: "2 144",
+          forklaring: "kommentarer på en vanlig luke (median)",
+        },
+        { verdi: "41 790", forklaring: "likes" },
+      ],
+      kilde:
+        "Offentlige tall lest på Instagram 2. januar 2027. Kommentarene omfatter også svarene fra Soulcake. Tallene måler engasjement, ikke salg.",
+      kortversjon:
+        "I desember 2026 laget vi hele julekalenderen til Soulcake, fra idé til publisering. 24 videoer filmet på to dager ga nesten 62 000 kommentarer.",
+      video: {
+        sti: "/arbeid/soulcake/soulcake-julekalender-luke6",
+        alt: "Ansatt i Soulcake holder en eske med cookies i luke 6 av julekalenderen",
+        bildetekst: "Luke 6. Idé, opptak, klipp og publisering av Reflektor.",
+        sekunder: 34,
+        navn: "Soulcakes julekalender 2026, luke 6",
+        beskrivelse:
+          "Luke 6 i julekalenderen Reflektor laget for Soulcake i desember 2026. Idé, opptak, klipp og publisering av Reflektor.",
+        publisert: "2026-12-06T06:40:00+01:00",
+      },
     },
 
     behov: {

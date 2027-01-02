@@ -120,6 +120,17 @@ export default async function CaseSide({ params }: Props) {
         Transkripsjonen følger med: det er den som gjør det som BLIR SAGT
         søkbart, og det er hele grunnen til at videoen ligger her.
       */}
+      {k.julekalender && (
+        <FilmSchema
+          navn={k.julekalender.video.navn}
+          beskrivelse={k.julekalender.video.beskrivelse}
+          sti={k.julekalender.video.sti}
+          plakat={`${k.julekalender.video.sti}-poster.jpg`}
+          sekunder={k.julekalender.video.sekunder}
+          publisert={k.julekalender.video.publisert}
+          sidesti={`/vart-arbeid/${k.slug}`}
+        />
+      )}
       {k.kundeord && (
         <>
           <FilmSchema
@@ -315,6 +326,74 @@ export default async function CaseSide({ params }: Props) {
                     </div>
                   </details>
                 </div>
+              </div>
+            </Container>
+          </section>
+        )}
+
+        {/* ── Julekalenderen ─────────────────────────────────────── */}
+        {k.julekalender && (
+          /*
+            EN AVGRENSET PRODUKSJON INNE I ET LØPENDE SAMARBEID, og den står
+            her fordi den hører til etter kundens egne ord: først hva vi har
+            målt over fire år, så hva hun sier om det, så ett konkret arbeid
+            man kan se.
+
+            SPEILVENDT MOT SEKSJONEN OVER: tekst til venstre, film til
+            høyre. To like oppsett etter hverandre leser som én lang
+            seksjon; speilingen sier at dette er noe nytt.
+
+            SPALTA ER 20 REM og ikke 22 som omtalevideoen, fordi denne
+            filmen er 9:16 og ikke 4:5. Samme bredde ville gjort den
+            vesentlig høyere enn den over, på en side der tallene er
+            hovedsaken.
+
+            TALLENE ER MINDRE ENN I «MÅLT»-DELEN. De gjelder én kampanje i
+            én måned, mens tallene over gjelder hele samarbeidet. Graden
+            sier hvilke som veier mest.
+          */
+          <section id={k.julekalender.id} className="scroll-mt-24 pb-20">
+            <Container>
+              <div className="grid gap-10 lg:grid-cols-[1fr_20rem] lg:items-center lg:gap-16">
+                <div className="max-w-2xl">
+                  <Eyebrow>{k.julekalender.merkelapp}</Eyebrow>
+                  <h2 className="mt-4 text-3xl text-balance sm:text-4xl">
+                    {k.julekalender.overskrift}
+                  </h2>
+                  {k.julekalender.avsnitt.map((avsnitt) => (
+                    <p
+                      key={avsnitt}
+                      className="mt-5 leading-relaxed text-pretty text-blekk-dempet"
+                    >
+                      {avsnitt}
+                    </p>
+                  ))}
+                  <dl className="mt-8 grid grid-cols-3 gap-x-6 gap-y-6 sm:gap-x-8">
+                    {k.julekalender.tall.map((t) => (
+                      <div key={t.forklaring}>
+                        <dt className="font-[family-name:var(--font-display-serif)] text-2xl leading-none sm:text-3xl">
+                          {t.verdi}
+                        </dt>
+                        <dd className="mt-2 text-[0.8125rem] leading-relaxed text-pretty text-blekk-dempet">
+                          {t.forklaring}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                  <p className="mt-6 max-w-xl text-[0.8125rem] leading-relaxed text-pretty text-blekk-svak">
+                    {k.julekalender.kilde}
+                  </p>
+                </div>
+                <figure>
+                  <Omtalevideo
+                    sti={k.julekalender.video.sti}
+                    alt={k.julekalender.video.alt}
+                    forhold="9/16"
+                  />
+                  <figcaption className="mt-3 text-[0.8125rem] leading-relaxed text-pretty text-blekk-dempet">
+                    {k.julekalender.video.bildetekst}
+                  </figcaption>
+                </figure>
               </div>
             </Container>
           </section>
